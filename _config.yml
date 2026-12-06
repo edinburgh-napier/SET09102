@@ -2,6 +2,7 @@ title: "SET09102 Software Engineering"
 remote_theme: just-the-docs/just-the-docs
 exclude:
   - api/
+  - tutorials/
 color_scheme: napier
 favicon_ico: "/images/Napier.png"
 compress_html:
