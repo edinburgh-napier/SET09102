@@ -3,6 +3,8 @@ remote_theme: just-the-docs/just-the-docs
 exclude:
   - tutorials/
   - TODO.md
+  - code_quality/
+  - slides/
 color_scheme: napier
 favicon_ico: "/images/Napier.png"
 compress_html:

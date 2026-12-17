@@ -20,3 +20,6 @@ ASSESSMENT/
 **/appsettings.json
 **/appsettings.*.json
 !**/appsettings.json.template
+
+# Original Gamma slide decks and notes (archive kept locally)
+slides/original/
