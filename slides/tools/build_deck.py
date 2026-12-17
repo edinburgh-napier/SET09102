@@ -287,12 +287,21 @@ def fill_table(ph, lines):
 
 
 def fill_pic(slide, ph, lines, base):
+    """Place a picture in a picture placeholder, scaled to fit inside it (no cropping) and centred."""
+    from PIL import Image
     props = {}
     for l in content_lines(lines):
         m = re.match(r"^(file|alt|credit):\s*(.+)$", l)
         if m:
             props[m.group(1)] = m.group(2).strip()
-    pic = ph.insert_picture(str((base / props["file"]).resolve()))
+    path = str((base / props["file"]).resolve())
+    iw, ih = Image.open(path).size
+    box = (ph.left, ph.top, ph.width, ph.height)
+    scale = min(box[2] / iw, box[3] / ih)
+    w, h = int(iw * scale), int(ih * scale)
+    ph.left, ph.top = Emu(box[0] + (box[2] - w) // 2), Emu(box[1] + (box[3] - h) // 2)
+    ph.width, ph.height = Emu(w), Emu(h)
+    pic = ph.insert_picture(path)
     pic._element.xpath(".//p:cNvPr")[0].set("descr", props.get("alt", ""))
     return props.get("credit")
 
