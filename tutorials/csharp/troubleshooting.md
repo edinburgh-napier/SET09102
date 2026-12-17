@@ -217,4 +217,3 @@ To fix this, bypass the cache when rebuilding the container:
 <p><pre><code>    &lt;Color x:Key="Gray700"&gt;#242424&lt;/Color&gt;
     &lt;SolidColorBrush x:Key="Gray700Brush" Color="{StaticResource Gray700}"/&gt;</code></pre></p>
 </details>
-
