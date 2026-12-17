@@ -28,3 +28,15 @@ visual check of every picture that could be a figure (147 inspected).
 | Metrics 11 | Maintainability Index formula (as an image) | Retype as text: MI = 171 - 5.2 x ln(HV) - 0.23 x CC - 16.2 x ln(LOC) |
 | AI 18 | Pie chart of coding-assistant usage (the slide text gives 81% used, 49% daily) | Replace with a native table: daily 49%, occasional 32%, non-users 19% (the last two are derived from the text) |
 | AI 26 | Concept map: AI, machine learning, deep learning, neural networks, NLP, computer vision, robotics | Drop (low value, garbled text); the speaker notes carry the list |
+
+## Decisions by the module owner
+
+The module owner chose to keep the pictures on these original slides: Agile 2, 15, 23; AI 2, 13, 18, 20, 25, 26;
+Building Applications 3, 19; DevOps 3, 11; Ethics 3, 15, 21, 22; Metrics 21; Processes 9, 16, 19, 20, 24;
+Systems 17; Testing 10. Everything else (including the small icons) is removed. The portraits are kept too.
+
+How they were handled: pieces of one graphic (rings, petals, the pyramid) are flattened into one image
+(`tools/compose_figure.py`) and placed in a picture placeholder with the labels as text beside it. Where a
+picture was only an empty shape under separate text (Processes 9, 20 and 24; DevOps 11), the idea was rebuilt
+with native cards or numbered columns instead. The Maintainability Index formula (Metrics 11) is text.
+The Maintainability Index formula and the pie chart were therefore not redrawn as pictures.

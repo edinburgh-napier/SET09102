@@ -145,3 +145,45 @@ These existed on `main` and were left alone.
 - [ ] `notes/unit4_agile/control.md` has two `common_img/material/web.svg#icon-indented` links and one `images/versionone-logo.png#icon-indented` link that do not resolve.
 - [ ] `notes/index.md` and `notes/unit9_ai/agents.md` contain bare DOIs used as relative links (`10.1109/...`).
 - [ ] Fixed during the port: `notes/unit5_testing/frameworks.md` had an unterminated final code fence.
+
+## 7. Code quality exercise (`code_quality/`)
+
+Done: the generator URL, difficulty range and timeout are in `js/config.js`; the request sends only `difficulty`; the wrapper filename bug is fixed (scores could not reach the LMS before); LLM text is no longer parsed as HTML; slow requests time out; the zip is rebuilt cleanly. Tested against a local stub with a mock SCORM API.
+
+Left for you:
+- [ ] **Server script:** hold the secret there and stop requiring `secret` in the query string. Validate `difficulty` as an integer from 1 to 5, rate-limit, restrict CORS to the Moodle origin, and change the prompt to produce **Java** (the client sends no language).
+- [ ] **Deploy order:** the new package only works once the server stops requiring `secret`. Decide how long the server also accepts the old parameter, because zips already uploaded to Moodle still send it.
+- [ ] **The old secret is in public git history** (commit `09a9eb7`, pushed). Rotate it if it is used for anything else.
+- [ ] Upload the new `code-quality.zip` to Moodle and test in a real LMS session. Not yet tested in Moodle.
+- [ ] Scoring is computed in the browser and gives no penalty for false positives (ticking all 15 boxes scores 100%). Not changed.
+- [ ] `code_quality/*.md` are developer notes with stale line references; one has a local absolute path. They are excluded from the site.
+
+## 8. Slides (`slides/`)
+
+Ten decks (`U1` to `U10`) and ten speaker-notes files are rebuilt on the Module template, with Markdown sources in `slides/source/` (plans and notes) and tools in `slides/tools/` (see its README). The Gamma originals are in `slides/original/` (not committed). Image decisions: `slides/source/IMAGE-TRIAGE.md`.
+
+**Not yet looked at in a rendered view.** PowerPoint refused every render (error -9074, a "Grant File Access" prompt). The decks pass the template checker and a text-fit estimate, but nobody has seen them.
+- [ ] Allow file access in PowerPoint, then for each deck run `slides/tools/render_locked.sh slides/U{N}_*.pptx OUTDIR` and `python3 slides/tools/contact_sheet.py OUTDIR U{N}_... 6 2`. Look for text outside its box. Fix in `slides/source/U{N}_*.md` and rebuild with `python3 slides/tools/build_deck.py`.
+- [ ] Most likely trouble spots: **U4** slides 22 (303-character callout), 4, 7, 12, 18, 19, 23 (three-line callouts), 16 and 17; **U7** slides 3, 14, 18, 2, 16, 21; **U2** slides 12, 13, 14, 21; **U6** slides 3, 19, 22, 25, 26; **U9** slide 3 (tight) and slide 13 (the Transformer figure is only about 2.8 in wide); **U3** slide 14 (edited after the last render); **U10** slides 3, 15, 19, 21, 22 and the callouts on 6, 8, 14, 17, 18; **U5** slides 8, 10, 17.
+- [ ] **U1** is the only deck that was rendered (earlier version); re-check after any change.
+
+**Template checker findings that remain (accepted):** `slide-count` on every deck, and `card-shell-pic` on the ring, petal and pyramid graphics you asked to keep (U2 19; U4 16; U5 10; U6 19; U8 23; U9 21, 26; U10 15, 21, 22).
+
+**Slide counts:** U1 26 (90-minute lecture), U2 27, U3 27, U4 28, U5 26, U6 28, U7 23, U8 27, U9 28, U10 27. The template guideline is 20 for a 60-minute lecture. Decks are one slide per original slide plus a References slide, with a few splits. Decide where to merge or cut, or whether to split into two halves.
+
+**Pictures kept at your request** have no known source. Captions say "Source to be confirmed" or "Photograph: source to be confirmed". Please supply credits or replace: Wolfram (U9 s2), Cockburn (U4 s2), Cooke (U10 s3; its embedded alt text says AI-generated), the Scrum, branching, stakeholder-matrix, pie chart, concept-map and ring/petal/pyramid graphics. The Transformer (Vaswani et al., 2017) and spiral model (Boehm, 1986) are credited. The concept map on U9 slide 27 has misspelt labels baked into the image ("Neural Networng", "Artificial Inteiligence").
+
+**Content to verify**
+- [ ] U9 slide 19: the pie chart slide gives Security 45% and Code Quality 55%, but the unit notes say only "followed by security". Check against the CodeSignal survey.
+- [ ] U10: the EU AI Act penalty (EUR 30 million or 6%) matches the 2021 draft; the enacted Act may say EUR 35 million or 7% for prohibited practices. Same figure in `notes/unit10_ethics/ethical_ai.md`. Also "under 16" parental consent (UK Data Protection Act 2018 may set 13).
+- [ ] U4 slide 6: adoption figures (94%, 52%) have no named source. U4 slide 24: text says sprints last two to four weeks, the diagram says 1 to 4.
+- [ ] U8: the original deck said SPICE is "based on ISO 33001"; `standards.md` says SPICE was superseded by it. Kept the original wording.
+- [ ] U2: the "Conflict Resolution: Resolved" slide (new slide 24) was added to show the compiling Java.
+- [ ] U5: slide 8 omits `java.io` imports and `private` to fit; slide 19 shows the gamepad Mockito test rather than the UserRepository one; slide 25 lists four injection types (original said three); slide 10 credits Khorikov (2020).
+- [ ] U9 slide 23 uses a Python prompt while the unit notes use a Java `calculateSum`; consider switching to Java.
+- [ ] U6: two References rows (Javadoc, Flyway) assume URLs from the unit notes pages. The title slide title is "Building Applications" (the original said "Human Factors in Software Engineering").
+- [ ] Several References tables hold only the unit notes URL; add specific references where wanted. Some URLs in old notes were kept unchecked, and three unverified URLs were dropped from U10.
+- [ ] Notes: **Fun Fact** is "None for this slide" throughout (the template wants roughly one per four or five slides; I did not invent any). The old notes' "External example" lines have no URLs in some units.
+- [ ] Title slides say `60 MINUTES` (U1 says `90 MINUTES`). The learning-outcome pill (`LO2 - ...`) is omitted because the outcome numbers were not available.
+
+**Template repository side effect:** while building U8 an agent ran `build_template.py --help`, which has no help flag and regenerated `Module-Template.potx` and `Module-Template-Sample.pptx` in `/Users/briandavison/WebstormProjects/Module/reference/slides/`. Content should be identical, but that folder is not under git, so I could not diff it. Compare with a backup if you have one.
