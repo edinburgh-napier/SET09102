@@ -23,3 +23,6 @@ ASSESSMENT/
 
 # Original Gamma slide decks and notes (archive kept locally)
 slides/original/
+
+# Python bytecode
+__pycache__/
