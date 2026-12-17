@@ -344,7 +344,7 @@ Refining, prioritising, and detailing the gathered requirements: defining the "h
 - Validation and feasibility
 - Defining acceptance criteria
 
-## Slide 21: Functional vs. Non-Functional Requirements
+## Slide 21: Functional vs. Non-Functional
 layout: Cards 2
 
 ### 10 card

@@ -314,14 +314,14 @@ layout: Card + Cards 3x2
 
 ### 10 card
 External Quality
-The final product from the customer's perspective: the degree to which systems satisfy stated and implied stakeholder needs (SEVOCAB). External properties describe whole-system operation, so they are evaluated at system level through testing in use.
+The product from the customer's perspective: how far it satisfies stated and implied stakeholder needs (SEVOCAB). It is judged at system level, through testing in use.
 
 ### 20 label
 Five external quality criteria
 
 ### 11 card
 Reliability
-Performs specified functions under specified conditions for specified periods.
+Performs specified functions under stated conditions.
 
 ### 12 card
 Security
@@ -333,11 +333,11 @@ Effectiveness and efficiency with which products can be modified.
 
 ### 14 card
 Portability
-Ease of transferring systems between hardware or software environments.
+Ease of moving a system between environments.
 
 ### 15 card
 Usability
-Degree to which users achieve goals with effectiveness, efficiency and satisfaction.
+How well users achieve goals effectively and efficiently.
 
 ## Slide 18: External Quality and NFRs
 layout: Cards 3
@@ -488,49 +488,49 @@ layout: Card + Cards 3x2
 
 ### 10 card
 Usability
-How effectively and efficiently end-users interact with software to accomplish goals. High usability means users find systems intuitive, easy to navigate and responsive to their needs, giving positive user experiences.
+How effectively and efficiently end users interact with software to accomplish goals. High usability means systems are intuitive and easy to navigate.
 
 ### 20 label
 Five usability testing methods
 
 ### 11 card
 Task-Based Testing
-Observe users completing set tasks to find pain points and roadblocks.
+Observe users completing set tasks to find pain points.
 
 ### 12 card
 A/B Testing
-Compare design variations to see which performs better for usability and satisfaction.
+Compare two design variations to see which works better.
 
 ### 13 card
 Heuristic Evaluation
-Review against usability principles such as consistency and error prevention.
+Review against usability principles such as consistency.
 
 ### 14 card
 Accessibility Testing
-Check usability for people with disabilities: screen reader and keyboard testing.
+Check use with screen readers and keyboard-only navigation.
 
 ### 15 card
 User Interviews
-Interviews or surveys give qualitative insight into user perceptions.
+Interviews or surveys give qualitative insight.
 
 ## Slide 26: Summary: Software Metrics and Quality
 layout: Cards 4
 
 ### 10 card
 Internal Quality
-Quantitative metrics (cyclomatic complexity, test coverage, maintainability index) and qualitative criteria (readability, modularity, documentation) for a comprehensive code assessment.
+Quantitative metrics (complexity, coverage, maintainability index) and qualitative criteria (readability, modularity, documentation).
 
 ### 11 card
 External Quality
-System-level attributes (reliability, security, maintainability, portability, usability) validated through testing in real-world conditions.
+System-level attributes (reliability, security, maintainability, portability, usability) validated through testing.
 
 ### 12 card
 Quality Standards
-ISO 25000 and frameworks such as CMMI, Six Sigma and Agile give structured ways to define, measure and improve quality.
+ISO 25000 and frameworks such as CMMI, Six Sigma and Agile structure how quality is defined and improved.
 
 ### 13 card
 Balanced Approach
-Effective quality assurance addresses both internal code quality and external system behaviour, using appropriate metrics and testing methods.
+Effective assurance covers both internal code quality and external system behaviour.
 
 ### 30 callout
 Quality is a continuous feedback loop that lasts for the entire life of the software.

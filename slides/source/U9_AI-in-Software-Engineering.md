@@ -63,7 +63,7 @@ Teachers and educators
 
 ### 15 card
 And More
-Finance jobs, traders, graphic designers, accountants and customer service agents. Software engineers now need to use AI tools effectively.
+Finance, graphic design, accountancy and customer service. Software engineers must now use AI tools well.
 
 ## Slide 4: Computer-Aided Software Engineering
 layout: Text + Callout
@@ -492,7 +492,6 @@ We covered the impact of AI on software engineering:
 - **Prompt engineering**: design effective prompts
 - **Academic integrity**: ethical use and citation
 - **AI agents**: autonomous intelligence
-Notes: https://edinburgh-napier.github.io/SET09102/notes/unit9_ai/
 
 ## Slide 28: References
 layout: References

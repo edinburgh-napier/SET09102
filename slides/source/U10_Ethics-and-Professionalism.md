@@ -217,7 +217,7 @@ Personal data must be kept for no longer than necessary for the purpose.
 
 ### 15 card
 6. Integrity and Confidentiality
-Personal data must be handled securely, including protection against unlawful processing, access, loss, or damage.
+Personal data must be handled securely, protected against unlawful access, loss or damage.
 
 ## Slide 13: Essential DPA Functionalities
 layout: Cards 2x2
@@ -336,7 +336,7 @@ Six categories of threat
 
 ### 11 card
 Spoofing Identity
-Data appears to come from a legitimate source but comes from a malicious actor.
+Data seems to come from a legitimate source but does not.
 
 ### 12 card
 Tampering
@@ -348,15 +348,15 @@ Failure to securely attribute an action to a user or device.
 
 ### 14 card
 Information Disclosure
-Unauthorised leakage of identities, device information or sensor data.
+Unauthorised leakage of identities or device data.
 
 ### 15 card
 Denial of Service
-Overloading the system so it becomes unavailable to legitimate users.
+Overloading the system so legitimate users cannot use it.
 
 ### 16 card
 Escalation of Privilege
-Unauthorised access to administrative functions of a system.
+Unauthorised access to administrative functions.
 
 ## Slide 20: DevSecOps: Shifting Security Left
 layout: Text
@@ -463,7 +463,7 @@ layout: Cards 3x2
 
 ### 10 card
 Ethics Matter
-Ethical considerations must guide every stage of software development, from design through deployment and maintenance.
+Ethical considerations must guide every stage of development, from design to maintenance.
 
 ### 11 card
 Bias is Real
@@ -483,7 +483,7 @@ Ethical AI development requires transparency, accountability, and adherence to e
 
 ### 15 card
 Professionalism Counts
-Following professional codes of ethics builds trust and demonstrates commitment to responsible technology development.
+Following professional codes of ethics builds trust and shows commitment to responsible technology.
 
 ## Slide 27: References
 layout: References

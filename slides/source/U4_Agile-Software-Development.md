@@ -113,7 +113,7 @@ Over following a plan
 ### 30 callout
 The Manifesto for Agile Software Development outlines four key value statements that guide Agile software development. Each value highlights a shift in focus from traditional methodologies towards a more flexible, people-centred approach.
 
-## Slide 8: Individuals and Interactions Over Processes and Tools
+## Slide 8: Value 1: Individuals and Interactions
 layout: Text + Callout
 
 ### 1 text
@@ -122,7 +122,7 @@ Agile prioritises human collaboration and communication as the driving forces of
 ### 30 callout
 Emphasising collaboration ensures teams can quickly resolve problems, adapt to change, and innovate.
 
-## Slide 9: Working Software Over Comprehensive Documentation
+## Slide 9: Value 2: Working Software
 layout: Text + Callout
 
 ### 1 text
@@ -132,7 +132,7 @@ Agile focuses on delivering functional software that meets user needs, rather th
 Important
 This doesn't mean abandoning documentation entirely. Agile ensures that the product is always prioritised over paperwork, but essential documentation remains valuable.
 
-## Slide 10: Customer Collaboration Over Contract Negotiation
+## Slide 10: Value 3: Customer Collaboration
 layout: Text + Callout
 
 ### 1 text
@@ -141,7 +141,7 @@ Agile fosters close collaboration with customers throughout the development proc
 ### 30 callout
 This leads to better customer satisfaction and more relevant software solutions.
 
-## Slide 11: Responding to Change Over Following a Plan
+## Slide 11: Value 4: Responding to Change
 layout: Cards 2
 
 ### 10 card
@@ -212,7 +212,7 @@ The best architectures emerge from self-organising teams
 Principle 12
 Teams reflect regularly on how to become more effective
 
-## Slide 15: Controlling Agile Projects Through Iterations
+## Slide 15: Controlling Projects Through Iterations
 layout: Cards 2
 
 ### 10 card

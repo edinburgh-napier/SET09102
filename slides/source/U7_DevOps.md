@@ -310,11 +310,11 @@ CI/CD standardises environments using containers (Docker), virtual machines, or 
 Benefits
 - Predictable behaviour in production
 - Easier issue replication and debugging
-- Faster customer support response
+- Faster customer support
 - Reduced deployment risks
-- Consistent testing conditions
+- Consistent testing
 
-## Slide 19: Continuous Delivery vs. Continuous Deployment
+## Slide 19: Delivery vs. Deployment
 layout: Cards 2x2
 
 ### 10 card
@@ -365,7 +365,7 @@ Why teams use it
 
 ### 11 card
 Scripted Resources
-Servers, databases, and networks are scripted in YAML or JSON.
+Servers, databases and networks are defined in YAML or JSON.
 
 ### 12 card
 Repeatability
@@ -385,7 +385,7 @@ Infrastructure changes are reviewed and tracked like code.
 
 ### 16 card
 Tools
-Terraform, Ansible, CloudFormation and Azure Resource Manager.
+Terraform, Ansible, CloudFormation.
 
 ## Slide 22: Summary
 layout: Summary

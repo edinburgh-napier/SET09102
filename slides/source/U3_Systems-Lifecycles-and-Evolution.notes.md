@@ -285,7 +285,7 @@ title: "Unit 3 Speaker Notes - Systems, Lifecycles and Evolution"
 
 ---
 
-## Slide 21: Functional vs. Non-Functional Requirements
+## Slide 21: Functional vs. Non-Functional
 
 **Narrative Link:** This distinguishes between behaviours (functional) and quality attributes (non-functional).
 

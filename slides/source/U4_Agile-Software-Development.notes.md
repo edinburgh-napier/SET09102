@@ -103,7 +103,7 @@ title: "Unit 4 Speaker Notes - Agile Software Development"
 
 ---
 
-## Slide 8: Individuals and Interactions Over Processes and Tools
+## Slide 8: Value 1: Individuals and Interactions
 
 **Narrative Link:** This is the first value from the previous slide, focusing on the human element.
 
@@ -117,7 +117,7 @@ title: "Unit 4 Speaker Notes - Agile Software Development"
 
 ---
 
-## Slide 9: Working Software Over Comprehensive Documentation
+## Slide 9: Value 2: Working Software
 
 **Narrative Link:** This is the second value, shifting focus from paperwork to product.
 
@@ -131,7 +131,7 @@ title: "Unit 4 Speaker Notes - Agile Software Development"
 
 ---
 
-## Slide 10: Customer Collaboration Over Contract Negotiation
+## Slide 10: Value 3: Customer Collaboration
 
 **Narrative Link:** This third value builds on the need for interactions by focusing specifically on the customer relationship.
 
@@ -145,7 +145,7 @@ title: "Unit 4 Speaker Notes - Agile Software Development"
 
 ---
 
-## Slide 11: Responding to Change Over Following a Plan
+## Slide 11: Value 4: Responding to Change
 
 **Narrative Link:** This final value addresses the core Agile theme of flexibility introduced at the start of the unit.
 
@@ -201,7 +201,7 @@ title: "Unit 4 Speaker Notes - Agile Software Development"
 
 ---
 
-## Slide 15: Controlling Agile Projects Through Iterations
+## Slide 15: Controlling Projects Through Iterations
 
 **Narrative Link:** This slide clarifies the warning on the "Responding to Change" slide about the importance of structure in Agile.
 

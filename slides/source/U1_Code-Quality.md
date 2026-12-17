@@ -149,7 +149,7 @@ Once implemented and tested, you should not modify existing code, to prevent int
 
 ### 30 callout
 Software entities should be open for extension but closed for modification.
-OCP lets systems grow through new modules rather than rewriting existing ones, minimising the risk of breaking existing behaviour.
+OCP lets systems grow through new modules, minimising the risk of breaking existing behaviour.
 
 ## Slide 8: OCP: Problem Example
 layout: Code

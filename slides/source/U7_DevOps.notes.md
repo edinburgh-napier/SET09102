@@ -297,7 +297,7 @@ External example (not from the module sources): a Docker Compose file lets a dev
 
 ---
 
-## Slide 19: Continuous Delivery vs. Continuous Deployment
+## Slide 19: Delivery vs. Deployment
 
 **Narrative Link:** This expands on the definitions on Slide 10, focusing on the strategic choice organisations must make.
 
