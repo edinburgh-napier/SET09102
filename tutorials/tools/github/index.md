@@ -1,7 +1,7 @@
 ---
 title: GitHub
 parent: Tools
-has_children: true
+has_children: false
 has_toc: false
 nav_order: 1
 mermaid: true
@@ -101,11 +101,13 @@ any useful content, and deleting it will allow us to re-use the name.
     When you are working on the code for a project, there are many types of file that you do not 
     want to store in the repo. These include object and binary files that are the results of 
     building your project as well as cache files created by your development tools. GitHub 
-    provides a large number of templates that correspond to different working environments; 
-    however, there are none specifically for working with .NET.
+    provides a large number of templates that correspond to different working environments, 
+    including ones for [Java](https://github.com/github/gitignore/blob/main/Java.gitignore) and 
+    [Android](https://github.com/github/gitignore/blob/main/Android.gitignore) development. They 
+    are all available in GitHub's own [repo](https://github.com/github/gitignore/tree/main).
     
-    Fortunately, there is a code .NET template available in GitHub's own 
-    [repo](https://github.com/github/gitignore/tree/main). We will be able to add the file later on.
+    Rather than choosing a template here, we will add the file later on from your editor so that 
+    you can see how a new file is added to an existing repo.
     
 7.  Choose a licence
     
@@ -203,9 +205,8 @@ and manage changes using VSCode.
     
     ![Fig. 7. Test project open in VSCode](images/project_in_vscode.png){: standalone #fig7 data-title="Test project open in VSCode" }
     
-    The structure is much simpler than the .NET MAUI project you are working on and there is no 
-    **Solution Explorer**. That is a feature added by the .NET Development Kit extension for 
-    .NET projects only.
+    The structure is very simple. A plain folder opened in VSCode shows only the files and 
+    folders that it contains in the file _Explorer_ pane, with no project-specific views.
     
 3.  Create a _.gitignore_ file.
     
@@ -216,14 +217,17 @@ and manage changes using VSCode.
     
 4.  Add content to the file.
     
-    Even though this is not a .NET MAUI project, we will take the opportunity to create a 
-    _.gitignore_ file with content appropriate for .NET.
+    Even though this repo does not yet contain a project, we will take the opportunity to create 
+    a _.gitignore_ file with content appropriate for the Android Studio projects that you will 
+    be working on.
     
-    In the [GitHub gitignore](https://github.com/github/gitignore/tree/main/community/DotNet) repo, 
-    click on the file _core.gitignore_ to view its contents. This is what we need, but copying at 
-    this stage will include line numbers and a lot of other things we don't want. Click the _Raw_ 
-    button to get a view of just the file contents, copy that and paste it into your new 
-    _.gitignore_ file.
+    In the [GitHub gitignore](https://github.com/github/gitignore/tree/main) repo, click on 
+    the file [_Android.gitignore_](https://github.com/github/gitignore/blob/main/Android.gitignore) 
+    to view its contents. This is what we need, but copying at this stage will include line 
+    numbers and a lot of other things we don't want. Click the _Raw_ button to get a view of just 
+    the file contents, copy that and paste it into your new _.gitignore_ file. (For a plain Java 
+    project that is not an Android app, the equivalent is 
+    [_Java.gitignore_](https://github.com/github/gitignore/blob/main/Java.gitignore).)
     
 5.  Save the file
     
@@ -456,20 +460,15 @@ GitHub and locally in VSCode.
 
 1.  Create a new file to work with.
     
-    In GitHub, create the file _hello.cs_ and paste in the following content:
+    In GitHub, create the file _HelloWorld.java_ and paste in the following content:
     
-    using System;
-    
-    namespace HelloWorld
-    {
-      class Program
-      {
-        static void Main(string\[\] args)
-        {
-          Console.WriteLine("Hello World!");    
+    ```java
+    public class HelloWorld {
+        public static void main(String[] args) {
+            System.out.println("Hello World!");
         }
-      }
     }
+    ```
     
     Enter an appropriate message and commit the change.
     
@@ -488,7 +487,7 @@ GitHub and locally in VSCode.
     
 4.  Make the first change
     
-    With the _dev1_ branch active, edit the file _hello.cs_ and change the word _World_ to 
+    With the _dev1_ branch active, edit the file _HelloWorld.java_ and change the word _World_ to 
     _Galaxy_. Save the file and then click the code control icon as shown in Fig. 19.
     
     ![Fig. 19. Committing and pushing in a single operation](images/commit_push.png){: standalone #fig19 data-title="Committing and pushing in a single operation" }
@@ -499,7 +498,7 @@ GitHub and locally in VSCode.
     
 5.  Make the second change
     
-    Activate the _dev2_ branch. If you still have _hello.cs_ open in the editor, you should see 
+    Activate the _dev2_ branch. If you still have _HelloWorld.java_ open in the editor, you should see 
     the content change back to saying `Hello World!` rather than `Hello Galaxy!`. You are now 
     viewing the copy of the file contained by the _dev2_ branch which has not yet been modified.
     
@@ -543,8 +542,8 @@ GitHub and locally in VSCode.
     {: .figure-labels}
     
     To resolve the conflict, you need to decide which version of the line you want to keep and 
-    remove the other one. Obviously, you also remove the delimiting lines 9, 11 and 13 leaving 
-    a correctly formatted C# file.
+    remove the other one. Obviously, you also remove the three delimiting lines (the ones starting 
+    `<<<<<<<`, `=======` and `>>>>>>>`) leaving a correctly formatted Java file.
     
     Keep the incoming change (`Hello Universe!`) and then click _Mark as resolved_ and commit 
     the change when prompted. You will then be returned to the merge page where you can complete 
@@ -623,7 +622,7 @@ Follow the steps below to see how the pull requests extension works.
     
 4.  Make the second change
     
-    Activate the _dev2_ branch and modify _hello.cs_. Save the file, commit the change and push 
+    Activate the _dev2_ branch and modify _HelloWorld.java_. Save the file, commit the change and push 
     it to the remote as before. Create the pull request when prompted. After creating the PR, 
     VSCode will warn you about the merge conflict as shown in Fig. 27.
     
@@ -801,30 +800,28 @@ developer might be required to carry out.
     
 4.  Make your code changes.
     
-    Replace the content of _hello.cs_ with the following code.
+    Replace the content of _HelloWorld.java_ with the following code.
     
-    using System;
+    ```java
+    import java.util.Scanner;
     
-    namespace HelloWorld
-    {
-      class Program
-      {
-        static void Main()
-        {
-          // Original greeting
-          Console.WriteLine("Hello, World!");
+    public class HelloWorld {
+        public static void main(String[] args) {
+            // Original greeting
+            System.out.println("Hello, World!");
     
-          // Asking for the user's name
-          Console.Write("What is your name? ");
+            // Asking for the user's name
+            System.out.print("What is your name? ");
     
-          // Reading user input
-          string userName = Console.ReadLine();
+            // Reading user input
+            Scanner scanner = new Scanner(System.in);
+            String userName = scanner.nextLine();
     
-          // Personalized greeting
-          Console.WriteLine($"Hello, {userName}!");
+            // Personalised greeting
+            System.out.println("Hello, " + userName + "!");
         }
-      }
     }
+    ```
     
     With a more complex issue than this example, you would also create unit tests for your code 
     at this stage.

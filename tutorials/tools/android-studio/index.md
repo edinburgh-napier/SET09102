@@ -8,16 +8,10 @@ nav_order: 5
 
 # Android Studio and Emulator
 
-This tutorial guides you through installing Android Studio and setting up the Android emulator
-for testing .NET MAUI applications. Android Studio provides a graphical interface for managing
-the Android SDK, emulator, and Android Virtual Devices (AVDs).
-
-{: .note-title }
-> <i class="fa-solid fa-circle-info"></i> Alternative Approach
->
-> If you prefer a command-line approach without installing Android Studio, see the
-> [Development Environment Setup](../dev-environment/) tutorial which covers setting up
-> the Android SDK tools manually within a containerised development environment.
+This tutorial guides you through installing Android Studio, setting up the Android emulator
+and running a Java Android app on it. Android Studio is the IDE you will use to build your
+Android app, and provides a graphical interface for managing the Android SDK, emulator, and
+Android Virtual Devices (AVDs).
 
 ## 1. Download and Install Android Studio
 
@@ -114,8 +108,9 @@ After the initial setup, verify that all required SDK components are installed.
 
 ### SDK Platforms Tab
 
-Ensure you have at least one Android platform installed. For MAUI development, **Android 14 (API 34)**
-or higher is recommended.
+Ensure you have at least one Android platform installed. Use a recent Android release,
+and make sure the API level is at least as high as the one your project targets (you can
+check this in the project's Gradle build files).
 
 ![Fig. 3. SDK Manager showing SDK Platforms](images/sdk_manager.png){: standalone #fig3 data-title="SDK Manager showing SDK Platforms" }
 
@@ -197,7 +192,7 @@ Choose a system image that matches your computer's architecture:
 [Apple Silicon Mac](){: .btn .tab-control data-tabset="sysimage" data-seq="2" }
 
 > 1. Select the **x86_64** tab (this should be the default)
-> 2. Choose a system image with **API 34** or higher
+> 2. Choose a recent system image whose API level is at least as high as your project's minimum SDK
 > 3. Look for images labelled with **Google APIs** for broader app compatibility
 > 4. If the image shows a download icon, click it to download the image first
 > 5. Click **Next**
@@ -205,7 +200,7 @@ Choose a system image that matches your computer's architecture:
 {: .tab data-tabset="sysimage" data-seq="1" }
 
 > 1. Select the **arm64-v8a** tab
-> 2. Choose a system image with **API 34** or higher
+> 2. Choose a recent system image whose API level is at least as high as your project's minimum SDK
 > 3. Look for images labelled with **Google APIs** for broader app compatibility
 > 4. If the image shows a download icon, click it to download the image first
 > 5. Click **Next**
@@ -261,8 +256,8 @@ Your new AVD should now appear in the Device Manager list.
 
 ## 6. Environment Variables (Optional)
 
-Setting environment variables allows you to use Android SDK tools from the command line,
-which is useful for advanced workflows and connecting to a development container.
+Setting environment variables allows you to use Android SDK tools such as `adb` from the
+command line, which is useful for checking whether your emulator is connected.
 
 [Windows](){: .btn .btn-blue .tab-control data-tabset="envvars" data-seq="1" }
 [Mac](){: .btn .tab-control data-tabset="envvars" data-seq="2" }
@@ -333,50 +328,7 @@ adb --version
 
 You should see output showing the ADB version number.
 
-## 7. Connecting to a Development Container
-
-If you're using the containerised development environment from the
-[Development Environment Setup](../dev-environment/) tutorial, you'll need to connect
-the container to the emulator running on your host machine.
-
-### Start ADB Server on Host
-
-On your host machine (not in the container), start the ADB server in network mode:
-
-[Windows](){: .btn .btn-blue .tab-control data-tabset="adbserver" data-seq="1" }
-[Mac/Linux](){: .btn .tab-control data-tabset="adbserver" data-seq="2" }
-
-> Open a Command Prompt or PowerShell window and run:
->
-> ```
-> adb kill-server
-> adb -a -P 5037 nodaemon server start
-> ```
->
-> Leave this window open while developing.
->
-{: .tab data-tabset="adbserver" data-seq="1" }
-
-> Open a terminal and run:
->
-> ```bash
-> adb kill-server
-> adb -a -P 5037 nodaemon server start
-> ```
->
-> Leave this terminal open while developing.
->
-{: .tab data-tabset="adbserver" data-seq="2" }
-
-### Configure ADB in Container
-
-Inside your development container, set the ADB server address:
-
-```bash
-export ADB_SERVER_SOCKET=tcp:host.docker.internal:5037
-```
-
-Then verify the connection:
+With the emulator running, you can also check that ADB can see it:
 
 ```bash
 adb devices
@@ -389,8 +341,24 @@ List of devices attached
 emulator-5554	device
 ```
 
-For detailed instructions on building and deploying MAUI apps to the emulator from a container,
-see the [Getting started with Visual Studio Code](../../csharp/vscode/) tutorial.
+## 7. Run a Java App on the Emulator
+
+To check that everything works together, create a new project and run it on your emulator.
+
+1. From the Android Studio welcome screen, create a new project and choose the
+   **Empty Views Activity** template
+2. Set **Language** to **Java**
+3. Finish the wizard and wait for Gradle to finish syncing the project
+4. Make sure your AVD is selected as the target device in the toolbar
+5. Click the **Run** button (green triangle)
+
+The app should build, install on the emulator and open, showing a simple "Hello World" screen.
+
+{: .note-title }
+> <i class="fa-solid fa-circle-info"></i> Template Names
+>
+> Menu and template names can vary slightly between Android Studio versions. If you cannot
+> find the template above, choose the closest "Empty Activity" option that uses views and Java.
 
 ## 8. Troubleshooting
 
@@ -399,7 +367,6 @@ see the [Getting started with Visual Studio Code](../../csharp/vscode/) tutorial
 | Emulator won't start | Hardware acceleration disabled | Enable VT-x/AMD-V in BIOS (Windows/Linux) or ensure Hypervisor is enabled (Mac) |
 | Emulator runs very slowly | No hardware acceleration | Install HAXM (Intel) or enable Hyper-V (Windows). On Apple Silicon, use arm64 images |
 | "HAXM is not installed" | Missing Intel HAXM | Install HAXM from SDK Manager (SDK Tools tab) or use Hyper-V instead |
-| AVD not visible in VSCode | AVD Manager extension not configured | Configure paths in VSCode AVD Manager settings |
 | ADB cannot connect | ADB server not running | Start ADB server with `adb start-server` |
 | Emulator freezes on boot | Insufficient RAM allocated | Edit AVD settings and reduce RAM or enable hardware acceleration |
 | "System UI isn't responding" | Emulator overloaded | Wipe data and cold boot the AVD, or increase allocated resources |
@@ -414,6 +381,4 @@ see the [Getting started with Visual Studio Code](../../csharp/vscode/) tutorial
 
 ## Next Steps
 
-- [Development Environment Setup](../dev-environment/) - Set up a containerised MAUI development environment
-- [Getting started with Visual Studio Code](../../csharp/vscode/) - Build and deploy MAUI apps to the emulator
 - [Git and GitHub](../github/) - Version control for your projects

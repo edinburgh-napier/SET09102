@@ -1,7 +1,7 @@
 ---
-title: SonaQube
+title: SonarQube
 parent: Tools
-has_children: true
+has_children: false
 has_toc: false
 nav_order: 4
 mermaid: true
@@ -11,7 +11,7 @@ katex: true
 # Using SonarQube for static code analysis
 
 [SonarQube](https://www.sonarsource.com/products/sonarqube/) is a popular tool for static code 
-analysis that integrates with many technologies and services including .NET and GitHub. It is 
+analysis that integrates with many technologies and services including Java, Gradle and GitHub. It is 
 based on the Clean Code concept and applies a bank of language-specific rules to check code for 
 poor quality such as violation of Clean Code conventions, syntax errors and code smells.
 
@@ -20,15 +20,15 @@ However, a free community version can be installed and run locally. It is distri
 standalone executable, so no installation is required. Running the executable starts a local 
 web server that provides a dashboard for configuration and viewing the results of an analysis. 
 Setting up integration with GitHub provides access to all the project metadata including 
-information about different branches. On the local computer, a .NET tool provides the integration 
-with SonarQube so that an analysis is run automatically when the code is built.
+information about different branches. On the local computer, the SonarScanner for Gradle plugin 
+provides the integration with SonarQube so that an analysis can be run from your Gradle build.
 
 {: .note-title}
 > <i class="fa-solid fa-circle-info"></i> Note
 >
-> SonarQube integrates with the local .NET installation and not with VSCode. You will not see 
-> any commands related to SonarQube on the VSCode command palette. Instead, you need to use some 
-> CLI commands to ensure your build is analysed.
+> The analysis is run by Gradle and not by Android Studio itself. You will not see any commands 
+> related to SonarQube in the Android Studio menus. Instead, you run a Gradle command in the 
+> Terminal tool window to ensure your code is analysed.
 
 ## 1. Install and run SonarQube
 
@@ -76,7 +76,7 @@ access the dashboard.
 5.  Login to SonarQube.
     
     By default, the bundled web server listens on port 9000. You can therefore access SonarQube by 
-    navigating to `http://localhost 9000` in a browser.
+    navigating to `http://localhost:9000` in a browser.
     
     The default username/password is admin/admin. You will be prompted to change the password on 
     the first login.
@@ -100,7 +100,7 @@ provided by GitHub to register the SonarQube app. You will need the following va
     Note that the app name must be unique across GitHub, hence the use of your username as an element.
 *   **Homepage URL**: HTTP://localhost:9000
 *   **Callback URL**: HTTP://localhost:9000
-*   SonaQube provides [guidance](https://docs.sonarsource.com/sonarqube/latest/devops-platform-integration/github-integration/setting-up-at-global-level/setting-up-github-app/) on the values that need to be set on the GitHub app. The main points are:
+*   SonarQube provides [guidance](https://docs.sonarsource.com/sonarqube/latest/devops-platform-integration/github-integration/setting-up-at-global-level/setting-up-github-app/) on the values that need to be set on the GitHub app. The main points are:
     *   Generate a client secret. This is a hexadecimal string that can be copied from the GitHub
         page once it has been generated.
     *   Generate a private key. This is in the form of a `*.pem` file which is automatically 
@@ -150,71 +150,137 @@ GitHub app you have just set up.
     
 4.  The next page gives you options for how to analyse your projects. Choose the _Locally_ option.
     
+    You will then be asked to choose the build technology for your project. Choose _Gradle_ so 
+    that SonarQube generates the commands that you need for a Gradle build.
+    
 5.  On the next page, generate a project token as shown in Fig. 4.
     
     ![Fig. 4. Generating a project token](images/project_token.png){: standalone #fig4 data-title="Generating a project token" }
     
-    The token is needed for communications between .NET and SonarQube. You will need to use the 
+    The token is needed for communications between the scanner and SonarQube. You will need to use the 
     value as part of the CLI command so you should copy it and keep it somewhere. The SonarQube interface does not allow you to recover a token value at a later date. If you lose a token value, you can always generate a new one.
     
 
-## 4. Install .NET scanner tool
+## 4. Add the SonarScanner plugin to Gradle
 
-The instructions for this section are provided in the SonarQube interface after selecting .NET Core 
-as the project type. They are reiterated here for completeness. If you run into any kind of 
-difficulty, please refer to the 
-[detailed instructions](https://docs.sonarsource.com/sonarqube/10.6/analyzing-source-code/scanners/sonarscanner-for-dotnet/).
+Analysis is performed by the [SonarScanner for Gradle](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner-for-gradle/). 
+This is a Gradle plugin, so there is no separate scanner tool to install. You only need to add the 
+plugin to your project's build.
 
-1.  Install the scanner tool using the command below at a terminal prompt.
+1.  Open the Gradle build file in the root of your project (`build.gradle` or `build.gradle.kts`) 
+    and add the plugin identified by `org.sonarqube` to the `plugins` block. In a `build.gradle` 
+    file (Groovy) this looks like
     
-    dotnet tool install --global dotnet-sonarscanner
+    ```groovy
+    plugins {
+        id "org.sonarqube" version "<current version>"
+    }
+    ```
     
-2.  Add the .NET tools directory to your PATH (if it is not already included).
+    and in a `build.gradle.kts` file (Kotlin) it looks like
     
-    This is similar to the process above for updating the PATH variable. Use the 
-    [System Settings](https://learn.microsoft.com/en-us/previous-versions/office/developer/sharepoint-2010/ee537574(v=office.14)) 
-    on Windows or edit the shell initialisation file on Mac or Linux. The directories to add are
+    ```kotlin
+    plugins {
+        id("org.sonarqube") version "<current version>"
+    }
+    ```
     
-    *   **Windows**: `%USERPROFILE%\\.dotnet\\tools`
-    *   **Mac or Linux**: `~/.dotnet/tools`
+    Replace `<current version>` with the latest version of the plugin. You can find it in the 
+    instructions that SonarQube displays for a Gradle project, or on the 
+    [Gradle Plugin Portal](https://plugins.gradle.org/plugin/org.sonarqube). If your project 
+    declares its plugin versions in a version catalogue, follow the pattern already used for the 
+    other plugins.
     
-    The tool installation command also tells you how to do this once it completes.
-    
-    Remember that updating your shell initialisation only affects new shells. On Mac or Linux, you 
-    can add the new PATH configuration in the same way as before. This is also true for the terminal 
-    pane in VSCode. The simplest solution is to close it and start a new one.
+2.  Sync the project in Android Studio so that Gradle picks up the change.
+
+If you run into any kind of difficulty, please refer to the 
+[detailed instructions](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner-for-gradle/).
 
 ## 5. Run an analysis
 
 Before using SonarQube, there is one housekeeping task that needs to be done in order to maintain 
-control over the GitHub repo. SonarQube creates a cache directory at the root of the solution which 
-must be excluded from the codebase.
-
-Edit the `.gitignore` file and add the following line:
-
-```sh
-.sonarqube
-```
+control over the GitHub repo. The scanner stores its working files beneath the `build` directory 
+of the project. Build output must not be committed, so check that your `.gitignore` file excludes 
+the `build` directory. The templates described in the GitHub tutorial normally do so.
 
 You are now ready to run an analysis for which you need both the _project key_ and the 
-_project token_. The SonarQube page allows to to copy and paste the commands that you need 
-with these values already embedded as shown in Fig. 5. just after you have created the token. 
-However, if you want to re-use the same token you should copy it and save it somewhere. The 
-SonarQube interface does not allow you to recover a token value at a later date.
+_project token_. The SonarQube page allows you to copy and paste the command that you need 
+with these values already embedded as shown in Fig. 5, just after you have created the token. 
+The commands displayed depend on the build technology you chose, so make sure that _Gradle_ is 
+selected. However, if you want to re-use the same token you should copy it and save it somewhere. 
+The SonarQube interface does not allow you to recover a token value at a later date.
 
 ![Fig. 5. SonarQube analysis commands](images/sonarqube_analysis_commands.png){: standalone #fig5 data-title="SonarQube analysis commands" }
 
-Three commands are needed to run the SonarQube analysis:
+For a Gradle build, a single command runs the analysis. It has the following form, where the 
+placeholders are replaced by your own values:
 
-1.  `dotnet sonarscanner begin`: This command includes the project key (1) and the project token (2). 
-    It essentially primes SonarQube to monitor the .NET build.
-2.  `dotnet buld`: This is the standard .NET CLI command for building a project.
-3.  `dotnet sonarscanner end`: This command includes the project key (3) and terminates the analysis. 
-    The results are then delivered to the web dashboard.
+```sh
+./gradlew sonar \
+  -Dsonar.projectKey=<project-key> \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.token=<project-token>
+```
 
-Copy each command in turn and paste it into a VSCode terminal.
+*   `./gradlew sonar`: This runs the `sonar` task provided by the plugin using the Gradle wrapper 
+    in your project. On Windows, use `gradlew.bat` in place of `./gradlew` and enter the whole 
+    command on one line.
+*   `-Dsonar.projectKey`: The key that identifies your project in SonarQube.
+*   `-Dsonar.host.url`: The address of your local SonarQube server.
+*   `-Dsonar.token`: The project token that you generated earlier.
 
-Once the last command terminates, go to the SonarQube dashboard to see the results.
+Copy the command from the SonarQube page and paste it into the Terminal tool window in Android 
+Studio, making sure that the terminal is open at the root folder of your project. The results are 
+delivered to the web dashboard when the task completes.
+
+Once the command terminates, go to the SonarQube dashboard to see the results.
+
+### Including test coverage
+
+By default, the summary reports zero coverage because the scanner does not know where to find 
+coverage data. [JaCoCo](https://docs.gradle.org/current/userguide/jacoco_plugin.html) is the 
+usual tool for measuring coverage in a Gradle build. For a standard Java module, apply the 
+JaCoCo plugin and enable the XML report that SonarQube reads:
+
+```groovy
+plugins {
+    id 'java'
+    id 'jacoco'
+}
+
+test {
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+    }
+}
+```
+
+The XML report is written to `build/reports/jacoco/test/jacocoTestReport.xml` by default. Run the 
+tests and generate the report before the analysis, and tell the scanner where the report is by 
+adding another property to the command:
+
+```sh
+./gradlew test jacocoTestReport sonar \
+  -Dsonar.projectKey=<project-key> \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.token=<project-token> \
+  -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml
+```
+
+{: .note-title}
+> <i class="fa-solid fa-circle-info"></i> Note
+>
+> An Android module is configured differently. Its unit tests are run by variant-specific tasks 
+> such as `testDebugUnitTest` rather than `test`, so the JaCoCo report task and the location of 
+> the XML report differ from the standard Java values shown above and must be configured for your 
+> project. Check the Android Gradle plugin and JaCoCo documentation for the setup that suits the 
+> versions you are using, and then set `sonar.coverage.jacoco.xmlReportPaths` to the location of 
+> the XML report that it produces.
 
 ## 6. Examine the results
 
@@ -222,8 +288,8 @@ The first analysis page shown in the SonarQube web interface is a summary like t
 
 ![Fig. 6. SonarQube analysis summary](images/sonarqube_summary.png){: standalone #fig6 data-title="SonarQube analysis summary" }
 
-The example analysis shown here was run against the version of the Notes project that includes the 
-migrations project. The summary shows that there are two potential reliability issues, 28 potential 
+The example analysis shown here is for a sample project that has no tests, and your own results 
+will differ. The summary shows that there are two potential reliability issues, 28 potential 
 maintainability issues and zero test coverage. You can hover your mouse cursor over some of the 
 elements on the page to learn more about what they mean.
 
@@ -247,7 +313,7 @@ file in terms of lines of code. The colour depends on the number of serious issu
 the file. In this case, they are all green indicating no major issues.
 
 The vertical axis of the graph denotes test coverage - in the example, there are no tests and so 
-all of the circular symbols apear at the top. The horizontal axis is technical debt (3) and its 
+all of the circular symbols appear at the top. The horizontal axis is technical debt (3) and its 
 units are the estimated time required to fix the issues identified.
 
 Most of the measures in the list are calculated by counting issues of particular kinds. However, 
@@ -270,7 +336,7 @@ Mac or Linux:
 ```sh
 sonar.sh stop
 ```
-If you would like SonaQube to start automatically where you boot your computer, you can configure 
+If you would like SonarQube to start automatically when you boot your computer, you can configure 
 it as a service. Doing this is beyond the scope of this tutorial, but the SonarQube documentation 
 provides clear 
 [instructions](https://docs.sonarsource.com/sonarqube/latest/setup-and-upgrade/configure-and-operate-a-server/operating-the-server/).

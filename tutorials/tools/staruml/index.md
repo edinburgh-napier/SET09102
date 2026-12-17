@@ -310,19 +310,19 @@ You can create similar documentation from your own model by choosing
 
 ## 11. Put the model to work
 
-In this final stage, we will use the model to generate some C# code that can be
+In this final stage, we will use the model to generate some Java code that can be
 used as the starting point for a development project. To do this, we will need
 to add an extension to StarUML.
 
-Open the extension manager from the **Tools** menu. Fin the extension called _C#_
-by Dongjoon Lee as shown in Fig. 5 and click _Install_.
+Open the extension manager from the **Tools** menu. Find the extension called _Java_
+as shown in Fig. 5 and click _Install_.
 
-![Fig. 5. The C# extension.](images/adding_cs_extension.png){: standalone #fig5}
+![Fig. 5. The Java extension.](images/adding_cs_extension.png){: standalone #fig5}
 
 The extension adds some new options to the **Tools** menu as shown in Fig. 6.
 Select the **Generate code...** option.
 
-![Fig. 6. C# options on the StarUML menu.](images/cs_options.png){: standalone #fig6}
+![Fig. 6. Java options on the StarUML menu.](images/cs_options.png){: standalone #fig6}
 
 Follow the prompts to generate your code and examine the results with a text
 editor. You will see that there is still a lot of detail to fill in, but the
