@@ -39,4 +39,4 @@ How they were handled: pieces of one graphic (rings, petals, the pyramid) are fl
 (`tools/compose_figure.py`) and placed in a picture placeholder with the labels as text beside it. Where a
 picture was only an empty shape under separate text (Processes 9, 20 and 24; DevOps 11), the idea was rebuilt
 with native cards or numbered columns instead. The Maintainability Index formula (Metrics 11) is text.
-The Maintainability Index formula and the pie chart were therefore not redrawn as pictures.
+The AI pie chart (slide 18) is kept as a picture, with its legend and figures as text.
