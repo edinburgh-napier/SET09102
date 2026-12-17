@@ -92,13 +92,14 @@ Your changes will be applied automatically to any new shell sessions.
 
 We already mentioned the root of the file system. That is the top-level directory which acts as
 the ancestor of all other directories. It is often useful, however, to identify a specific
-directory to act as the root for an individual project. A development project in Visual Studio
+directory to act as the root for an individual project. A development project in Android Studio
 uses this concept, and by default, project root directories are created in the
-`C:\Users\<username>\source\repos` directory on Windows. There are two major benefits to
-this approach. The first is that all project root directories are kept together which makes
-them easy to lcate if necessary. The second benefit is that it keeps each project independent
-and self-contained. While Visual Studio project share some features, they will also all be
-slightly different.
+`AndroidStudioProjects` folder in your home directory (for example `~/AndroidStudioProjects`
+on macOS and Linux, or `C:\Users\<username>\AndroidStudioProjects` on Windows). There are two
+major benefits to this approach. The first is that all project root directories are kept together
+which makes them easy to locate if necessary. The second benefit is that it keeps each project
+independent and self-contained. While Android Studio projects share some features, they will also
+all be slightly different.
 
 Other software tools such as git use the same concept of the root folder. Git is a distributed
 software coordination system where each developer has their own copy of the repository of
@@ -107,7 +108,7 @@ identify changes when it comes to committing and merging.
 
 It is important to understand, though, that although these two examples share the concept of the
 root folder, there is no intrinsic link between them. It would be perfectly possible, for example,
-to create a git repository that includes only part of a Visual Studio project. In that case, the
+to create a git repository that includes only part of an Android Studio project. In that case, the
 git root would be located in a subdirectory below the project root. Similarly, it is possible to
 include more than on project in the same git repository. In that case, each project would occupy
 a subdirectory of the git root. This is visualised in Fig. 4.
@@ -127,7 +128,7 @@ Fig. 4: Cases where the project root and git root are different
 ## Hidden files
 
 Many applications require configuration and state information to be saved so that the setting
-persist from one use of the application to the next. Visual Studio does this, as does git and
+persist from one use of the application to the next. Android Studio does this, as does git and
 many other common tools. Typically, this information is saved in a hidden file in the
 relevant root directory - i.e. git information is saved in the git root directory. The most
 common way to designate a file as hidden is to start its filename with a dot. Windows allows

@@ -66,7 +66,7 @@ In advance of issuing a PR, the developer should make sure that they have applie
 guidance and carried out the appropriate checks:
 
 * Have you checked the wider impact of your code changes?
-* Have you applied [coding conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
+* Have you applied [coding conventions](https://google.github.io/styleguide/javaguide.html)
   for the language you are working in?
 * Have you applied generic software engineering principles such as [SOLID](../unit1_code_quality/principles.md#solid)?
 * Have you checked for [code smells](../unit1_code_quality/code_smells.md#code-smells)?

@@ -11,11 +11,11 @@ nav_order: 1
 1. Set Up and Master Your Development Environment
 
     > Choose a development environment (IDE) that suits your language and project needs, such as 
-    > Visual Studio Code, JetBrains Rider, or Visual Studio for C#. Customise your IDE to make 
+    > Visual Studio Code, or Android Studio (IntelliJ IDEA) for Java. Customise your IDE to make 
     > development smoother.
     > 
     > * Install useful extensions: Use IDE extensions for linting (e.g., ESLint for JavaScript, 
-    >   Roslyn Analysers for C#), debugging, and Git integration to streamline your workflow.
+    >   Checkstyle or SpotBugs for Java), debugging, and Git integration to streamline your workflow.
     > * Learn shortcuts: Familiarise yourself with IDE keyboard shortcuts for navigation, searching, 
     >   and refactoring. This will speed up your work significantly.
     > * Automate tasks: Use tools like Task Runners (e.g., npm scripts, Gulp) to automate repetitive 
@@ -47,9 +47,9 @@ nav_order: 1
     > 
     > * Set up CI tools: Use tools like GitHub Actions, Travis CI, or Jenkins to automatically test 
     >   your code and catch issues early.
-    > * Write unit tests: Regularly write unit tests for the code you develop. For example, use xUnit 
-    >   or NUnit for C#, or Jest for JavaScript. This helps catch bugs early.
-    > * Run tests locally: Before pushing your code, run all tests locally (dotnet test for C#, 
+    > * Write unit tests: Regularly write unit tests for the code you develop. For example, use JUnit 5 
+    >   for Java, or Jest for JavaScript. This helps catch bugs early.
+    > * Run tests locally: Before pushing your code, run all tests locally (`./gradlew test` for Java, 
     >   npm test for JavaScript) to avoid breaking the build in the remote repository.
 
 4. Keep Your Code Clean and Readable
@@ -57,7 +57,7 @@ nav_order: 1
     > Focus on writing clean code that follows best practices for readability, maintainability, and 
     > consistency.
     > 
-    > * Use linters and formatters: Set up a linter (e.g., ESLint for JavaScript, StyleCop for C#) 
+    > * Use linters and formatters: Set up a linter (e.g., ESLint for JavaScript, Checkstyle for Java) 
     >   and a code formatter (e.g., Prettier) to enforce consistent code style. Many IDEs can 
     >   automatically apply formatting on save.
     > * Follow coding standards: Adhere to the team’s coding conventions and guidelines. This 

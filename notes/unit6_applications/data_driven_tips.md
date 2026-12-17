@@ -18,8 +18,9 @@ nav_order: 1
 
 2. Use an ORM to Simplify CRUD Operations
 
-    > An Object-Relational Mapper (ORM) like [Entity Framework](https://learn.microsoft.com/en-us/ef/) (C#), 
-    > [Hibernate](https://hibernate.org/) (Java), or [SQLAlchemy](https://www.sqlalchemy.org/) (Python) 
+    > An Object-Relational Mapper (ORM) like [Hibernate](https://hibernate.org/) (Java), 
+    > [Room](https://developer.android.com/training/data-storage/room) (Android) or 
+    > [SQLAlchemy](https://www.sqlalchemy.org/) (Python) 
     > makes CRUD operations simpler and more consistent. ORMs abstract much of the SQL needed to interact 
     > with the database, letting you work with database records as objects, which reduces boilerplate 
     > code and enforces best practices.
@@ -27,9 +28,8 @@ nav_order: 1
 3. Implement Database Migrations for Schema Changes
 
     > As your application evolves, database schema changes become inevitable. Use a migration tool (like 
-    > [Flyway](https://www.red-gate.com/products/flyway/), 
-    > [Django Migrations](https://docs.djangoproject.com/en/5.1/topics/migrations/), or 
-    > [Entity Framework Migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/?tabs=dotnet-core-cli)) 
+    > [Flyway](https://www.red-gate.com/products/flyway/) for Java projects or 
+    > [Django Migrations](https://docs.djangoproject.com/en/5.1/topics/migrations/) for Python projects) 
     > to handle schema changes systematically. Migrations allow you to version and apply changes 
     > incrementally, making updates consistent across development, test, and production environments.
 
@@ -37,13 +37,13 @@ nav_order: 1
 
     > Identify what data should be static (e.g., country codes, product categories) and dynamic (e.g., 
     > user-generated content). Store static data with controlled updates and dynamic data with frequent, 
-    > user-driven changes. This distinction helps optimize data retrieval and allows you to cache or 
+    > user-driven changes. This distinction helps optimise data retrieval and allows you to cache or 
     > preload static data for better performance.
 
 5. Separate Database Logic from Business Logic
 
     > Use a data access layer or repository pattern to isolate database operations from application logic. 
-    > This modular approach organizes code, making it easier to maintain and test. For example, you can 
+    > This modular approach organises code, making it easier to maintain and test. For example, you can 
     > encapsulate CRUD operations for each entity within a repository class rather than scattering 
     > queries throughout the application.
 
@@ -53,13 +53,13 @@ nav_order: 1
     > use transactions to ensure all steps succeed or none are applied. Transactions protect data 
     > integrity by preventing partial updates, making them essential for complex, multi-step operations.
 
-7. Use Parameterized Queries for Security
+7. Use Parameterised Queries for Security
 
-    > Protect your application from SQL injection by using parameterized queries or prepared statements. 
+    > Protect your application from SQL injection by using parameterised queries or prepared statements. 
     > Avoid building SQL queries with user inputs directly; most ORMs and database libraries support 
-    > parameterized queries by default, ensuring user input is handled safely.
+    > parameterised queries by default, ensuring user input is handled safely.
 
-8. Optimize Query Performance and Limit Data Fetching
+8. Optimise Query Performance and Limit Data Fetching
 
     > Avoid `SELECT *` queries and only retrieve the columns you need. This approach conserves resources 
     > and speeds up database interactions. Additionally, consider indexing frequently queried columns to 

@@ -88,24 +88,23 @@ during a merge or rebase, Git halts the process and highlights the conflicting l
 affected files, marked by special conflict markers (<<<<<, =====, >>>>>). Developers can manually 
 resolve conflicts by editing the file and choosing the correct changes to keep.
 
-Consider a situation where Developer A changes the date format in `Program.cs` to `YYYY-MM-DD`
-and in parallel, Developer B changes the same date format in `Program.cs` to `DD/MM/YYYY`. After 
+Consider a situation where Developer A changes the date format in `Main.java` to `YYYY-MM-DD`
+and in parallel, Developer B changes the same date format in `Main.java` to `DD/MM/YYYY`. After 
 attempting a merge, Git identifies the conflict and modifies the file to indicate the conflicting 
 changes as follows:
 
-```c#
-using System;
+```java
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
-class Program
-{
-    static void DisplayDate()
-    {
+public class Main {
+    static void displayDate() {
 <<<<<<< HEAD
-        string date = DateTime.Now.ToString("yyyy-MM-dd"); // Format: YYYY-MM-DD
+        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")); // Format: YYYY-MM-DD
 =======
-        string date = DateTime.Now.ToString("dd/MM/yyyy"); // Format: DD/MM/YYYY
+        String date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")); // Format: DD/MM/YYYY
 >>>>>>> feature-branch
-        Console.WriteLine($"Today's date is {date}");
+        System.out.println("Today's date is " + date);
     }
 }
 ```
@@ -122,23 +121,23 @@ The developer must manually resolve the conflict by choosing which date format t
 handling both formats. Here's an example of a potential resolution that gives flexibility for 
 both formats:
 
-```c#
-using System;
+```java
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
-class Program
-{
-    static void DisplayDate(string format = "YYYY-MM-DD")
-    {
-        string date;
-        if (format == "YYYY-MM-DD")
-        {
-            date = DateTime.Now.ToString("yyyy-MM-dd"); // Format: YYYY-MM-DD
+public class Main {
+    static void displayDate() {
+        displayDate("YYYY-MM-DD");
+    }
+
+    static void displayDate(String format) {
+        String date;
+        if (format.equals("YYYY-MM-DD")) {
+            date = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")); // Format: YYYY-MM-DD
+        } else {
+            date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")); // Format: DD/MM/YYYY
         }
-        else
-        {
-            date = DateTime.Now.ToString("dd/MM/yyyy"); // Format: DD/MM/YYYY
-        }
-        Console.WriteLine($"Today's date is {date}");
+        System.out.println("Today's date is " + date);
     }
 }
 ```

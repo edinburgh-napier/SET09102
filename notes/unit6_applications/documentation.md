@@ -153,123 +153,143 @@ so on. The benefit of this method is that it minimises the effort required on th
 the developer. It is also easy to ensure that the API documentation is kept synchronised
 with any code changes such as by including it in the Definition of Done.
 
-An open equivalent to javadoc that can be used with .NET projects is
-[Doxygen](https://www.doxygen.nl/). It makes use of similar standard code blocks as headers
-for significant code elements. A lot of information is extracted directly from the
+Javadoc is the standard documentation tool for the Java projects in this module. The
+`javadoc` tool is included in the JDK, and Android Studio can also run it from the
+*Tools > Generate JavaDoc* menu. It uses `/** ... */` comment blocks as headers for
+significant code elements. A lot of information is extracted directly from the
 source code, and the developer can also provide additional detail such as the meaning
-and data type of each parameter.
+of each parameter and the conditions under which an exception is thrown.
 
-Doxygen can be run using the command line, but it also has a wizard that provides a
-convenient graphical interface. When configuring Doxygen using either method, the
-important values to specified are
+Javadoc can be run using the command line, but the IDE dialog provides a
+convenient graphical interface to the same options. When configuring Javadoc using either
+method, the important values to specify are
 
-* **The run directory**
+* **The output directory** (`-d`)
 
-  This is not the installation directory for Doxygen, but the working directory. By
-  default, it is also the location where the outout will be generated.
+  This is not the installation directory for the JDK, but the location where the generated
+  pages are written. It is usually a folder outside the source tree.
 
-* **The source code directory**
+* **The source code directory** (`-sourcepath`)
 
-  This is the root directory of the .NET project. To ensure that all files in the hierarchy
-  are included in the documentation, check the *Scan recursively* option.
+  This is the root of the Java source tree, such as `app/src/main/java` in an Android
+  Studio project. To ensure that all packages in the hierarchy are included in the
+  documentation, name the top-level package using the `-subpackages` option (or select the
+  whole source folder in the IDE dialog).
 
-* **Extraction mode**
+* **Visibility**
 
-  The options here are *Documented entities only* or *All entities*. You can control
-  the content of the documentation by choosing the first option and only documenting
-  the entities that you want to be included.
+  The options `-public`, `-protected` (the default), `-package` and `-private` control
+  which members appear in the documentation. You can control the content of the
+  documentation by choosing the lowest level of visibility that you want to be included.
 
-* **Output formats**
+* **Output format**
 
-  These options allow you to choose HTML and/or LaTex. You can additionally choose to
-  include a navigation panel and search function in the HTML output.
+  Javadoc generates HTML. The output includes a navigation bar and a search field by
+  default, and these can be switched off with the `-noindex` and `-notree` options.
 
 * **Diagram options**
 
-  Doxygen has a built-in diagram generator which is usually sufficient.
+  Javadoc has no built-in diagram generator, but it does generate a class hierarchy page
+  and shows the inheritance of each class on its own page.
 
-For the majority of options, please see the [Doxygen documentation](https://www.doxygen.nl/manual/index.html).
-As a brief illustration, the following example is provided as a standard
-[C# example](https://github.com/dotnet/maui-samples/tree/main/7.0/Apps/WeatherTwentyOne).
-Explicit documentation has only been added to one source file,
-`src/WeatherTwentyOne/Services/WeatherService.cs` as shown in Fig. 5. The comments
-start with a delimiter, either `/!` for a single-line comment or `/*!` for a
-multi-line comment.
+For the majority of options, please see the [javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
+tool documentation. As a brief illustration, the following example is a Java
+`WeatherService` class that is loosely based on the weather service in the
+[WeatherTwentyOne](https://github.com/dotnet/maui-samples/tree/main/7.0/Apps/WeatherTwentyOne)
+sample app. Explicit documentation has been added to every public element of the class as
+shown in Fig. 5. Each comment starts with the delimiter `/**` and ends with `*/`. The first
+sentence is used as the summary, and block tags such as `@param`, `@return` and `@throws`
+describe the parameters, the return value and any exceptions.
 
-``` csharp
-using System.Net.Http.Json;
+``` java
+import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
 
-namespace WeatherClient2021;
-
-/*! The WeatherClient class retrieves information from the   
- *  configured weather service using HTTP
+/**
+ * Retrieves information from the configured weather service using HTTP.
+ *
+ * <p>The list of known locations is fixed, whereas forecasts are fetched from the
+ * remote service on request.
  */
+public class WeatherService {
+    /** Static list of locations. */
+    private static final List<Location> LOCATIONS = List.of(
+            new Location("Redmond", new Coordinate(47.6740, -122.1215), "62°"),
+            new Location("St. Louis", new Coordinate(38.6270, -90.1994), "74°"),
+            new Location("Boston", new Coordinate(42.3601, -71.0589), "54°"),
+            new Location("NYC", new Coordinate(40.7128, -74.0060), "63°"),
+            new Location("Amsterdam", new Coordinate(52.3676, 4.9041), "49°"),
+            new Location("Seoul", new Coordinate(37.5665, 126.9780), "56°"),
+            new Location("Johannesburg", new Coordinate(-26.2041, 28.0473), "62°"),
+            new Location("Rio", new Coordinate(-22.9068, -43.1729), "79°"),
+            new Location("Madrid", new Coordinate(40.4168, -3.7038), "71°"),
+            new Location("Buenos Aires", new Coordinate(-34.6037, -58.3816), "61°"),
+            new Location("Punta Cana", new Coordinate(18.5601, -68.3725), "84°"),
+            new Location("Hyderabad", new Coordinate(17.3850, 78.4867), "84°"),
+            new Location("San Francisco", new Coordinate(37.7749, -122.4194), "69°"),
+            new Location("Nairobi", new Coordinate(-1.2921, 36.8219), "67°"),
+            new Location("Lagos", new Coordinate(6.5244, 3.3792), "83°"));
 
-public class WeatherService : IWeatherService
-{
-    //! Static list of locations
-    static List<Location> locations = new()
-    {
-        new Location { Name = "Redmond", Coordinate = new Coordinate(47.6740, 122.1215), Icon = "fluent_weather_cloudy_20_filled.png", WeatherStation = "USA", Value = "62°" },
-        new Location { Name = "St. Louis", Coordinate = new Coordinate(38.6270, 90.1994), Icon = "fluent_weather_rain_showers_night_20_filled.png", WeatherStation = "USA", Value = "74°" },
-        new Location { Name = "Boston", Coordinate = new Coordinate(42.3601, 71.0589), Icon = "fluent_weather_cloudy_20_filled.png", WeatherStation = "USA", Value = "54°" },
-        new Location { Name = "NYC", Coordinate = new Coordinate(40.7128, 74.0060), Icon = "fluent_weather_cloudy_20_filled.png", WeatherStation = "USA", Value = "63°" },
-        new Location { Name = "Amsterdam", Coordinate = new Coordinate(52.3676, 4.9041), Icon = "fluent_weather_cloudy_20_filled.png", WeatherStation = "USA", Value = "49°" },
-        new Location { Name = "Seoul", Coordinate = new Coordinate(37.5665, 126.9780), Icon = "fluent_weather_cloudy_20_filled.png", WeatherStation = "USA", Value = "56°" },
-        new Location { Name = "Johannesburg", Coordinate = new Coordinate(26.2041, 28.0473), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "62°" },
-        new Location { Name = "Rio", Coordinate = new Coordinate(22.9068, 43.1729), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "79°" },
-        new Location { Name = "Madrid", Coordinate = new Coordinate(40.4168, 3.7038), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "71°" },
-        new Location { Name = "Buenos Aires", Coordinate = new Coordinate(34.6037, 58.3816), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "61°" },
-        new Location { Name = "Punta Cana", Coordinate = new Coordinate(18.5601, 68.3725), Icon = "fluent_weather_rain_showers_day_20_filled.png", WeatherStation = "USA", Value = "84°" },
-        new Location { Name = "Hyderabad", Coordinate = new Coordinate(17.3850, 78.4867), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "84°" },
-        new Location { Name = "San Francisco", Coordinate = new Coordinate(37.7749, 122.4194), Icon = "fluent_weather_sunny_20_filled.png", WeatherStation = "USA", Value = "69°" },
-        new Location { Name = "Nairobi", Coordinate = new Coordinate(1.2921, 36.8219), Icon = "fluent_weather_rain_20_filled.png", WeatherStation = "USA", Value = "67°" },
-        new Location { Name = "Lagos", Coordinate = new Coordinate(6.5244, 3.3792), Icon = "fluent_weather_partly_cloudy.png", WeatherStation = "USA", Value = "83°" }
-    };
+    private final WeatherApi api;
 
-    private readonly HttpClient httpClient;
-
-    //! WeatherService HTTP Client
-    public WeatherService(HttpClient httpClient)
-    {
-        this.httpClient = httpClient;
+    /**
+     * Creates a service that calls the weather service through the given client.
+     *
+     * @param api the HTTP client used to contact the weather service
+     */
+    public WeatherService(WeatherApi api) {
+        this.api = Objects.requireNonNull(api, "api");
     }
 
-    /*!
-     * List current static locations
-     * @param query (string) full or partial location name
+    /**
+     * Lists the current static locations.
+     *
+     * @param query full or partial location name
+     * @return the matching locations, or an empty list if there are none
+     * @throws NullPointerException if {@code query} is null
      */
-    public Task<IEnumerable<Location>> GetLocations(string query)
-        => Task.FromResult(locations.Where(l => l.Name.Contains(query)));
+    public List<Location> getLocations(String query) {
+        return LOCATIONS.stream().filter(l -> l.name().contains(query)).toList();
+    }
 
-    /*!
-     * Fetch weather forecast of specified location
-     * @param location (string) location name of a location
+    /**
+     * Fetches the weather forecast for the specified location.
+     *
+     * @param location the coordinates of the location
+     * @return the forecast returned by the weather service
+     * @throws IOException if the weather service cannot be reached
      */
-    public Task<WeatherResponse> GetWeather(Coordinate location)
-        => httpClient.GetFromJsonAsync<WeatherResponse>($"/weather/{location}");
+    public WeatherResponse getWeather(Coordinate location) throws IOException {
+        return api.get("/weather/" + location.latitude() + "," + location.longitude());
+    }
 }
 ```
 
 {: .figcaption}
-Fig. 5: Example Doxygen comments in a C# source file
+Fig. 5: Example Javadoc comments in a Java source file
 
-Fig. 6 shows the documentation that is generated when Doxygen is run on the example
+Fig. 6 shows the kind of documentation that is generated when Javadoc is run on the example
 code. The majority of the content is extracted directly from the code and the additional
 comments can be seen in the open page that corresponds to the file in Fig. 5. Fig. 6 also
-demonstrates the use of a navigation panel on the left, a search field at the top right and
-a generated inheritance diagram.
+demonstrates the use of a navigation bar at the top, a search field at the top right and
+a summary table of the methods, followed by the detailed description of each one.
 
-![Fig. 6: Example documentation generated by Doxygen](images/doxygen.png){: standalone #fig6 data-title="Example documentation generated by Doxygen" }
+![Fig. 6: Example documentation generated by Javadoc](images/doxygen.png){: standalone #fig6 data-title="Example documentation generated by Javadoc" }
 
-Please note that the documentation generated by Doxygen does not have to be stored in
+[Doxygen](https://www.doxygen.nl/) is a general-purpose alternative that can be used with
+many languages, including C++ and Python, and it can also read Javadoc-style comments. It is
+worth considering for projects that combine several languages and need a single set of
+documentation.
+
+Please note that the documentation generated by Javadoc does not have to be stored in
 the repository since it can be generated at any time. Generating the documentation
-pages might be included in the installation process for your application. In that case,
-the working directory would be outside the project hierarchy. Alternatively, a project
+pages might be included in the build process for your application. In that case,
+the output directory would be outside the project hierarchy. Alternatively, a project
 might prefer to save the generated pages in the repository to simplify the installation.
 That might be appropriate, for example, if you expect end users to download the code
 directly from GitHub. Saving the generated documentation means that they do not need to
-have Doxygen installed. The storage strategy is therefore a decision for the project team.
+run the tool themselves. The storage strategy is therefore a decision for the project team.
 
 {: .tip-title }
 > [<i class="fa-regular fa-lightbulb"></i> Tips for effective documentation](documentation_tips)

@@ -48,15 +48,15 @@ interact with a remote database but need quick access to frequently used data.
 ### Central (shared) database
 
 A shared database is an optimal storage solution for a software application when multiple users or 
-systems need concurrent access to the same set of data, ensuring consistency and synchronization 
+systems need concurrent access to the same set of data, ensuring consistency and synchronisation 
 across different platforms. This is particularly beneficial for web applications, enterprise systems, 
 and collaborative tools where real-time data sharing and updates are crucial. Shared databases 
-enable centralized data management, making it easier to maintain data integrity, enforce security 
+enable centralised data management, making it easier to maintain data integrity, enforce security 
 policies, and perform analytics across the entire dataset. They support robust transactional 
 capabilities and can handle complex queries and relationships, which is essential for applications 
 requiring ACID properties. Furthermore, shared databases facilitate scalability, allowing the 
 application to grow and accommodate more users and data without compromising performance. By using 
-a shared database, organizations can streamline operations, enhance collaboration, and provide a 
+a shared database, organisations can streamline operations, enhance collaboration, and provide a 
 unified view of critical information to all stakeholders.
 
 ### Relational vs NoSQL databases
@@ -74,7 +74,7 @@ volumes of unstructured or semi-structured data, such as in web applications, Io
 real-time analytics. They support eventual consistency models, allowing for distributed systems and 
 horizontal scalability across multiple nodes. NoSQL databases are well-suited for use cases 
 requiring high availability, rapid development cycles, and handling diverse data formats. They 
-excel in environments where schema flexibility, performance, and scalability are prioritized over 
+excel in environments where schema flexibility, performance, and scalability are prioritised over 
 rigid data consistency models typical of relational databases. Moreover, NoSQL databases often 
 integrate seamlessly with modern development practices and cloud-native architectures, enabling 
 agile development and deployment of applications at scale.
@@ -83,7 +83,7 @@ Despite the advantages of NoSQL databases, they come with some drawbacks. Ensuri
 for example, can be more complex due to the eventual consistency models typically used in NoSQL 
 databases. It becomes the developer's responsibility to implement custom logic for conflict 
 resolution and managing data integrity. Another drawback is the potential for increased application 
-complexity when dealing with denormalized data structures. This can lead to data redundancy and 
+complexity when dealing with denormalised data structures. This can lead to data redundancy and 
 additional effort in maintaining consistency across distributed systems. Moreover, while NoSQL 
 databases excel in scalability and performance, achieving these benefits often requires careful 
 consideration of data modelling and indexing strategies, as well as trade-offs between consistency 
@@ -156,8 +156,8 @@ the primary key of the relevant row in the `room` table.
   copy and there may be several shared instances used for testing. When one developer modifies the 
   database structure during feature development it needs to be replicated on all the other copies of 
   the database to keep them up to date. This can be a complicated process if done manually. For this 
-  reason, many technical environments including .NET implement the concept of database _migrations_ 
-  to help simplify the process and make it more manageable.
+  reason, many technical environments, including the Java tooling used in this module, implement the 
+  concept of database _migrations_ to help simplify the process and make it more manageable.
 
 ## Migrations
 
@@ -194,13 +194,22 @@ The solution adopted on many different technical platforms is to introduce the c
 _controlled migrations_. While the details may differ from one platform to another, the general 
 features are always the same:
 
-* Generate database update scripts from changes to the model files rather than making the changes 
-  directly against the database.
-* Generate downgrade scripts at the same time so that a migration can be reverted if necessary.
-* Provide a controlled way of running the generated scripts.
-* Maintain a record of all changes in sequence from a known baseline version of the database.
+* Express every database change as a script that is kept under version control rather than making 
+  the changes directly against the database. Some tools generate these scripts from changes to the 
+  model files, while others expect the developer to write them. 
+  [Flyway](https://flywaydb.org/documentation/), for example, uses _versioned migrations_: plain SQL 
+  files whose names carry a version number, such as `V1__create_users.sql` and 
+  `V2__add_full_name.sql`.
+* Where the tool supports it, provide a downgrade script so that a migration can be reverted. 
+  Otherwise, a change is reversed by adding a further migration.
+* Provide a controlled way of running the scripts. Flyway applies any migrations that have not yet 
+  been run, in version order, and the same scripts produce the same database structure every time 
+  they are run against an empty database.
+* Maintain a record of all changes in sequence from a known baseline version of the database. Once a 
+  migration has been applied and shared, it should not be edited. Flyway checks this by comparing 
+  checksums, and a further migration is used to make any correction.
 * Record the current migration level in the database itself so that its status can be queried 
-  for validation purposes.
+  for validation purposes. Flyway does this in a schema history table (`flyway_schema_history`).
 
 To solve the immediate problem, generating and applying migration scripts must be incorporated into 
 the team workflow. For the developer making the change, the sequence of actions would be something 
@@ -208,8 +217,8 @@ like this:
 
 1.  Identify the database change required.
 2.  Update the relevant model files.
-3.  Generate the migrations script.
-4.  Apply the migration script locally.
+3.  Write the versioned migration script (for example `V2__add_full_name.sql`).
+4.  Apply the migration script locally (Flyway runs it the next time the application or build migrates the database).
 5.  Update the code and test the changes.
 6.  Commit, push and request a review.
 7.  Action any changes arising from the review feedback.
@@ -228,7 +237,8 @@ While the general process is logical, it is very difficult to deal with all of t
 complications that can arise. For example, consider the situation where a developer needs to rename 
 a column in a table. A typical migration generation tool will parse the model file, discover that 
 a column that previously existed has disappeared and that a new column has been added. The script 
-will therefore be generated accordingly:
+will therefore be generated accordingly. When migrations are written by hand, as with Flyway, a 
+developer who thinks only about the new structure can easily write the same script:
 
 ```sql
 ALTER TABLE users DROP COLUMN name;
@@ -309,7 +319,7 @@ the same time.
 |                     | Objects                                                                                                                                                                                    | Relations                                                                                                                                                                                        |
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Data Representation | Objects encapsulate both state (attributes/properties) and behaviour (methods/functions). Objects are instances of classes, which define the data structure and behaviour.                 | Data is represented in tables (relations), where each table consists of rows (records) and columns (attributes). Tables are connected through relationships defined by primary and foreign keys. |
-| Schema Design       | The schema is designed based on classes and inheritance hierarchies, supporting encapsulation, polymorphism, and inheritance.                                                              | The schema is designed using normalization principles to reduce data redundancy and improve data integrity, focusing on tables and relationships.                                                |
+| Schema Design       | The schema is designed based on classes and inheritance hierarchies, supporting encapsulation, polymorphism, and inheritance.                                                              | The schema is designed using normalisation principles to reduce data redundancy and improve data integrity, focusing on tables and relationships.                                                |
 | Data Integrity      | Data integrity is maintained through encapsulation and the use of methods to control access and modifications to the object's data.                                                        | Data integrity is enforced using constraints such as primary keys, foreign keys, unique constraints, and check constraints.                                                                      |
 | Relationships       | Relationships between objects are typically established through references or pointers, allowing direct access to related objects.                                                         | Relationships between tables are established using foreign keys, and data is accessed using SQL queries that join tables based on these keys.                                                    |
 | Querying Data       | Data is accessed through method calls on objects, often using object query languages (e.g., HQL, JPQL) or ORM (Object-Relational Mapping) frameworks to translate object queries into SQL. | Data is accessed using SQL queries, which allow for complex querying and manipulation of data across multiple tables.                                                                            |
@@ -328,17 +338,21 @@ SELECT * FROM users WHERE id = 100;
 
 Using an ORM, this might become
 
-```c#
-Users.Find(100);
+```java
+User user = session.find(User.class, 100);
 ```
 
 Because it eliminates the need to embed SQL statements into the host coding language, using an ORM 
 simplifies the work of the developer and improves the productivity of the development team and the 
 maintainability of the resulting code. An ORM tool typically provides a range of other benefits 
 beyond the developer's comfort. For example, it often has features for performing database 
-migrations as described in section 3. This is true, for example, with 
-[Entity Framework](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/?tabs=dotnet-core-cli), 
-the standard Microsoft ORM used with .NET.
+migrations as described in section 3, although in Java projects it is more usual to pair the ORM with 
+a dedicated migration tool. In this module, the ORM is 
+[Hibernate](https://hibernate.org/orm/documentation/), the most widely used ORM for Java, and the 
+migrations are managed with [Flyway](https://flywaydb.org/documentation/). Both are JVM tools that 
+are normally used in server-side code. Android apps, such as the one you build in this module, 
+normally use [Room](https://developer.android.com/training/data-storage/room), a Google library that 
+provides an ORM-style layer over the on-device SQLite database and has its own support for migrations.
 
 As with most software tools, using an ORM often represents a trade-off between convenience and 
 performance. Because of the layer of abstraction that the ORM introduces, the developer no longer 
@@ -371,8 +385,10 @@ list would be a good idea.
 The main point is that both strategies are appropriate in different situations, and it is part of 
 the developer's job to decide which to use. Every ORM tool will default to either lazy or eager 
 loading, and the first step towards being able to control the strategy is knowing what the default 
-is. [Entity Framework](https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager) for 
-example defaults to lazy loading but provides a mechanism for switching to eager loaded when needed.
+is. [Hibernate](https://hibernate.org/orm/documentation/), for example, follows the Jakarta Persistence 
+defaults: associations to a single object (such as `@ManyToOne`) are loaded eagerly, while collections 
+(such as `@OneToMany`) are loaded lazily. In both cases, the default can be changed for an individual 
+association by setting its `fetch` attribute.
 
 ## The time dimension
 
@@ -457,9 +473,9 @@ An essential requirement in a data-driven application is the ability to view a s
 the form of a list. This is usually very easy to accomplish in most technical environments since 
 it is so common. There are many variations on the form that the list can take and some may depend 
 on the environment you are working in. In a web environment, for example, a list is typically 
-rendered in the form of an HTML table, while the .NET MAUI environment provides the 
-[ListView](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/listview?view=net-maui-8.0) 
-object.
+rendered in the form of an HTML table, while Android provides the 
+[RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview) 
+widget (and the older `ListView`).
 
 When thinking about the presentation of a list of records, it is important to consider the user's 
 requirements. For some use cases, they may need to 
@@ -533,7 +549,7 @@ code should be constructed so as to perform sufficient checking to avoid them.
 As mentioned in section 6, static data values may be used to populate dropdown lists for a single 
 record view page and to perform data validation before the data is stored in the database. Depending 
 on the frequency of CRUD operations, it may be efficient to adopt a 
-[caching strategy](https://learn.microsoft.com/en-us/dotnet/core/extensions/caching) to optimise 
+caching strategy to optimise 
 performance and avoid repeated calls to the database.
 
 ### Master-detail
@@ -552,5 +568,6 @@ isolation.
 
 ## Further reading
 
-*   [Microsoft Entity Framework Core documentation](https://learn.microsoft.com/en-us/ef/core/)
+*   [Hibernate ORM documentation](https://hibernate.org/orm/documentation/)
+*   [Flyway documentation](https://flywaydb.org/documentation/)
 *   [UI Design Patterns](https://ui-patterns.com/patterns)

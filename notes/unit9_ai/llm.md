@@ -280,7 +280,7 @@ than natural language. Notable examples include:
 * **GitHub [Copilot](https://github.com/features/copilot)**
 
   While Copilot itself is not a language model, it's a tool powered by OpenAI's Codex.
-  Integrated with Visual Studio Code, it assists developers by suggesting entire lines or
+  Integrated with editors such as Visual Studio Code and the JetBrains IDEs (including Android Studio), it assists developers by suggesting entire lines or
   blocks of code, helping them to write code faster and with fewer errors.
 
 * **Google's BERT for [Code Search](https://developers.google.com/code-search/)**

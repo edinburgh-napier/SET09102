@@ -20,20 +20,20 @@ nav_order: 1
 
     > GitHub Actions provides a wide range of predefined actions you can use to simplify your workflow, from 
     > setting up specific programming environments to running tests. For example, `actions/setup-node` or 
-    > `actions/setup-dotnet` can prepare your development environment with the correct version of Node.js or 
-    > .NET, which saves you the trouble of configuring each step manually.
+    > `actions/setup-java` can prepare your development environment with the correct version of Node.js or 
+    > Java (for example, the Temurin distribution of JDK 17), which saves you the trouble of configuring each step manually.
 
 3. Automate Dependency Installation
 
-    > Use GitHub Actions to automate the installation of dependencies as part of the workflow. In a .NET 
-    > project, for example, you can add a step to run `dotnet restore`, ensuring that all dependencies are in 
-    > place before building or testing the application. This step ensures consistency across all builds and 
+    > Use GitHub Actions to automate the installation of dependencies as part of the workflow. In a Java 
+    > project built with Gradle, for example, you can add a step to run `./gradlew build`, which downloads the 
+    > declared dependencies and ensures that they are in place before testing the application. This step ensures consistency across all builds and 
     > helps catch any missing dependencies early.
 
 4. Run Tests on Every Push
 
     > Configure your CI pipeline to run tests on each push or pull request. For example, in your .yml file, 
-    > include a command to execute unit tests, such as dotnet test for .NET projects. Running tests on every 
+    > include a command to execute unit tests, such as `./gradlew test` for Java projects. Running tests on every 
     > push helps catch issues early, and having the CI pipeline enforce this is a great way to ensure you 
     > don’t accidentally skip tests.
 

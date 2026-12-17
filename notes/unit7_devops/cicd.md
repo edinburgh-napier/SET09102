@@ -62,7 +62,7 @@ of undetected conflicts or environment-related errors.
 The second stage, _Dependency Installation_, involves downloading and configuring any 
 external libraries, frameworks, or modules that the code depends on to build and run 
 properly. These dependencies are typically specified in configuration files, such as a 
-`package.json` for Node.js projects, a `.csproj` file for .NET applications, or a 
+`package.json` for Node.js projects, a `build.gradle` file for Java and Android applications, or a 
 `requirements.txt` for Python projects. The CI/CD pipeline reads these configuration files to 
 ensure that all required dependencies are installed in the pipeline’s environment, mirroring 
 what the application would need in production. Installing dependencies is crucial for 
@@ -80,10 +80,10 @@ each time a developer commits to the central code repository. This automated pro
 that the codebase is continually validated and kept in a functional state, integrating any 
 new code seamlessly with the existing structure. The build process typically includes tasks 
 like compiling the code, linking dependencies, generating executable files, and sometimes 
-running initial tests, all without manual intervention. For a C# application for example, 
+running initial tests, all without manual intervention. For a Java application for example, 
 an automated build typically involves compiling the code using a tool like 
-[MSBuild](https://github.com/dotnet/msbuild), resolving dependencies via 
-[NuGet](https://www.nuget.org/), and generating an executable or library file. By automating 
+[Gradle](https://gradle.org/), resolving dependencies via a repository such as 
+[Maven Central](https://central.sonatype.com/), and generating a JAR or other packaged file. By automating 
 the build, CI systems provide immediate feedback on code integrity, catching errors early 
 and preventing issues from propagating through the development lifecycle.
 
@@ -91,8 +91,8 @@ and preventing issues from propagating through the development lifecycle.
 
 A key output of an automated build is the creation of _build artefacts_ — compiled versions or 
 components of the software that are ready for deployment or further testing. These artefacts 
-might include binaries, libraries, executables, or installation packages. For instance, in a 
-C# project, the build artefacts might include a `.dll` library or a `.exe` executable. In CI/CD, 
+might include binaries, libraries, executables, or installation packages. For instance, in an 
+Android project, the build artefacts might include a `.jar` library, an `.aab` app bundle or an `.apk` installable package. In CI/CD, 
 build artefacts serve as snapshots of a stable build that has passed through the initial 
 stages of verification, providing a consistent version of the codebase that can be used 
 across different environments (such as staging, testing, or production). Having reliable 
@@ -114,7 +114,7 @@ The types of tests in this stage typically include:
 * **Unit Tests**: Unit tests validate the functionality of individual functions, methods, 
   or classes in isolation. These tests ensure that each small component of the application 
   behaves as expected, and they run quickly, making them ideal for the CI/CD pipeline. For 
-  example, a unit test might check that a method in a C# class returns the correct result 
+  example, a unit test might check that a method in a Java class returns the correct result 
   for different inputs. In cases where certain unit tests depend on a specific database 
   schema, database migrations may be run in a limited scope at the start of the automated 
   testing stage to prepare the database structure. This ensures that any new or altered 
@@ -147,8 +147,7 @@ The types of tests in this stage typically include:
   for identifying gaps in test coverage and ensuring that critical parts of the application 
   are well-tested. Higher coverage provides greater confidence in the robustness of the code.
   Code coverage tools, such as 
-  [Coverlet](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage?tabs=linux) 
-  for .NET, [JaCoCo](https://www.eclemma.org/jacoco/) for Java, or 
+  [JaCoCo](https://www.eclemma.org/jacoco/) for Java, or 
   [Istanbul](https://istanbul.js.org/) for JavaScript, integrate into the CI/CD pipeline and 
   generate reports that show which parts of the code were executed by the tests and which 
   parts were not.

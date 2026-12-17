@@ -225,13 +225,16 @@ state of the system during execution. The
 engineer to verify the correct operation of properties and methods by defining
 
 * **preconditions** that must be met on entering the relevant code block
-* **postconditions** that define the expectations at the time the property or method code exists
-* **invariants** that specify conditions that should always be true is the code is operating correctly
+* **postconditions** that define the expectations at the time the property or method code exits
+* **invariants** that specify conditions that should always be true if the code is operating correctly
 
 The idea of code contracts was first introduced by Bertrand Meyer in the Eiffel language in 1986.
-Since then, support for contracts has been included in many common languages including C#. The
-[Microsoft documentaion](https://learn.microsoft.com/en-us/dotnet/framework/debug-trace-profile/code-contracts)
-explains how to use annotations to invoke the contract features and provides an illustrative example.
+Eiffel builds contracts into the language itself, and some other languages offer similar built-in
+or library support. Java has no dedicated contract syntax. Instead, contracts are expressed using
+ordinary argument checks that throw exceptions (for example `Objects.requireNonNull()` and
+`IllegalArgumentException`), Javadoc tags such as `@param`, `@return` and `@throws` that document
+the contract for callers, and the `assert` keyword for conditions that should always be true inside
+the code.
 
 The checks carried out as part of a code contract define the expectations at specific points in the
 code execution. Although they are generally used in unit tests, assertions can also be used in a
@@ -239,94 +242,141 @@ similar way. For example, a code contract for a class that calculates VAT might 
 net price is non-negative as a precondition, and that the VAT calculated is non-negative as a
 postcondition. This could be expressed as shown below:
 
-```c#
-using System;
-using System.Diagnostics.Contracts;
+```java
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.util.Objects;
 
-public class VatCalculator
-{
-    private const double VatRate = 0.2; // 20% VAT rate
+public class VatCalculator {
+    private static final double VAT_RATE = 0.2; // 20% VAT rate
 
-    public double CalculateVat(double amount)
-    {
-        // Precondition: Ensure that the amount is non-negative
-        Contract.Requires(amount >= 0, "Amount should be non-negative");
+    private final NumberFormat currencyFormat;
 
-        // Business logic: Calculate VAT
-        double vat = amount * VatRate;
+    public VatCalculator(NumberFormat currencyFormat) {
+        // Precondition: the collaborator must be supplied
+        this.currencyFormat = Objects.requireNonNull(currencyFormat, "currencyFormat");
+    }
 
-        // Postcondition: Ensure that the calculated VAT is non-negative
-        Contract.Ensures(vat >= 0, "Calculated VAT should be non-negative");
+    /**
+     * Calculates the VAT due on a net price.
+     *
+     * @param amount the net price; must not be negative
+     * @return the VAT due; never negative
+     * @throws IllegalArgumentException if {@code amount} is negative
+     */
+    public double calculateVat(double amount) {
+        // Precondition: ensure that the amount is non-negative
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount should be non-negative");
+        }
+
+        // Business logic: calculate VAT
+        double vat = amount * VAT_RATE;
+
+        // Postcondition: ensure that the calculated VAT is non-negative
+        if (vat < 0) {
+            throw new IllegalStateException("Calculated VAT should be non-negative");
+        }
+
+        return vat;
+    }
+
+    public String describe(double amount) {
+        double vat = calculateVat(amount);
+        return "VAT for " + currencyFormat.format(amount) + " is " + currencyFormat.format(vat);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        VatCalculator vatCalculator = new VatCalculator(NumberFormat.getCurrencyInstance(Locale.UK));
+
+        System.out.println(vatCalculator.describe(100));
+    }
+}
+```
+
+Note that the two kinds of failure signal different things. A violated precondition means that the
+*caller* has done something wrong, so an `IllegalArgumentException` is thrown (or
+`NullPointerException`, via `Objects.requireNonNull()`, for a missing argument). A violated
+postcondition means that the method itself is faulty, so an `IllegalStateException` is more
+appropriate. In both cases the code *fails fast*: it stops at the point where the problem is
+detected rather than allowing bad data to travel further through the system.
+
+The same checks could be carried out using assertions as shown below. Java assertions use the
+`assert` keyword, which has an important limitation: **assertions are disabled by default**. They
+only run when the JVM is started with the `-ea` (enable assertions) flag, which is normally set for
+tests and debugging but not for production. For that reason `assert` is suited to checking
+internal assumptions such as postconditions and invariants, where a failure always indicates a bug
+in our own code. It should not be used to validate the arguments of public methods or any input that
+cannot be trusted, because the check silently disappears when assertions are off. The precondition
+below therefore still uses an exception, and the assertions check the postcondition and an
+invariant.
+
+```java
+import java.text.NumberFormat;
+import java.util.Locale;
+
+public class VatCalculator {
+    private static final double VAT_RATE = 0.2; // 20% VAT rate
+
+    /**
+     * Calculates the VAT due on a net price.
+     *
+     * @param amount the net price; must not be negative
+     * @return the VAT due; never negative
+     * @throws IllegalArgumentException if {@code amount} is negative
+     */
+    public double calculateVat(double amount) {
+        // Precondition: untrusted input is always checked, whether or not assertions are enabled
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount should be non-negative");
+        }
+
+        // Invariant: the rate is a fixed property of this class and must be a valid proportion
+        assert VAT_RATE >= 0 && VAT_RATE <= 1 : "VAT rate should be between 0 and 1";
+
+        // Business logic: calculate VAT
+        double vat = amount * VAT_RATE;
+
+        // Postcondition: only checked when the JVM runs with -ea
+        assert vat >= 0 : "Calculated VAT should be non-negative";
 
         return vat;
     }
 }
 
-class Program
-{
-    static void Main()
-    {
-        var vatCalculator = new VatCalculator();
+public class Main {
+    public static void main(String[] args) {
+        VatCalculator vatCalculator = new VatCalculator();
 
         double amount = 100;
-        double vat = vatCalculator.CalculateVat(amount);
+        double vat = vatCalculator.calculateVat(amount);
 
-        Console.WriteLine($"VAT for {amount:C} is {vat:C}");
-    }
-}
-
-```
-
-The same checks could be carried out using assertions as shown below. Note that `Trace.Assert()`
-is used rather than `Debug.Assert()` since `Debug` references are removed from production code.
-
-```c#
-#define TRACE
-
-using System;
-using System.Diagnostics;
-
-public class VatCalculator
-{
-    private const double VatRate = 0.2; // 20% VAT rate
-
-    public double CalculateVat(double amount)
-    {
-        // Precondition: Ensure that the amount is non-negative
-        Trace.Assert(amount >= 0, "Amount should be non-negative");
-
-        // Business logic: Calculate VAT
-        double vat = amount * VatRate;
-
-        // Postcondition: Ensure that the calculated VAT is non-negative
-        Trace.Assert(vat >= 0, "Calculated VAT should be non-negative");
-
-        return vat;
-    }
-}
-
-class Program
-{
-    static void Main()
-    {
-        var vatCalculator = new VatCalculator();
-
-        double amount = 100;
-        double vat = vatCalculator.CalculateVat(amount);
-
-        Console.WriteLine($"VAT for {amount:C} is {vat:C}");
+        NumberFormat currency = NumberFormat.getCurrencyInstance(Locale.UK);
+        System.out.println("VAT for " + currency.format(amount) + " is " + currency.format(vat));
     }
 }
 ```
+
+When an assertion fails, the JVM throws an `AssertionError`, which is not meant to be caught and
+handled. The difference between the two mechanisms can be summarised as follows: exceptions
+protect the *public contract* of the code and are always active, whereas assertions document and
+test *assumptions made inside the code* and can be switched on during development and testing.
+Gradle's `test` task enables assertions for JVM unit tests by default, but on Android assertions are
+generally not enabled in a released app, which is another reason not to depend on them for
+security-relevant checks.
 
 ## Static analysis tools
 
 Many security errors can be detected by the identification of characteristic patterns in the code.
 This makes them amenable to static analysis and several tools are available that can scan code and
 pick them up. Some commonly-used static application security test (SAST) tools are listed below.
-All of them require a paid subscription and are cloud-based. There is a NuGet package that can
-be used to provide Intellisense hints in Visual Studio by using the Checkmarx API, but a
-subscription is still required.
+All of them require a paid subscription and are cloud-based. Some also provide IDE plugins, but a
+subscription is still required. Free, open-source tools can cover part of the same ground: for
+example, [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/) can be run from
+a Gradle build to scan third-party libraries for known vulnerabilities, and SonarQube reports
+security hotspots in source code.
 
 * [Fortify on Demand](https://www.microfocus.com/en-us/cyberres/application-security/fortify-on-demand)
 * [Veracode](https://www.veracode.com/products/binary-static-analysis-sast)

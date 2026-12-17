@@ -58,7 +58,7 @@ aims to bring to software development and operations.
 
 ## Example
 
-The example below uses AWS CloudFormation to create a scalable environment for a C# application. In this 
+The example below uses AWS CloudFormation to create a scalable environment for a Java application. In this 
 example, we use CloudFormation to define an 
 [Elastic Load Balancer](https://aws.amazon.com/elasticloadbalancing/) (ELB), an 
 [Auto Scaling Group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html), and an 
@@ -67,14 +67,14 @@ based on demand.
 
 ### AWS CloudFormation Template
 
-This CloudFormation template provisions resources necessary for a C# application to be scalable and 
+This CloudFormation template provisions resources necessary for a Java application to be scalable and 
 robust. The application runs on [EC2 instances](https://aws.amazon.com/pm/ec2/), which are automatically 
 scaled based on CPU usage. It includes an Application Load Balancer (ALB) to distribute traffic and an 
 RDS database to handle persistent data storage.
 
 ```yaml
 AWSTemplateFormatVersion: "2010-09-09"
-Description: Scalable C# Application Environment
+Description: Scalable Java Application Environment
 
 Parameters:
   KeyName:
@@ -101,7 +101,7 @@ Resources:
   LoadBalancer:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
     Properties:
-      Name: CSharpAppALB
+      Name: JavaAppALB
       Scheme: internet-facing
       Subnets: 
         - subnet-abc123  # replace with actual subnet IDs
@@ -112,7 +112,7 @@ Resources:
   LoadBalancerTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
-      Name: CSharpAppTargetGroup
+      Name: JavaAppTargetGroup
       Port: 80
       Protocol: HTTP
       VpcId: vpc-123456  # replace with actual VPC ID
@@ -129,7 +129,7 @@ Resources:
         - Type: forward
           TargetGroupArn: !Ref LoadBalancerTargetGroup
 
-  # Auto Scaling Group for C# application instances
+  # Auto Scaling Group for Java application instances
   AppAutoScalingGroup:
     Type: AWS::AutoScaling::AutoScalingGroup
     Properties:
@@ -166,8 +166,8 @@ Resources:
       UserData:
         Fn::Base64: !Sub |
           #!/bin/bash
-          # Install .NET SDK or ASP.NET runtime as needed
-          # Command to download and run your C# application here
+          # Install the JDK or JRE and start the application JAR
+          # Command to download and run your Java application here
           
   # RDS Database for application
   AppDatabase:
@@ -192,7 +192,7 @@ Resources:
 2. **Application Load Balancer (ALB)**: Distributes incoming HTTP traffic across multiple EC2 instances, 
    ensuring the application remains responsive as traffic scales.
 
-3. **Auto Scaling Group (ASG)**: Manages the EC2 instances running the C# application, automatically 
+3. **Auto Scaling Group (ASG)**: Manages the EC2 instances running the Java application, automatically 
    scaling up or down based on CPU utilisation (targeted at 50% here). This configuration helps the 
    application handle variable loads efficiently.
 
@@ -200,7 +200,7 @@ Resources:
    removing instances based on CPU usage, allowing it to meet demand dynamically.
 
 5. **Launch Configuration**: Specifies the EC2 instance type, AMI (Amazon Machine Image) ID, and initial 
-   setup script (such as commands to install the .NET runtime and run the C# application). It ensures that 
+   setup script (such as commands to install the Java runtime and run the Java application). It ensures that 
    each instance launched by the ASG is configured correctly.
 
 6. **RDS Database**: Provisions a Postgres database (or other compatible databases such as SQL Server for 
@@ -212,7 +212,7 @@ application environment, including load balancing, scaling, and database, is def
 easy to deploy and manage infrastructure in a DevOps pipeline. This approach aligns well with DevOps 
 principles, as it reduces manual intervention, improves infrastructure reliability, and supports rapid 
 changes in response to demand, which can be especially helpful in CI/CD workflows. If demand spikes, for 
-example, the ASG can automatically add more EC2 instances, ensuring that the C# application remains 
+example, the ASG can automatically add more EC2 instances, ensuring that the Java application remains 
 available and responsive. This example illustrates how CloudFormation can help automate infrastructure 
 provisioning, scaling, and deployment to support agile, DevOps-driven development.
 

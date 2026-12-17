@@ -20,12 +20,12 @@ nav_order: 1
 
     > For more extensive documentation, use structured comment systems such as 
     > [Javadoc](https://www.oracle.com/uk/technical-resources/articles/java/javadoc-tool.html) (for Java) 
-    > or [Doxygen](https://www.doxygen.nl/) (for C++, Python, etc.). These tools generate documentation 
+    > or [Doxygen](https://www.doxygen.nl/) (a general tool for C++, Python and other languages). These tools generate documentation 
     > automatically from specially formatted comments, making it easy to keep documentation up to date. 
     > Structured comments help you document complex classes, methods, parameters, and return types in a 
-    > consistent, organized way.
+    > consistent, organised way.
     >
-    > ```c#
+    > ```java
     > /**
     >  * Calculates the total price including tax.
     >  *
@@ -59,7 +59,7 @@ nav_order: 1
     > functionality, and how it fits into the larger system. This high-level documentation gives other 
     > developers context, making it easier to understand the code’s structure and goals. Structured 
     > comment systems can help with this by allowing you to add class or module descriptions that are
-    > automatically organized in the documentation.
+    > automatically organised in the documentation.
 
 6. Use Consistent Formatting and Structure
 
@@ -90,20 +90,20 @@ nav_order: 1
     > Examples make the documentation more practical and reduce the need for developers to experiment just 
     > to understand basic functionality.
     >
-    > ```c#
-    > /// <summary>
-    > /// Connects to the database using the provided connection string.
-    > /// </summary>
-    > /// <param name="connectionString">The database connection string.</param>
-    > /// <exception cref="DatabaseConnectionException">Thrown if unable to connect to the database.</exception>
-    > /// <example>
-    > /// <code>
-    > /// var database = new Database();
-    > /// database.Connect("Server=myServerAddress;Database=myDataBase;User Id=myUsername;Password=myPassword;");
-    > /// </code>
-    > /// </example>
-    > public void Connect(string connectionString)
-    > {
+    > ```java
+    > /**
+    >  * Connects to the database using the provided connection string.
+    >  *
+    >  * <p>Example:
+    >  * <pre>{@code
+    >  * Database database = new Database();
+    >  * database.connect("jdbc:postgresql://localhost:5432/mydb");
+    >  * }</pre>
+    >  *
+    >  * @param connectionString the database connection string
+    >  * @throws DatabaseConnectionException if unable to connect to the database
+    >  */
+    > public void connect(String connectionString) throws DatabaseConnectionException {
     >     // Implementation here
     > }
     > ```
@@ -133,8 +133,8 @@ nav_order: 1
 
     > For code that requires future improvements or has known limitations, use TODO comments. These comments help keep track of incomplete sections and serve as a reminder for future enhancements. For example:
     >
-    > ```c#
-    > // TODO: Optimize this loop for performance.
+    > ```java
+    > // TODO: Optimise this loop for performance.
     >```
     > 
     > When reviewing code, other developers will see these markers, helping them prioritize improvements.

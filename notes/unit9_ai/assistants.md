@@ -158,15 +158,15 @@ and functionality within the target codebase.
 >   on diverse text data, they are adept at parsing and responding to prompts written in 
 >   natural language.
 
-As a practical example, consider a developer working in C# who needs to create a function 
+As a practical example, consider a developer working in Java who needs to create a method 
 to calculate the sum of an array of integers. A simple prompt might be:
 
-> Write a C# function to sum an array.
+> Write a Java method to sum an array.
 
 To improve this prompt for better results, the developer could refine it to:
 
-> Please generate a C# function named 'CalculateSum' that accepts an array of integers 
-> and returns the sum. Ensure the function handles possible null inputs gracefully.
+> Please generate a Java method named 'calculateSum' that accepts an array of integers 
+> and returns the sum. Ensure the method handles possible null inputs gracefully.
 
 This refined prompt provides clear instructions and context, which helps the AI 
 understand the task better and consider edge cases like null inputs.
@@ -190,6 +190,14 @@ three examples - ChatGPT (GTP-4o), Claude (3.5 Sonnet) and Cursor to see how the
 
 > Create a .NET MAUI application for a conference attendee app to allow them to see the agenda 
 > and interact with speakers and other attendees.
+
+{: .note-title }
+> <i class="fa-solid fa-circle-info"></i> Recorded experiment
+>
+> This experiment used a .NET MAUI (C#) prompt and was run with the tool versions named above. The
+> prompt, the responses and the discussion are kept exactly as recorded, because translating them
+> would misrepresent what those tools produced. The .NET details are incidental: the lessons about how
+> the tools behave apply equally to a Java or Android project.
 
 Conference apps of this kind are in widespread use and all offer similar functionality, structure
 and presentation. The training data for all three example LLMs can therefore be expected to 

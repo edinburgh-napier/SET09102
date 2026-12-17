@@ -104,7 +104,7 @@ nav_order: 1
     > or update specific components without affecting others.
     > 
     > Example: Use interface-based designs in object-oriented programming to enforce separation 
-    > between subsystems. For example, in a C# project, define service interfaces that clients 
+    > between subsystems. For example, in a Java project, define service interfaces that clients 
     > interact with, keeping the underlying implementations decoupled and changeable.
 
 9. Design for Adaptation and Scalability

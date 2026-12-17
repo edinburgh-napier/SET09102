@@ -15,7 +15,7 @@ nav_order: 1
 
 2. Explore Available Tools
 
-    > Microsoft [Visio](https://learn.microsoft.com/en-us/visualstudio/modeling/walkthrough-generating-code-by-using-text-templates?view=vs-2022): 
+    > Microsoft Visio: 
     > Useful for diagramming and an easy entry point for learning about software architecture and 
     > process flows.
     > 

@@ -192,14 +192,12 @@ Consider a scenario where a developer is building an application that connects t
 such as a payment gateway, using an API key for authentication. An insecure but often tempting approach 
 might be to hardcode the API key directly into the application code:
 
-```c#
-public class PaymentService
-{
-    private readonly string ApiKey = "my-secret-api-key";
+```java
+public class PaymentService {
+    private final String apiKey = "my-secret-api-key";
 
-    public void ProcessPayment()
-    {
-        // Code to process payment using ApiKey
+    public void processPayment() {
+        // Code to process payment using apiKey
     }
 }
 ```
@@ -213,42 +211,35 @@ A more secure approach is for software engineers to manage sensitive information
 variables or configuration files stored securely outside the main codebase, or to use a secure configuration 
 management system. Using environment variables or secure configuration files allows sensitive information 
 to be referenced without being directly embedded in the source code. Here’s how the example can be securely 
-rewritten in C#:
+rewritten in Java:
 
-```c#
-public class PaymentService
-{
-    private readonly string ApiKey;
+```java
+public class PaymentService {
+    private final String apiKey;
 
-    public PaymentService()
-    {
-        ApiKey = Environment.GetEnvironmentVariable("PAYMENT_API_KEY");
+    public PaymentService() {
+        apiKey = System.getenv("PAYMENT_API_KEY");
     }
 
-    public void ProcessPayment()
-    {
-        // Code to process payment using ApiKey
+    public void processPayment() {
+        // Code to process payment using apiKey
     }
 }
 ```
 
 In this example, the API key is retrieved from an environment variable named `PAYMENT_API_KEY`, which is set 
-outside the code. This variable could be managed by configuration files, such as an `appsettings.json` file 
-in .NET, or injected through deployment scripts or CI/CD tools. Configuration files themselves should never 
+outside the code. This variable could be managed by configuration files, such as an `application.properties` 
+file in a Java server application, or injected through deployment scripts or CI/CD tools. Configuration files themselves should never 
 include raw secrets; instead, they should refer to secure storage solutions, like cloud provider secret 
 managers (e.g., [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html), 
 [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts)) or use 
 environment variables.
 
 When configuration files are necessary, they should be managed carefully. For example, sensitive 
-configurations might look like this in an appsettings.json file:
+configurations might look like this in an `application.properties` file:
 
-```json
-{
-    "PaymentService": {
-        "ApiKey": "Your-API-Key-Here"
-    }
-}
+```properties
+payment.service.api-key=Your-API-Key-Here
 ```
 
 In practice, this file would contain placeholders or references to environment-specific values rather than 
@@ -320,54 +311,58 @@ adaptable and functions as expected in different environments. Key practices for
 include using standardized libraries, avoiding platform-specific features, abstracting dependencies, and 
 externalizing configuration settings.
 
-In C# for example, an engineer can enhance portability by using .NET Core or the latest version of .NET 
-rather than .NET Framework, as .NET Core and newer versions of .NET are cross-platform, capable of running 
-on Windows, macOS, and Linux. For example, to create a portable file-reading function, the engineer should 
-avoid platform-specific paths (like `C:\` on Windows) and use `Path.Combine()` to construct file paths in a 
-way that works across operating systems as illustrated in the following example.
+In Java for example, the same compiled code can run on any platform with a suitable Java runtime, but 
+engineers can still introduce platform dependencies, such as file paths that only work on one operating 
+system. To create a portable file-reading function, the engineer should avoid platform-specific paths 
+(like `C:\` on Windows) and use the `java.nio.file` API (for example `Path.of()`) to construct file paths in 
+a way that works across operating systems as illustrated in the following example.
 
-```c#
-using System;
-using System.IO;
+```java
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
 
-public class FileReader
-{
-    public string ReadFile(string relativePath)
-    {
-        string filePath = Path.Combine(Directory.GetCurrentDirectory(), relativePath);
-        if (File.Exists(filePath))
-        {
-            return File.ReadAllText(filePath);
-        }
-        else
-        {
-            throw new FileNotFoundException("File not found: " + filePath);
+public class FileReader {
+    public String readFile(String relativePath) throws IOException {
+        Path filePath = Path.of(System.getProperty("user.dir"), relativePath);
+        try {
+            return Files.readString(filePath);
+        } catch (NoSuchFileException e) {
+            throw new NoSuchFileException("File not found: " + filePath);
         }
     }
 }
 ```
 
-In this code, `Path.Combine()` creates a file path that works on any platform, rather than hardcoding a path 
-structure that only works on a specific OS. Additionally, `Directory.GetCurrentDirectory()` retrieves the 
-application’s working directory, making it adaptable to different installation directories.
+In this code, `Path.of()` creates a file path that works on any platform, rather than hardcoding a path 
+structure that only works on a specific OS. Additionally, the `user.dir` system property holds the 
+application’s working directory, making it adaptable to different installation directories. (On Android, 
+apps do not have a meaningful working directory and read files through the `Context` APIs, but the principle 
+of avoiding hardcoded, platform-specific paths still applies.)
 
 Beyond paths, software engineers should externalize environment-specific configurations, such as API 
 endpoints, database connection strings, and credentials, into environment variables or configuration files. 
-For instance, the `appsettings.json` file in .NET can be used to store environment-specific configurations, 
-and these can be loaded at runtime based on the environment. This allows for easy adjustments without 
-modifying the code, enhancing portability by enabling the application to adapt to each environment dynamically.
-Because `appsettings.json` contains environment-specific configurations, such as database connection strings, 
-API keys, and other sensitive information it can expose sensitive data to unauthorized access if is committed
-to the code repository. To protect sensitive information and avoid security risks, it’s best practice to 
-exclude `appsettings.json` from version control (using a `.gitignore` file) and manage environment-specific 
-configurations through secure methods, like environment variables or a secure configuration management tool. 
-This approach helps maintain security and allows for environment-specific settings to be applied without 
-compromising sensitive information.
+For instance, an `application.properties` file in a Java server application can be used to store 
+environment-specific configurations, and these can be loaded at runtime based on the environment. In an 
+Android project, the equivalent is often the `local.properties` file, whose values can be exposed to the 
+code at build time through Gradle (for example via `BuildConfig` fields). This allows for easy adjustments 
+without modifying the code, enhancing portability by enabling the application to adapt to each environment 
+dynamically. Because such files may contain environment-specific configurations, such as database connection 
+strings, API keys, and other sensitive information, they can expose sensitive data to unauthorized access if 
+committed to the code repository. To protect sensitive information and avoid security risks, it’s best 
+practice to exclude these files from version control (using a `.gitignore` file; Android Studio projects 
+already ignore `local.properties` by default) and manage environment-specific configurations through secure 
+methods, like environment variables or a secure configuration management tool. Note that values compiled 
+into an Android app via `BuildConfig` can still be extracted from the installed app, so secrets that must 
+stay confidential are better kept on a server, with the Android Keystore used to protect any credentials 
+stored on the device. This approach helps maintain security and allows for environment-specific settings to 
+be applied without compromising sensitive information.
 
 Portability also benefits from careful dependency management. Engineers should avoid relying on 
 platform-specific libraries or features and, whenever possible, use standardized libraries or cross-platform 
 dependencies. For example, rather than using a Windows-specific library for cryptography, an engineer could 
-use the built-in .NET cryptographic libraries, which work across all .NET-supported platforms. This approach 
+use the standard Java cryptography APIs (the `java.security` and `javax.crypto` packages), which work across all platforms that run Java. This approach 
 not only increases the portability of the code but also reduces the risk of compatibility issues when 
 deploying to different operating systems or cloud providers.
 
