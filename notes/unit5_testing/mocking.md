@@ -42,9 +42,10 @@ replacing of dependencies without modifying the dependent class.
 
 In practice, dependency injection works hand in hand with Inversion of Control (IoC), a principle 
 in which the control of object creation and management is delegated to a container or framework. 
-For example, in frameworks like ASP.NET Core, the DI container manages dependencies 
-[automatically](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-8.0), 
-injecting them into classes as needed. This approach not only reduces tight coupling but also 
+In Java, constructor injection can be done by hand, as in the example below, or delegated to a 
+framework. For example, in frameworks like [Spring](https://spring.io/), or 
+[Dagger/Hilt](https://developer.android.com/training/dependency-injection/hilt-android) on Android, 
+the DI container manages dependencies automatically, injecting them into classes as needed. This approach not only reduces tight coupling but also 
 fosters a modular, testable architecture that is easier to maintain and adapt over time.
 
 ![Fig. 1. Tight (left) and loose (right) dependencies](images/dependency.png){: standalone #fig1 data-title="Tight (left) and loose (right) dependencies" }
@@ -67,60 +68,61 @@ in the context. The four main types of dependency injection are:
 The example below ([Wikipedia](https://en.wikipedia.org/wiki/Dependency_injection)) 
 shows how a video game system could decouple gamepad functionality
 from the rest of the system to allow for multiple implementations. Constructor injection
-is used to provide the appropriate gamepad implementation to the `GamePad` class at
+is used to provide the appropriate gamepad implementation to the `Gamepad` class at
 instantiation.
 
-``` c#
-using System;
+```java
+package videogame;
 
-namespace VideoGame;
-
-interface IGamepadFunctionality {
-    string GetGamepadName();
-    GamePadSettings GetCurrentSettings();
-    ...
+interface GamepadFunctionality {
+    String getGamepadName();
+    GamepadSettings getCurrentSettings();
+    double getVibrationPower();
+    // ...
 }
 
-class XBoxGamepad : IGamepadFunctionality {...}
-class PlaystationJoystick : IGamepadFunctionality {...}
-class SteamController : IGamepadFunctionality {...}
+class XBoxGamepad implements GamepadFunctionality { /* ... */ }
+class PlaystationJoystick implements GamepadFunctionality { /* ... */ }
+class SteamController implements GamepadFunctionality { /* ... */ }
 
 class Gamepad {
-    IGamepadFunctionality gamepadFunctionality;
+    private final GamepadFunctionality gamepadFunctionality;
 
-    public Gamepad(IGamepadFunctionality gamepadFunctionality) =>
-                   this.gamepadFunctionality = gamepadFunctionality;
-
-    public GamePadSettings GetCurrentSettings() {
-        GamePadSettings gamePadSettings = new(
-            this.gamepadFunctionality.GetVibrationPower();
-            ...
-        )
-        return gamePadSettings;
+    public Gamepad(GamepadFunctionality gamepadFunctionality) {
+        this.gamepadFunctionality = gamepadFunctionality;
     }
-    ...    
+
+    public GamepadSettings getCurrentSettings() {
+        GamepadSettings gamepadSettings = new GamepadSettings(
+            this.gamepadFunctionality.getVibrationPower()
+            // ...
+        );
+        return gamepadSettings;
+    }
+    // ...
 }
 
 class Program {
-    static void Main() {
-        var steamController = new SteamController();
-        var gamepad = new Gamepad(steamController);
-        ...
+    public static void main(String[] args) {
+        SteamController steamController = new SteamController();
+        Gamepad gamepad = new Gamepad(steamController);
+        // ...
     }
 }
 ```
 
 > **Notes**
 >
-> **Lines 5-9**: Define the interface implemented by each of the different gamepads
+> **Lines 3-8**: Define the interface implemented by each of the different gamepads
 >
-> **Line 16**: The `GamePad` class defines an internal member that implements the
+> **Line 15**: The `Gamepad` class defines an internal member that implements the
 > gamepad interface
 >
-> **Line 18**: The internal member is set when the `GamePad` object is instantiated based
+> **Lines 17-19**: The internal member is set when the `Gamepad` object is instantiated based
 > on the argument to the constructor
 >
-> **Line 34**: The service is created as a singleton object in the main program
+> **Lines 33-34**: The service is created in the main program and passed to the
+> `Gamepad` constructor
 
 ## Mocking
 
@@ -150,27 +152,26 @@ be used to provide the calling method with access to the dependent object.
 The general pattern for preparing a mock object consists of two steps. The first is to
 create the mock, ideally from an interface definition. The second step is to define the
 behaviour that is required for the test. Fig. 2 shows a code snippet that illustrates
-this with an example using the [moq](https://documentation.help/Moq/) library.
-We assume that we are going to test a method `DisplayCurrentGamepadSettings()` but we
+this with an example using the [Mockito](https://site.mockito.org/) library.
+We assume that we are going to test a method `showGamepadSettings()` but we
 do not want to be tied to using a physical gamepad. We therefore need a mock gamepad
 object.
 
-``` c#
-public void DisplayGamepadSettings_updates_ui_correctly()
-{
-    var mockGamepad = new Mock<IGamepadFunctionality>();
+```java
+@Test
+void displayGamepadSettings_updatesUiCorrectly() {
+    GamepadFunctionality mockGamepad = mock(GamepadFunctionality.class);
 
-    mockGamepadSettings = new GamePadSettings();
-    mockGamepadSettings.vibrationPower = 0.5;
-    ...
+    GamepadSettings dummySettings = new GamepadSettings(0.5);
+    // ...
 
-    mockGamepad
-        .Setup(x => x.GetCurrentSEttings())
-        .Returns(mockGamepadSettings);
+    when(mockGamepad.getCurrentSettings())
+            .thenReturn(dummySettings);
 
-    var gameDisplay = new GameDisplay(mockGamepad.Object);
-    gameDisplay.ShowGamepadSettings();
-    Assert.Equal(gameDisplay.GamepadPowerField.Text, mockGamepadSettings.vibrationPower.ToString());
+    GameDisplay gameDisplay = new GameDisplay(mockGamepad);
+    gameDisplay.showGamepadSettings();
+    assertEquals(String.valueOf(dummySettings.vibrationPower()),
+            gameDisplay.getGamepadPowerField().getText());
 }
 ```
 
@@ -181,13 +182,13 @@ Fig. 2: A unit test using dependency injection
 >
 > **Line 3**: Create mock object
 >
-> **Lines 5-7**: Create dummy return value
+> **Lines 5-6**: Create dummy return value
 >
-> **Lines 9-11**: Setup mock object behaviour
+> **Lines 8-9**: Setup mock object behaviour
 >
-> **Line 13**: Inject dependency into `GameDisplay()`
+> **Line 11**: Inject dependency into `GameDisplay`
 >
-> **Line 15**: Check that the display has been correctly updated
+> **Lines 13-14**: Check that the display has been correctly updated
 
 ## Mocking frameworks
 
@@ -205,7 +206,7 @@ faster and easier to maintain.
 Mocking frameworks generally offer several core features across languages:
 
 * **Mock Object Creation**: The ability to create a mock instance of a dependency (e.g., 
-  Mock<IDatabaseService>), allowing you to replace the real object with a controlled simulation.
+  `mock(DatabaseService.class)`), allowing you to replace the real object with a controlled simulation.
 * **Method Stubbing**: Setting up methods on mocks to return predefined responses or to throw 
   exceptions. For example, you can configure a database mock to return a specific user object when 
   a lookup method is called.
@@ -222,83 +223,44 @@ Mocking frameworks generally offer several core features across languages:
 ## Examples of Mocking Frameworks in Different Languages
 
 Mocking frameworks are widely available in many programming languages, each tailored to the 
-conventions of that language. Here’s an overview of commonly used mocking frameworks in C#, Java, 
+conventions of that language. Here’s an overview of commonly used mocking frameworks in Java 
 and Python.
-
-### Moq
-
-[Moq](https://github.com/devlooped/moq) is a popular mocking framework for .NET languages like C#. 
-It is known for its intuitive syntax and integration with the .NET unit testing ecosystem, making 
-it a preferred choice for developers working with C#.
-
-**Example**
-
-``` c#
-using Moq;
-using Xunit;
-
-public interface IUserRepository
-{
-    User GetUserById(int id);
-}
-
-public class UserService
-{
-    private readonly IUserRepository _repository;
-
-    public UserService(IUserRepository repository)
-    {
-        _repository = repository;
-    }
-
-    public string GetUserName(int id)
-    {
-        var user = _repository.GetUserById(id);
-        return user?.Name;
-    }
-}
-
-public class UserServiceTests
-{
-    [Fact]
-    public void GetUserName_ReturnsCorrectUserName()
-    {
-        // Arrange
-        var mockRepository = new Mock<IUserRepository>();
-        mockRepository.Setup(repo => repo.GetUserById(1)).Returns(new User { Id = 1, Name = "Alice" });
-
-        var userService = new UserService(mockRepository.Object);
-
-        // Act
-        var result = userService.GetUserName(1);
-
-        // Assert
-        Assert.Equal("Alice", result);
-        mockRepository.Verify(repo => repo.GetUserById(1), Times.Once);
-    }
-}
-```
-
-In this example, Moq is used to create a mock `IUserRepository` instance and to set up a response 
-for `GetUserById`. We verify that the method is called once and that the result is as expected. 
-Moq’s fluent API simplifies the setup, verification, and control of the mock behaviour.
 
 ### Mockito (Java)
 
 In Java, [Mockito](https://site.mockito.org/) is one of the most widely used mocking frameworks. 
-It offers a fluent API, similar to Moq, and integrates well with JUnit, Java’s common unit testing 
-framework.
+It offers a fluent API and integrates well with JUnit, Java’s common unit testing framework.
 
 **Example**
 
 ```java
-import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+record User(int id, String name) {}
+
+interface UserRepository {
+    User getUserById(int id);
+}
+
+class UserService {
+    private final UserRepository repository;
+
+    UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+
+    String getUserName(int id) {
+        User user = repository.getUserById(id);
+        return user != null ? user.name() : null;
+    }
+}
 
 class UserServiceTest {
     @Test
-    void getUserName_ReturnsCorrectUserName() {
+    void getUserName_returnsCorrectUserName() {
         // Arrange
         UserRepository mockRepository = mock(UserRepository.class);
         User user = new User(1, "Alice");
@@ -316,10 +278,12 @@ class UserServiceTest {
 }
 ```
 
-In this example, Mockito is used to mock the `UserRepository` interface. The when method allows us 
-to specify that `getUserById(1)` should return a User object with the name "Alice". The verify 
-method checks that `getUserById` was called exactly once. Mockito’s syntax is clean and makes 
-setting up expectations and verifications straightforward.
+In this example, `UserService` receives its `UserRepository` through its constructor, so the test can 
+supply a mock in place of a real repository. Mockito is used to mock the `UserRepository` interface. 
+The `when` method allows us to specify that `getUserById(1)` should return a `User` object with the 
+name "Alice". The `verify` method checks that `getUserById` was called exactly once. Mockito’s fluent 
+API simplifies the setup, verification, and control of the mock behaviour, and makes setting up 
+expectations and verifications straightforward.
 
 ### unittest.mock (Python)
 
@@ -372,5 +336,5 @@ skill for building a solid testing foundation.
 
 ## Further reading
 
-* [Using Moq: A Simple Guide to Mocking for .NET](https://www.codemag.com/Article/2305041/Using-Moq-A-Simple-Guide-to-Mocking-for-.NET)
-* [Unit Testing: Moq Framework](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/unit-testing-moq-framework)
+* [Mockito](https://site.mockito.org/)
+* [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)

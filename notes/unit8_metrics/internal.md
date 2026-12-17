@@ -75,7 +75,7 @@ the following simple example that illustrates the difference between cyclomatic 
 complexity scores.
 
 
-``` c#
+```java
 // METHOD A
 // 
 // Cyclomatic complexity = 4
@@ -98,7 +98,7 @@ int sumOfPrimes(int max) {
 
 
 
-``` c#
+```java
 // METHOD B
 //
 // Cyclomatic complexity = 4
@@ -127,7 +127,7 @@ better measure in this simple case.
 
 The maintainability index is a composite quantitative metric derived from factors like code complexity, 
 lines of code, and comments. It provides an overall indication of maintainability on a scale, usually from 
-0 to 100. Tools like Visual Studio’s code analysis or CodeClimate generate maintainability scores, helping 
+0 to 100. Tools like SonarQube or CodeClimate generate maintainability scores, helping 
 teams monitor and improve the codebase’s long-term health.
 
 The standard formula for calculating the Maintainability Index is:
@@ -284,24 +284,21 @@ with another, extend functionalities, or add new features without affecting a la
 High coupling, however, makes extensibility challenging, as modifications can lead to widespread changes and 
 potential errors.
 
-Consider the following example in C#:
+Consider the following example in Java:
 
-```c#
-public class OrderService
-{
-    private readonly PaymentService _paymentService;
-    private readonly ShippingService _shippingService;
+```java
+public class OrderService {
+    private final PaymentService paymentService;
+    private final ShippingService shippingService;
 
-    public OrderService(PaymentService paymentService, ShippingService shippingService)
-    {
-        _paymentService = paymentService;
-        _shippingService = shippingService;
+    public OrderService(PaymentService paymentService, ShippingService shippingService) {
+        this.paymentService = paymentService;
+        this.shippingService = shippingService;
     }
 
-    public void ProcessOrder(Order order)
-    {
-        _paymentService.ProcessPayment(order);
-        _shippingService.ScheduleDelivery(order);
+    public void processOrder(Order order) {
+        paymentService.processPayment(order);
+        shippingService.scheduleDelivery(order);
     }
 }
 ```
@@ -358,9 +355,9 @@ culture of the development team. Automated linters and formatting tools, like
 can be configured to enforce consistent styling, which helps with some criteria such as readability. 
 If you are working with the same language on a regular basis, you will gradually become aware of the 
 recognised best practices in that context. They are occasionally documented as is the case for 
-[C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions) and 
+[Java](https://google.github.io/styleguide/javaguide.html) and 
 they are often referred to in technical forums such as Stack Overflow. This illustrates the dynamic 
-nature of code conventions: an authority such as Microsoft may set out their expectations and update 
+nature of code conventions: an authority such as Google may set out their expectations and update 
 them over time as the language itself develops, and in parallel with that, a further set of preferences 
 will evolve among the user community.
 

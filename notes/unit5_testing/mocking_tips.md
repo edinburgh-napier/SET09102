@@ -17,8 +17,7 @@ nav_order: 1
 
 2. Use a Mocking Framework
 
-    > Mocking frameworks (like [Moq](https://github.com/devlooped/moq) in C#, 
-    > [Mockito](https://site.mockito.org/ in Java, or 
+    > Mocking frameworks (like [Mockito](https://site.mockito.org/) in Java or 
     > [unittest.mock](https://docs.python.org/3/library/unittest.mock.html) in Python) simplify 
     > creating and configuring mocks, allowing you to focus more on writing tests than on manually 
     > creating mock classes. Take time to learn the basics of a mocking library for your language, 

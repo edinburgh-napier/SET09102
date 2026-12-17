@@ -101,62 +101,72 @@ The method is called with the defined arguments and the result is captured in a 
 An *assertion* is essentially a test carried out on the result returned by the method under
 test. Unit testing frameworks provides various types of assertion statement, but the most
 common is the assertion of equality between the returned value and the expected value.
-The example C# code in Fig. 2 illustrates the use of the `Assert.AreEqual()` test.
+The example Java code in Fig. 2 illustrates the use of the JUnit `assertEquals()` assertion.
 
-``` c#
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.IO;
-using System;
+```java
+import org.junit.jupiter.api.Test;
 
-namespace HelloWorldTests
-{
-   [TestClass]
-   public class UnitTest1
-   {
-      private const string Expected = "Hello World!";
-      [TestMethod]
-      public void TestMethod1()
-      {
-         using (var sw = new StringWriter())
-         {
-            Console.SetOut(sw);
-            HelloWorld.Program.Main();
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
-            var result = sw.ToString().Trim();
-            Assert.AreEqual(Expected, result);
-         }
-      }
-   }
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class HelloWorldTest {
+    private static final String EXPECTED = "Hello World!";
+
+    @Test
+    void main_withNoArguments_printsHelloWorld() {
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buffer));
+        try {
+            HelloWorld.main(new String[0]);
+
+            String result = buffer.toString().trim();
+            assertEquals(EXPECTED, result);
+        } finally {
+            System.setOut(originalOut);
+        }
+    }
 }
 ```
 
 {: .figcaption}
-Fig. 2: Example unit test in C#
+Fig. 2: Example unit test in Java (JUnit 5)
 
 > #### Notes
 >
-> **Line 1**: Unit testing functions are defined in the
-> [Microsoft.VisualStudio.TestTools.UnitTesting](https://learn.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting?view=visualstudiosdk-2022) namespace.
+> **Lines 1-6**: The `@Test` annotation and the assertion methods are defined in the
+> [JUnit 5](https://junit.org/junit5/docs/current/user-guide/) packages `org.junit.jupiter.api`
+> and `org.junit.jupiter.api.Assertions`. The static import allows `assertEquals()` to be
+> called without the class name.
 >
-> **Line 7**: This annotation is required when using
-> [MSTest](https://learn.microsoft.com/en-us/visualstudio/test/using-microsoft-visualstudio-testtools-unittesting-members-in-unit-tests?view=vs-2022)
-> in Visual Studio.
+> **Line 9**: This line defines the expected output
 >
-> **Line 10**: This line defines the expected output
+> **Line 11**: This annotation tells JUnit that the method below is a test. JUnit finds
+> and runs every method annotated with `@Test`.
 >
-> **Line 11**: This annotation is required by MSTest
+> **Lines 13-15**: The standard output stream is replaced with an in-memory buffer so that
+> the text printed by the program can be captured. The original stream is saved first so that
+> it can be restored.
 >
 > **Lines 17 & 19**: The method under test is called and the output captured in the `result`
 > variable.
 >
 > **Line 20**: An assertion is used to test whether the expected and actual values are the same.
+> The expected value is the first argument to `assertEquals()` and the actual value is the second.
+>
+> **Lines 21-23**: The `finally` block restores the original output stream, whether or not the
+> assertion succeeds.
 
 ### 3. Teardown
 
 After the test has been run, any fixtures that were created in the first stage need to be
 removed. This process is commonly called `teardown`, although some frameworks use different
-terminology. MSTest, for example, uses *assembly* and *cleanup* instead of *setup* and
-*teardown*.
+terminology. In JUnit 5, methods annotated with `@BeforeEach` run before every test and
+methods annotated with `@AfterEach` run after every test, so teardown code such as restoring
+`System.out` could be moved out of the `finally` block in Fig. 2 into an `@AfterEach` method.
+`@BeforeAll` and `@AfterAll` do the same job once for the whole test class.
 
 ## Good practice for unit tests
 
@@ -164,15 +174,15 @@ terminology. MSTest, for example, uses *assembly* and *cleanup* instead of *setu
 
 The clean code practice of using clear an unambiguous names for tests is very
 useful here - it helps to identify exactly what has gone wrong if a test fails. For example,
-we could imagine calling the maximum value test something like `TestMaxBasketValue()` and
+we could imagine calling the maximum value test something like `testMaxBasketValue()` and
 for a while, we might remember what that meant. Once it was just ine test among hundreds,
 it would help to give it a more descriptive name such as
-`TestBasketValueDoesNotExceedMaxValueLimit()`. The inconvenience of typing in a long name
+`testBasketValueDoesNotExceedMaxValueLimit()`. The inconvenience of typing in a long name
 (once), is easily outweighed by the way it explains what has gone wrong when the test
 fails unexpectedly.
 
-[Microsoft](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices)
-recommends that test names should have three parts:
+A common convention is that test names should have three parts, as in the
+`main_withNoArguments_printsHelloWorld()` example in Fig. 2:
 
 * The name of the method being tested.
 * The scenario under which it's being tested.
@@ -281,4 +291,4 @@ the general strategy should be to avoid testing private elements.
 
 * Software Testing [(O'Regen, 2022, Ch. 8)](https://link-springer-com.napier.idm.oclc.org/chapter/10.1007/978-3-031-07816-3_8)
 * Unit testing : principles, practices, and patterns [Khorikov, 2020](https://napier.primo.exlibrisgroup.com/permalink/44NAP_INST/13v8mut/alma9923667243102111)
-* [Unit testing best practices with .NET Core and .NET Standard](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices)
+* [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)

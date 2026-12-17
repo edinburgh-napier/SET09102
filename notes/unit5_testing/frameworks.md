@@ -23,9 +23,7 @@ automatically with every code change, thus helping to catch issues early in the 
 
 Choosing the right testing framework depends on the programming language, project requirements, 
 and type of testing needed. Some popular examples include 
-[JUnit](https://junit.org/junit5/) and [TestNG](https://testng.org/) for Java, 
-[MSTest](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-mstest) and 
-[xUnit](https://xunit.net/) for C#,
+[JUnit](https://junit.org/junit5/) and [TestNG](https://testng.org/) for Java,
 [pytest](https://docs.pytest.org/en/stable/) for Python, and 
 [Jest](https://jestjs.io/) and [Mocha](https://mochajs.org/) for JavaScript. 
 These frameworks often come with extensive libraries, plugins, and community support, helping 
@@ -63,222 +61,221 @@ Core concepts include:
 
 In all testing frameworks, assertions are used to verify that the outcome of a test matches the 
 expected result. These assertions form the basis of unit testing, providing feedback on whether 
-the code behaves as intended. Here are some common assertions in xUnit, a common framework for 
-.NET, along with examples of their usage.
+the code behaves as intended. Here are some common assertions in JUnit 5 (also known as JUnit 
+Jupiter), the most widely used testing framework for Java, along with examples of their usage. The 
+examples assume the assertion methods have been imported with 
+`import static org.junit.jupiter.api.Assertions.*;`.
 
-1. **`Assert.Equal`**
+1. **`assertEquals`**
 
     This assertion checks if two values are equal. It’s typically used for verifying that a method 
     returns the correct result.
     
-    ```c#
-    [Fact]
-    public void Add_ReturnsCorrectSum()
-    {
+    ```java
+    @Test
+    void add_returnsCorrectSum() {
         // Arrange
         int a = 3;
         int b = 2;
         int expected = 5;
-        var calculator = new Calculator();
+        Calculator calculator = new Calculator();
     
         // Act
-        int result = calculator.Add(a, b);
+        int result = calculator.add(a, b);
     
         // Assert
-        Assert.Equal(expected, result);
+        assertEquals(expected, result);
     }
     ```
 
 {: .note-title }
 > <i class="fa-solid fa-circle-info"></i> Note
 >
-> Note the use of the `[Fact]` attribute which defines a test method in xunit. Any method 
-> marked with `[Fact]` is considered a test case by xUnit and will be executed by the test 
-> runner. Tests with the `[Fact]` attribute do not take parameters and are typically used for 
-> straightforward, independent tests. For parameterised tests, the `[Theory]` attribute is
-> used in conjunction with the `[InlineData]` attribute which supplies the test data as in the
-> below.
-> ```c#
-> [Theory]
-> [InlineData(2, 3, 5)]
-> [InlineData(-1, 1, 0)]
-> [InlineData(0, 0, 0)]
-> public void Add_ReturnsCorrectSum_ForVariousInputs(int a, int b, int expected)
-> {
->     var calculator = new Calculator();
->     int result = calculator.Add(a, b);
->     Assert.Equal(expected, result);
+> Note the use of the `@Test` annotation which defines a test method in JUnit. Any method 
+> marked with `@Test` is considered a test case by JUnit and will be executed by the test 
+> runner. Tests with the `@Test` annotation do not take parameters and are typically used for 
+> straightforward, independent tests. For parameterised tests, the `@ParameterizedTest` annotation 
+> is used in conjunction with a source annotation such as `@CsvSource`, which supplies the test 
+> data as in the below.
+> ```java
+> @ParameterizedTest
+> @CsvSource({
+>     "2, 3, 5",
+>     "-1, 1, 0",
+>     "0, 0, 0"
+> })
+> void add_returnsCorrectSum_forVariousInputs(int a, int b, int expected) {
+>     Calculator calculator = new Calculator();
+>     int result = calculator.add(a, b);
+>     assertEquals(expected, result);
 > }
 > ```
-> For more information about attributes, please refer to the 
-> [xunit documentation](https://xunit.net/docs/comparisons).
+> For more information about annotations, please refer to the 
+> [JUnit 5 user guide](https://junit.org/junit5/docs/current/user-guide/).
 
 
-2. **`Assert.NotEqual`**
+2. **`assertNotEquals`**
 
     This assertion checks that two values are not equal. It can be useful when ensuring that an 
     operation returns an unexpected result under certain conditions.
     
-    ```c#
-    [Fact]
-    public void Add_DoesNotReturnIncorrectSum()
-    {
+    ```java
+    @Test
+    void add_doesNotReturnIncorrectSum() {
         // Arrange
         int a = 3;
         int b = 2;
         int incorrectResult = 6;
-        var calculator = new Calculator();
+        Calculator calculator = new Calculator();
     
         // Act
-        int result = calculator.Add(a, b);
+        int result = calculator.add(a, b);
     
         // Assert
-        Assert.NotEqual(incorrectResult, result);
+        assertNotEquals(incorrectResult, result);
     }
     ```
 
-3. **`Assert.True` / `Assert.False`**
+3. **`assertTrue` / `assertFalse`**
 
     These assertions check if a condition is true or false, respectively. They’re useful for 
     validating boolean results or conditions within your tests.
     
-    ```c#
-    [Fact]
-    public void IsAdult_ReturnsTrueForAge18OrMore()
-    {
+    ```java
+    @Test
+    void isAdult_returnsTrueForAge18OrMore() {
         // Arrange
         int age = 20;
-        var user = new User { Age = age };
+        User user = new User(age);
     
         // Act
-        bool result = user.IsAdult();
+        boolean result = user.isAdult();
     
         // Assert
-        Assert.True(result);
+        assertTrue(result);
     }
     
-    [Fact]
-    public void IsAdult_ReturnsFalseForAgeBelow18()
-    {
+    @Test
+    void isAdult_returnsFalseForAgeBelow18() {
         // Arrange
         int age = 16;
-        var user = new User { Age = age };
+        User user = new User(age);
     
         // Act
-        bool result = user.IsAdult();
+        boolean result = user.isAdult();
     
         // Assert
-        Assert.False(result);
+        assertFalse(result);
     }
     ```
 
-4. **`Assert.Null` / `Assert.NotNull`**
+4. **`assertNull` / `assertNotNull`**
 
     These assertions verify whether an object is null or not null. They’re useful for testing 
     methods that return optional values, objects that may not be initialised, or error handling 
     scenarios.
     
-    ```c#
-    [Fact]
-    public void GetUser_ReturnsNullForNonexistentUserId()
-    {
+    ```java
+    @Test
+    void getUser_returnsNullForNonexistentUserId() {
         // Arrange
         int userId = 999;
-        var userService = new UserService();
+        UserService userService = new UserService();
     
         // Act
-        var user = userService.GetUser(userId);
+        User user = userService.getUser(userId);
     
         // Assert
-        Assert.Null(user);
+        assertNull(user);
     }
     
-    [Fact]
-    public void GetUser_ReturnsUserObjectForExistingUserId()
-    {
+    @Test
+    void getUser_returnsUserObjectForExistingUserId() {
         // Arrange
         int userId = 1;
-        var userService = new UserService();
+        UserService userService = new UserService();
     
         // Act
-        var user = userService.GetUser(userId);
+        User user = userService.getUser(userId);
     
         // Assert
-        Assert.NotNull(user);
+        assertNotNull(user);
     }
     ```
     
-5. **`Assert.Contains` / `Assert.DoesNotContain`**
+5. **Checking that a collection contains an item**
 
-    These assertions are used to verify if a collection contains a specific item or not. They’re 
-    helpful when validating results in lists or arrays.
+    These checks verify if a collection contains a specific item or not. They’re helpful when 
+    validating results in lists or sets. JUnit 5 has no dedicated `assertContains`; instead, you 
+    combine `assertTrue` (or `assertFalse` for the opposite check) with the collection’s own 
+    `contains` method. Note that `contains` relies on the item’s `equals` method, so the `User` 
+    class needs a suitable `equals` implementation (a `record` provides one automatically). 
+    Passing a message as the final argument makes the failure output easier to read.
     
-    ```c#
-    [Fact]
-    public void GetAllUsers_ContainsSpecificUser()
-    {
+    ```java
+    @Test
+    void getAllUsers_containsSpecificUser() {
         // Arrange
-        var userService = new UserService();
-        var expectedUser = new User { Id = 1, Name = "Alice" };
+        UserService userService = new UserService();
+        User expectedUser = new User(1, "Alice");
     
         // Act
-        var users = userService.GetAllUsers();
+        List<User> users = userService.getAllUsers();
     
         // Assert
-        Assert.Contains(expectedUser, users);
+        assertTrue(users.contains(expectedUser), "Expected the list to contain Alice");
     }
     ```
     
-6. **`Assert.Throws`**
+6. **`assertThrows`**
 
     This assertion checks if a specific exception is thrown, which is useful for testing error 
     handling and edge cases.
     
-    ```c#
-    [Fact]
-    public void Withdraw_ThrowsExceptionForInsufficientFunds()
-    {
+    ```java
+    @Test
+    void withdraw_throwsExceptionForInsufficientFunds() {
         // Arrange
-        var account = new BankAccount();
-        account.Deposit(100);
+        BankAccount account = new BankAccount();
+        account.deposit(100);
     
         // Act & Assert
-        Assert.Throws<InvalidOperationException>(() => account.Withdraw(200));
+        assertThrows(IllegalStateException.class, () -> account.withdraw(200));
     }
     ```
 
-7. **`Assert.Empty` / `Assert.NotEmpty`**
+7. **Checking that a collection is empty or not empty**
 
-    These assertions verify if a collection is empty or not empty. They are useful for checking 
-    whether a method correctly returns an empty list or adds items to a collection.
+    As with `contains`, JUnit 5 has no dedicated empty or not-empty assertions, so you use 
+    `assertTrue(collection.isEmpty())` and `assertFalse(collection.isEmpty())`. These are useful 
+    for checking whether a method correctly returns an empty list or adds items to a collection.
     
-    ```c#
-    [Fact]
-    public void GetUserTransactions_ReturnsEmptyListForNewAccount()
-    {
+    ```java
+    @Test
+    void getUserTransactions_returnsEmptyListForNewAccount() {
         // Arrange
-        var account = new BankAccount();
+        BankAccount account = new BankAccount();
     
         // Act
-        var transactions = account.GetUserTransactions();
+        List<Transaction> transactions = account.getUserTransactions();
     
         // Assert
-        Assert.Empty(transactions);
+        assertTrue(transactions.isEmpty());
     }
     
-    [Fact]
-    public void GetUserTransactions_ReturnsNonEmptyListAfterDeposit()
-    {
+    @Test
+    void getUserTransactions_returnsNonEmptyListAfterDeposit() {
         // Arrange
-        var account = new BankAccount();
-        account.Deposit(100);
+        BankAccount account = new BankAccount();
+        account.deposit(100);
     
         // Act
-        var transactions = account.GetUserTransactions();
+        List<Transaction> transactions = account.getUserTransactions();
     
         // Assert
-        Assert.NotEmpty(transactions);
+        assertFalse(transactions.isEmpty());
     }
+    ```
 
 {: .tip-title }
 > [<i class="fa-regular fa-lightbulb"></i> Tips for getting started with test frameworks](frameworks_tips)

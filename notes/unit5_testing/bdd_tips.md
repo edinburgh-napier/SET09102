@@ -41,7 +41,7 @@ nav_order: 1
 
 5. Use BDD Tools to Automate Your Scenarios
 
-    > Familiarise yourself with BDD tools like Cucumber or SpecFlow to automate your scenarios. 
+    > Familiarise yourself with BDD tools like Cucumber or JBehave to automate your scenarios. 
     > These tools support the Given-When-Then format and make it easier to manage scenarios in a 
     > format that’s both executable and human-readable. Use the tools to link scenarios to specific 
     > code, allowing you to run tests automatically and validate each behaviour as development 
@@ -80,6 +80,6 @@ nav_order: 1
 
     > If your scenarios involve dependencies like databases or external services, use mocks or 
     > stubs to simulate these dependencies. This keeps your BDD tests fast and reliable, 
-    > especially for scenarios that need to be run frequently. Tools like Moq (in .NET) can help 
+    > especially for scenarios that need to be run frequently. Tools like Mockito (in Java) can help 
     > you set up mocks easily, allowing you to focus on the behaviour without setting up complex 
     > infrastructure.

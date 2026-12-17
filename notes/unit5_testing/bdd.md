@@ -39,17 +39,17 @@ While BDD builds upon the principles of TDD, there are key distinctions in focus
 | Scope   | In TDD, developers write unit tests for individual methods and functions, which ensures isolated parts of the system work correctly. | BDD focuses on end-to-end scenarios that describe user interactions with the system. While TDD tests verify isolated pieces of logic, BDD scenarios test complete behaviours, making it easier to see the impact on the overall user experience.                     |
 | Process | TDD is primarily a developer-centered approach, with test cases typically written in code.                                           | BDD encourages collaboration between developers, QA, and business stakeholders by creating test cases in a common language that everyone can understand. This collaboration promotes shared ownership and ensures that development aligns with business goals.       |
 
-While TDD typically uses unit testing frameworks like JUnit or NUnit, BDD often uses tools 
+While TDD typically uses unit testing frameworks like JUnit, BDD often uses tools 
 specifically designed for behaviour-driven development, such as [Cucumber](https://cucumber.io/) 
-for Java or [SpecFlow](https://specflow.org/) for .NET. These tools support the Given-When-Then 
+(whose JVM implementation is Cucumber-JVM) or [JBehave](https://jbehave.org/) for Java. These tools support the Given-When-Then 
 structure and can integrate with Gherkin syntax to create human-readable specifications that double 
 as executable tests.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/fsSMuqIpu_c?si=fKd-ShnnT9C6Lc3T" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## Example of BDD in C# with SpecFlow
+## Example of BDD in Java with Cucumber
 
-Consider a login feature for a user portal. Using SpecFlow and the Given-When-Then structure, we 
+Consider a login feature for a user portal. Using Cucumber and the Given-When-Then structure, we 
 can write a BDD scenario for this behaviour in a Gherkin file, such as `Login.feature`.
 
 ``` gherkin
@@ -65,44 +65,47 @@ Feature: User Login
 ```
 
 This scenario describes the behaviour in a language that both developers and stakeholders can 
-understand. The developer then implements step definitions in C# to link this specification with 
+understand. The developer then implements step definitions in Java to link this specification with 
 the application logic:
 
-``` c#
-[Binding]
-public class LoginSteps
-{
-    private readonly UserPortal _portal;
-    private bool _loginSuccessful;
+```java
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
-    public LoginSteps(UserPortal portal)
-    {
-        _portal = portal;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class LoginSteps {
+    private final UserPortal portal;
+    private boolean loginSuccessful;
+
+    public LoginSteps(UserPortal portal) {
+        this.portal = portal;
     }
 
-    [Given(@"a user with username ""(.*)"" and password ""(.*)""")]
-    public void GivenAUserWithUsernameAndPassword(string username, string password)
-    {
-        _portal.CreateUser(username, password);
+    @Given("a user with username {string} and password {string}")
+    public void aUserWithUsernameAndPassword(String username, String password) {
+        portal.createUser(username, password);
     }
 
-    [When(@"the user attempts to log in with correct credentials")]
-    public void WhenTheUserAttemptsToLogInWithCorrectCredentials()
-    {
-        _loginSuccessful = _portal.Login("Alice", "password123");
+    @When("the user attempts to log in with correct credentials")
+    public void theUserAttemptsToLogInWithCorrectCredentials() {
+        loginSuccessful = portal.login("Alice", "password123");
     }
 
-    [Then(@"the user should be redirected to the dashboard")]
-    public void ThenTheUserShouldBeRedirectedToTheDashboard()
-    {
-        Assert.True(_loginSuccessful);
-        Assert.True(_portal.IsUserOnDashboard());
+    @Then("the user should be redirected to the dashboard")
+    public void theUserShouldBeRedirectedToTheDashboard() {
+        assertTrue(loginSuccessful);
+        assertTrue(portal.isUserOnDashboard());
     }
 }
 ```
 
-In this example, each step of the scenario links directly to a method in C#, where behaviour can 
-be tested. The test steps directly reflect the initial requirements, ensuring that the application 
+In this example, each step of the scenario links directly to a method in Java, where behaviour can 
+be tested. Cucumber matches the text of each step against the expression in the annotation, and 
+`{string}` captures a quoted value from the step and passes it to the method as an argument. 
+(The `UserPortal` is supplied to the constructor by a dependency injection module for Cucumber-JVM, 
+such as PicoContainer or Spring.) The test steps directly reflect the initial requirements, ensuring that the application 
 behaves as stakeholders expect. This clarity fosters communication across the team, as the behaviour 
 scenarios are easy to read and understand, creating a shared language for discussing requirements.
 
@@ -146,7 +149,7 @@ gaps in test coverage, especially in complex systems where real-world usage can 
 combinations of user actions or inputs. To address this, BDD typically needs to be supplemented 
 with other forms of testing, which can increase the testing load.
 
-Finally, tooling complexity can be a hurdle in BDD. While tools like Cucumber and SpecFlow 
+Finally, tooling complexity can be a hurdle in BDD. While tools like Cucumber and JBehave 
 facilitate BDD by supporting behaviour specification and test automation, these tools come with 
 their own learning curves and maintenance requirements. The technical overhead involved in 
 managing BDD scenarios and ensuring they are consistently up-to-date can add complexity, 
@@ -168,4 +171,4 @@ the project’s context and team structure.
 
 * [Behaviour-Driven Development](https://automationpanda.com/bdd/)
 * [Cucumber](https://school.cucumber.io/)
-* [Specflow](https://docs.specflow.org/en/latest/)
+* [Cucumber documentation](https://cucumber.io/docs/)

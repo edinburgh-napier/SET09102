@@ -30,7 +30,7 @@ nav_order: 1
 4. Use Mocks and Stubs for Dependencies
 
     > When testing classes that depend on external services, databases, or complex objects, use 
-    > mocking libraries (such as Moq in C#) to simulate these dependencies. This allows you to test 
+    > mocking libraries (such as Mockito in Java) to simulate these dependencies. This allows you to test 
     > the behaviour of your class in isolation without setting up external systems.
 
 5. Write Tests Before Fixing Bugs or Adding Features

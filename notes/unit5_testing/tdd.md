@@ -78,61 +78,59 @@ to build this class incrementally.
 
 **Step 1: Red - Write a Failing Test**
 
-First, we write a test that will fail because the `Calculator` class and its `Add` method don’t exist 
+First, we write a test that will fail because the `Calculator` class and its `add` method don’t exist 
 yet.
 
-```c#
-using Xunit;
+```java
+import org.junit.jupiter.api.Test;
 
-public class CalculatorTests
-{
-    [Fact]
-    public void Add_ReturnsSumOfTwoNumbers()
-    {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class CalculatorTests {
+    @Test
+    void add_returnsSumOfTwoNumbers() {
         // Arrange
-        var calculator = new Calculator();
+        Calculator calculator = new Calculator();
 
         // Act
-        var result = calculator.Add(2, 3);
+        int result = calculator.add(2, 3);
 
         // Assert
-        Assert.Equal(5, result);
+        assertEquals(5, result);
     }
 }
 ```
 
-In this test, we create a `Calculator` instance and call its `Add` method, expecting the result 
+In this test, we create a `Calculator` instance and call its `add` method, expecting the result 
 to be the sum of 2 and 3, which is 5. At this stage, since the `Calculator` class doesn’t exist, 
 this test will fail.
 
 **Step 2: Green - Write Code to Pass the Test**
 
-Next, we create a minimal `Calculator` class and implement the `Add` method with enough 
+Next, we create a minimal `Calculator` class and implement the `add` method with enough 
 functionality to make the test pass.
 
-```c#
-public class Calculator
-{
-    public int Add(int a, int b)
-    {
+```java
+public class Calculator {
+    public int add(int a, int b) {
         return a + b;
     }
 }
 ```
 
-With this simple code, the `Add` method adds two integers and returns the result. When we run the 
-test now, it should pass because the `Add` method returns the correct sum.
+With this simple code, the `add` method adds two integers and returns the result. When we run the 
+test now, it should pass because the `add` method returns the correct sum.
 
 **Step 3: Refactor - Improve Code Without Changing Behaviour**
 
 At this stage, we examine the code to see if any improvements are needed. In this case, the code 
 is already simple and meets the requirement, so no refactoring may be necessary. However, in a 
 more complex scenario, this step could involve improving variable names, breaking down complex 
-methods, or optimizing logic, all while ensuring that the test still passes.
+methods, or optimising logic, all while ensuring that the test still passes.
 
 After the initial test, we can add new tests for additional functionality using the same 
 Red-Green-Refactor process. For example, if we wanted to add subtraction, we would first write 
-a test for Subtract, watch it fail, implement Subtract to pass the test, and then refactor if 
+a test for `subtract`, watch it fail, implement `subtract` to pass the test, and then refactor if 
 needed.
 
 ## Benefits of TDD

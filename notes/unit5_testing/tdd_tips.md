@@ -33,8 +33,8 @@ nav_order: 1
 4. Name Tests Descriptively
 
     > Use clear and descriptive names for each test so that anyone reading it understands what is 
-    > being tested and why. Following a convention like `MethodName_StateUnderTest_ExpectedResult` 
-    > (e.g., `Add_TwoPositiveNumbers_ReturnsSum`) helps make the purpose of each test obvious and 
+    > being tested and why. Following a convention like `methodName_stateUnderTest_expectedResult` 
+    > (e.g., `add_twoPositiveNumbers_returnsSum`) helps make the purpose of each test obvious and 
     > improves readability.
 
 5. Write the Simplest Code to Pass Each Test
@@ -55,7 +55,7 @@ nav_order: 1
     > When testing code that relies on external dependencies like databases, APIs, or other 
     > services, use mocks or stubs to simulate these dependencies. This isolation keeps your 
     > tests focused on the specific functionality and avoids the overhead of setting up complex 
-    > external systems. In C#, for instance, libraries like Moq make mocking easy.
+    > external systems. In Java, for instance, libraries like Mockito make mocking easy.
 
 8. Don’t Aim for Perfection on the First Try
 
