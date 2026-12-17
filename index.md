@@ -25,9 +25,9 @@ practical exercises. These include
 
 You are expected to cultivate a proactive, problem-solving mindset and  a desire to develop 
 competence as a responsible software engineer. The practical work of the module makes use of 
-C# as the main development language; however, this is not a C# training course. Tutorial
-materials are proved to get up to speed and to complement materials available elsewhere on the
-internet. Professional engineers need to be able to adapt their existing knowledge to new
+Java as the main development language, with Android Studio as the development environment;
+however, this is not a Java training course. Tutorial materials are provided to get up to speed
+and to complement materials available elsewhere on the internet. Professional engineers need to be able to adapt their existing knowledge to new
 contexts as technology progresses and being comfortable learning a new language is a key skill.
 
 {: .note-title }

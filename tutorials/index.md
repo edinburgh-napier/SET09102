@@ -17,5 +17,5 @@ The most important skill for a programmer is the ability to learn new things qui
 <p class="attribution"><a href="https://johnresig.com/">John Resig</a></p>
 <hr class="splash">
 
-The practical exercises in this section include tutorials on general-purpose tools and on the
-C# language. They complement the material in the [Notes](../notes) section with hands-on experience.
+The practical exercises in this section include tutorials on general-purpose software
+engineering tools. They complement the material in the [Notes](../notes) section with hands-on experience.
