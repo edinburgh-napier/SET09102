@@ -64,7 +64,7 @@ its inherent clarity. To achieve this, Uncle Bob identifies several important gu
 
 * **Small, Focused Functions**: Functions and methods should be small, with each 
   performing a single, well-defined task. This makes the code easier to understand at a 
-  glance. A function named CalculateDiscount should only handle discount calculations, 
+  glance. A function named calculateDiscount should only handle discount calculations, 
   not additional tasks like logging or data validation.
 
 * **Code Structure and Organisation**: Properly structured code, with clear separation 
@@ -81,10 +81,9 @@ its inherent clarity. To achieve this, Uncle Bob identifies several important gu
 
 **Before (With Unnecessary Comments):**
 
-``` c#
+```java
 // This function calculates the total price after applying the discount
-public double CalcTotal(double price, double discount)
-{
+public double calcTotal(double price, double discount) {
     // Subtract the discount from the original price
     double discountedPrice = price - discount;
     // Return the final price
@@ -94,15 +93,14 @@ public double CalcTotal(double price, double discount)
 
 **After (Self-Documenting Code, No Comments Needed):**
 
-``` c#
-public double CalculateTotalPrice(double price, double discount)
-{
+```java
+public double calculateTotalPrice(double price, double discount) {
     double discountedPrice = price - discount;
     return discountedPrice;
 }
 ```
 
-In the second version, the method name is clearer (`CalculateTotalPrice`), and the code 
+In the second version, the method name is clearer (`calculateTotalPrice`), and the code 
 is simple enough that it doesn't require comments to explain its logic. The code itself 
 becomes the documentation.
 
@@ -211,7 +209,7 @@ difficult to simplify.
 
 * **Explaining Basic Logic**: If your code requires comments to explain simple 
   functionality, it's a sign that the code isn't clear enough. For example, commenting 
-  on what a method called AddNumbers(int a, int b) does is redundant if the method name 
+  on what a method called addNumbers(int a, int b) does is redundant if the method name 
   is self-explanatory.
 * **Obvious Comments**: Avoid comments like // Add 1 to index next to index++;. This does 
   not provide any additional information and adds clutter to the code.
@@ -256,107 +254,104 @@ difficult to work with and less maintainable over time.
 
 ## Structured comments
 
-While conversational comments are discouraged in clean code, structured XML comments 
-can play a vital role in generating clear and consistent API documentation. This provides 
-developers with insights into how to use the functionality within a codebase effectively. 
-By embedding structured comments directly within the code, developers can automatically 
-generate detailed documentation that includes descriptions of classes, methods, parameters, 
-and return values. Tools like [Doxygen](https://www.doxygen.nl/) leverage these XML 
-comments to produce comprehensive, human-readable documentation in various formats, such 
-as HTML or PDF. This approach ensures that API documentation stays up-to-date with the 
-code, reduces manual effort in maintaining separate documentation, and makes it easier 
-for other developers to understand the functionality, usage, and design intentions of 
-the API. Structured XML comments, combined with tools like Doxygen, enhance the 
-transparency and usability of APIs, promoting better collaboration and software maintenance.
+While conversational comments are discouraged in clean code, structured comments 
+such as Javadoc can play a vital role in generating clear and consistent API documentation. 
+This provides developers with insights into how to use the functionality within a codebase 
+effectively. By embedding structured comments directly within the code, developers can 
+automatically generate detailed documentation that includes descriptions of classes, 
+methods, parameters, and return values. The `javadoc` tool that ships with the JDK 
+reads these comments and produces comprehensive, human-readable HTML documentation, and 
+Android Studio displays them as you hover over or navigate to a class or method. 
+General-purpose tools such as [Doxygen](https://www.doxygen.nl/) can also process 
+Javadoc-style comments, and can produce other formats such as PDF. This approach ensures 
+that API documentation stays up-to-date with the code, reduces manual effort in 
+maintaining separate documentation, and makes it easier for other developers to 
+understand the functionality, usage, and design intentions of the API. Structured 
+comments, combined with a documentation generator, enhance the transparency and 
+usability of APIs, promoting better collaboration and software maintenance.
 
-The example below illustrates how to add structured comments directly above the 
-class declaration and its members (fields, methods, etc.). Doxygen uses special keywords 
-and tags to extract and format these comments into readable documentation. The comments 
-can describe the purpose of the class, its methods, parameters, return values, and any 
-other relevant information.
+The example below illustrates how to add Javadoc comments directly above the 
+class declaration and its members (fields, constructors, methods, etc.). A Javadoc comment 
+starts with `/**` and uses block tags (such as `@param` and `@return`) and inline tags 
+(such as `{@code ...}` and `{@link ...}`) to extract and format the comments into 
+readable documentation. The comments can describe the purpose of the class, its 
+methods, parameters, return values, and any other relevant information.
 
-``` c#
-/// <summary>
-/// A class representing a bank account.
-/// </summary>
-/// <remarks>
-/// This class allows basic banking operations such as depositing, withdrawing,
-/// and checking the balance of an account. It also includes a facility for 
-/// checking account holder details.
-/// </remarks>
-/// <seealso cref="User"/>
-/// <seealso cref="Transaction"/>
-public class BankAccount
-{
-    /// <summary>
-    /// The current balance of the bank account.
-    /// </summary>
+```java
+/**
+ * A class representing a bank account.
+ *
+ * <p>This class allows basic banking operations such as depositing, withdrawing,
+ * and checking the balance of an account. It also includes a facility for
+ * checking account holder details.
+ *
+ * @see User
+ * @see Transaction
+ */
+public class BankAccount {
+    /**
+     * The current balance of the bank account.
+     */
     private double balance;
 
-    /// <summary>
-    /// Name of the account holder.
-    /// </summary>
-    private string accountHolderName;
+    /**
+     * Name of the account holder.
+     */
+    private String accountHolderName;
 
-    /// <summary>
-    /// Constructor to create a BankAccount object.
-    /// </summary>
-    /// <param name="name">The name of the account holder.</param>
-    /// <param name="initialBalance">The starting balance of the account.</param>
-    public BankAccount(string name, double initialBalance)
-    {
+    /**
+     * Constructor to create a BankAccount object.
+     *
+     * @param name the name of the account holder
+     * @param initialBalance the starting balance of the account
+     */
+    public BankAccount(String name, double initialBalance) {
         accountHolderName = name;
         balance = initialBalance;
     }
 
-    /// <summary>
-    /// Deposits an amount into the account.
-    /// </summary>
-    /// <param name="amount">The amount to deposit.</param>
-    public void Deposit(double amount)
-    {
+    /**
+     * Deposits an amount into the account.
+     *
+     * @param amount the amount to deposit
+     */
+    public void deposit(double amount) {
         balance += amount;
     }
 
-    /// <summary>
-    /// Withdraws an amount from the account.
-    /// </summary>
-    /// <param name="amount">The amount to withdraw.</param>
-    /// <returns>
-    /// <c>true</c> if the withdrawal was successful; 
-    /// <c>false</c> if the balance was insufficient.
-    /// </returns>
-    /// <exception cref="InvalidOperationException">
-    /// Thrown when the balance is insufficient for the withdrawal.
-    /// </exception>
-    public bool Withdraw(double amount)
-    {
-        if (balance >= amount)
-        {
+    /**
+     * Withdraws an amount from the account. The new balance is available
+     * through {@link #getBalance()}.
+     *
+     * @param amount the amount to withdraw
+     * @return {@code true} if the withdrawal was successful
+     * @throws IllegalStateException if the balance is insufficient for the
+     *         withdrawal
+     */
+    public boolean withdraw(double amount) {
+        if (balance >= amount) {
             balance -= amount;
             return true;
-        }
-        else
-        {
-            throw new InvalidOperationException("Insufficient balance");
+        } else {
+            throw new IllegalStateException("Insufficient balance");
         }
     }
 
-    /// <summary>
-    /// Retrieves the current balance of the account.
-    /// </summary>
-    /// <returns>The current balance.</returns>
-    public double GetBalance()
-    {
+    /**
+     * Retrieves the current balance of the account.
+     *
+     * @return the current balance
+     */
+    public double getBalance() {
         return balance;
     }
 
-    /// <summary>
-    /// Gets the name of the account holder.
-    /// </summary>
-    /// <returns>The account holder's name.</returns>
-    public string GetAccountHolderName()
-    {
+    /**
+     * Gets the name of the account holder.
+     *
+     * @return the account holder's name
+     */
+    public String getAccountHolderName() {
         return accountHolderName;
     }
 }
@@ -365,32 +360,37 @@ public class BankAccount
 > 
 > Class-Level Documentation:
 >
->* The class-level comment block uses `<summary>` to provide an overview of the class, 
->  describing what the `BankAccount` class does. The `<remarks>` tag is used for more 
->  detailed information, explaining additional features or behaviours.
->* The `<seealso>` tag references related classes (`User` and `Transaction`) to provide 
+>* The class-level comment block begins with a summary sentence (the first sentence of 
+>  the comment) that provides an overview of the class, describing what the `BankAccount` 
+>  class does. The `<p>` HTML tag starts a new paragraph for more detailed information, 
+>  explaining additional features or behaviours.
+>* The `@see` tag references related classes (`User` and `Transaction`) to provide 
 >  context and link related documentation.
 >
 > Member Variable Documentation:
 >
 > * The member variables `balance` and `accountHolderName` are documented with a simple 
->   `<summary>` tag that explains their roles in the class.
+>   comment that explains their roles in the class.
 > 
 > Constructor and Method Documentation:
 >
->* The constructor and methods are documented using the `<summary>` tag to describe what 
+>* The constructor and methods are documented using a summary sentence to describe what 
 >  they do.
->* The `<param>` tag is used to document method parameters (e.g., `name`, `initialBalance`, 
+>* The `@param` tag is used to document method parameters (e.g., `name`, `initialBalance`, 
 >  and `amount`).
->* The `<returns>` tag is used to describe the return value of the methods, such as the 
->  result of the `Withdraw` method.
->* The `Withdraw` method also uses `<exception>` to document the 
->  `InvalidOperationException` that can be thrown if there’s insufficient balance, 
+>* The `@return` tag is used to describe the return value of the methods, such as the 
+>  result of the `withdraw` method. The inline `{@code true}` tag displays a literal 
+>  value in code font, and the inline `{@link #getBalance()}` tag creates a hyperlink to 
+>  another member of the class.
+>* The `withdraw` method also uses `@throws` to document the 
+>  `IllegalStateException` that can be thrown if there’s insufficient balance, 
 >  making it clear to developers using this method.
 
-With the comments embedded correctly, documentation in HTML or PDF format can be 
-generated by running the Doxygen executable. For more details on the Doxygen syntax, 
-please refer to the [documentation](https://www.doxygen.nl/manual/index.html).
+With the comments embedded correctly, documentation in HTML format can be 
+generated by running the `javadoc` tool, or by using Android Studio's 
+**Tools > Generate JavaDoc** command. Doxygen can also be used with Java sources; for 
+more details on its syntax, please refer to the 
+[documentation](https://www.doxygen.nl/manual/index.html).
 
 {: .tip-title }
 > [<i class="fa-regular fa-lightbulb"></i> Practical strategies for improving readability](readability_tips)

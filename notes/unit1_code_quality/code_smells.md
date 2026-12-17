@@ -97,35 +97,28 @@ shared behaviour. This enables polymorphism and allows classes to be used interc
 
 **Example Before Refactoring**
 
-``` c#
-public class EmailService
-{
-    public void SendEmail(string email, string message)
-    {
+```java
+public class EmailService {
+    public void sendEmail(String email, String message) {
         // Logic to send email
-        Console.WriteLine($"Sending email to {email}: {message}");
+        System.out.println("Sending email to " + email + ": " + message);
     }
 }
 
-public class SmsService
-{
-    public void SendTextMessage(string phoneNumber, string message)
-    {
+public class SmsService {
+    public void sendTextMessage(String phoneNumber, String message) {
         // Logic to send SMS
-        Console.WriteLine($"Sending SMS to {phoneNumber}: {message}");
+        System.out.println("Sending SMS to " + phoneNumber + ": " + message);
     }
 }
 
-public class Notification
-{
-    public void NotifyByEmail(EmailService emailService, string email, string message)
-    {
-        emailService.SendEmail(email, message);
+public class Notification {
+    public void notifyByEmail(EmailService emailService, String email, String message) {
+        emailService.sendEmail(email, message);
     }
 
-    public void NotifyBySms(SmsService smsService, string phoneNumber, string message)
-    {
-        smsService.SendTextMessage(phoneNumber, message);
+    public void notifyBySms(SmsService smsService, String phoneNumber, String message) {
+        smsService.sendTextMessage(phoneNumber, message);
     }
 }
 ```
@@ -133,46 +126,41 @@ public class Notification
 **What's Wrong?**
 
 The `EmailService` and `SmsService` classes provide similar functionality (sending 
-notifications), but they use different method names (`SendEmail` vs. `SendTextMessage`) and 
+notifications), but they use different method names (`sendEmail` vs. `sendTextMessage`) and 
 different parameter types (`email` vs. `phoneNumber`). This results in the `Notification` 
 class having to know which method to call depending on the service type, leading to tight 
 coupling and reduced flexibility.
 
 **After Refactoring**
 
-To fix this, we can introduce a common interface, such as `INotificationService`, and 
+To fix this, we can introduce a common interface, such as `NotificationService`, and 
 standardise the method names across both `EmailService` and `SmsService`.
 
-``` c#
+```java
 // Define a common interface for notification services
-public interface INotificationService
-{
-    void SendMessage(string recipient, string message);
+public interface NotificationService {
+    void sendMessage(String recipient, String message);
 }
 
-public class EmailService : INotificationService
-{
-    public void SendMessage(string email, string message)
-    {
+public class EmailService implements NotificationService {
+    @Override
+    public void sendMessage(String email, String message) {
         // Logic to send email
-        Console.WriteLine($"Sending email to {email}: {message}");
+        System.out.println("Sending email to " + email + ": " + message);
     }
 }
 
-public class SmsService : INotificationService
-{
-    public void SendMessage(string phoneNumber, string message)
-    {
+public class SmsService implements NotificationService {
+    @Override
+    public void sendMessage(String phoneNumber, String message) {
         // Logic to send SMS
-        Console.WriteLine($"Sending SMS to {phoneNumber}: {message}");
+        System.out.println("Sending SMS to " + phoneNumber + ": " + message);
     }
 }
 
-public class Notification
-{
-    public void Notify(INotificationService service, string recipient, string message)
-    {
-        service.SendMessage(recipient, message);
+public class Notification {
+    public void notifyRecipient(NotificationService service, String recipient, String message) {
+        service.sendMessage(recipient, message);
     }
 }
 ```
@@ -180,13 +168,13 @@ public class Notification
 **What's Improved?**
 
 * **Unified Interface**: Both `EmailService` and `SmsService` now implement the 
-  `INotificationService` interface, which has a single method `SendMessage`. This 
+  `NotificationService` interface, which has a single method `sendMessage`. This 
   standardises the method name and parameters.
 * **Polymorphism**: The `Notification` class can now send notifications using any service 
-  that implements `INotificationService`, without needing to know the specific service 
+  that implements `NotificationService`, without needing to know the specific service 
   type or method names. This reduces coupling and makes the system more flexible.
 * **Easier Maintenance**: If a new notification type (e.g., push notifications) is added, 
-  it only needs to implement the `INotificationService` interface, and the existing 
+  it only needs to implement the `NotificationService` interface, and the existing 
   `Notification` class can use it without any changes.
 
 ## Feature Envy
@@ -210,87 +198,138 @@ accessed.
 
 **Example Before Refactoring**
 
-``` c#
-public class Order
-{
-    public Customer Customer { get; set; }
-    public double TotalAmount { get; set; }
+```java
+public class Order {
+    private Customer customer;
+    private double totalAmount;
 
-    public Order(Customer customer, double totalAmount)
-    {
-        Customer = customer;
-        TotalAmount = totalAmount;
+    public Order(Customer customer, double totalAmount) {
+        this.customer = customer;
+        this.totalAmount = totalAmount;
     }
 
-    public double GetLoyaltyDiscount()
-    {
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public double getLoyaltyDiscount() {
         // Feature Envy: this method accesses Customer's data too much
-        if (Customer.IsLoyalCustomer)
-        {
-            return TotalAmount * 0.1;  // 10% discount for loyal customers
+        if (customer.isLoyalCustomer()) {
+            return totalAmount * 0.1;  // 10% discount for loyal customers
         }
         return 0;
     }
 }
 
-public class Customer
-{
-    public string Name { get; set; }
-    public bool IsLoyalCustomer { get; set; }
+public class Customer {
+    private String name;
+    private boolean loyalCustomer;
 
-    public Customer(string name, bool isLoyalCustomer)
-    {
-        Name = name;
-        IsLoyalCustomer = isLoyalCustomer;
+    public Customer(String name, boolean loyalCustomer) {
+        this.name = name;
+        this.loyalCustomer = loyalCustomer;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isLoyalCustomer() {
+        return loyalCustomer;
+    }
+
+    public void setLoyalCustomer(boolean loyalCustomer) {
+        this.loyalCustomer = loyalCustomer;
     }
 }
 ```
 
 **What's Wrong?**
 
-In the `Order` class, the `GetLoyaltyDiscount` method has Feature Envy because it is 
-heavily reliant on the `Customer` class. It accesses `Customer.IsLoyalCustome`r to 
+In the `Order` class, the `getLoyaltyDiscount` method has Feature Envy because it is 
+heavily reliant on the `Customer` class. It accesses `customer.isLoyalCustomer()` to 
 determine whether the customer qualifies for a discount. Since the discount logic is 
 based entirely on the customer's loyalty status, this logic should ideally belong in the 
 `Customer` class.
 
 **After Refactoring**
 
-``` c#
-public class Order
-{
-    public Customer Customer { get; set; }
-    public double TotalAmount { get; set; }
+```java
+public class Order {
+    private Customer customer;
+    private double totalAmount;
 
-    public Order(Customer customer, double totalAmount)
-    {
-        Customer = customer;
-        TotalAmount = totalAmount;
+    public Order(Customer customer, double totalAmount) {
+        this.customer = customer;
+        this.totalAmount = totalAmount;
     }
 
-    public double GetLoyaltyDiscount()
-    {
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public double getLoyaltyDiscount() {
         // Delegate the loyalty discount calculation to the Customer class
-        return Customer.CalculateLoyaltyDiscount(TotalAmount);
+        return customer.calculateLoyaltyDiscount(totalAmount);
     }
 }
 
-public class Customer
-{
-    public string Name { get; set; }
-    public bool IsLoyalCustomer { get; set; }
+public class Customer {
+    private String name;
+    private boolean loyalCustomer;
 
-    public Customer(string name, bool isLoyalCustomer)
-    {
-        Name = name;
-        IsLoyalCustomer = isLoyalCustomer;
+    public Customer(String name, boolean loyalCustomer) {
+        this.name = name;
+        this.loyalCustomer = loyalCustomer;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isLoyalCustomer() {
+        return loyalCustomer;
+    }
+
+    public void setLoyalCustomer(boolean loyalCustomer) {
+        this.loyalCustomer = loyalCustomer;
     }
 
     // Move the discount logic to the Customer class
-    public double CalculateLoyaltyDiscount(double totalAmount)
-    {
-        if (IsLoyalCustomer)
-        {
+    public double calculateLoyaltyDiscount(double totalAmount) {
+        if (loyalCustomer) {
             return totalAmount * 0.1;  // 10% discount for loyal customers
         }
         return 0;
@@ -301,8 +340,8 @@ public class Customer
 **What's Improved?**
 
 * The `Customer` class now handles its own loyalty logic. The method 
-  `CalculateLoyaltyDiscount` is placed in `Customer`, the class that owns the data 
-  (`IsLoyalCustomer`).
+  `calculateLoyaltyDiscount` is placed in `Customer`, the class that owns the data 
+  (`loyalCustomer`).
 
 * The `Order` class simply delegates the discount calculation to the `Customer` class, 
   reducing tight coupling and improving encapsulation.
@@ -335,46 +374,48 @@ between the classes. You can achieve this by:
 
 **Example Before Refactoring**
 
-``` c#
-public class Employee
-{
-    private string name;
+```java
+public class Employee {
+    private String name;
     private double salary;
 
-    public Employee(string name, double salary)
-    {
+    public Employee(String name, double salary) {
         this.name = name;
         this.salary = salary;
     }
 
-    // Accessing private details of the Payroll class
-    public void UpdatePayroll(Payroll payroll)
-    {
-        payroll.Salary = this.salary;
+    // Reaching into the Payroll class to change its internal state
+    public void updatePayroll(Payroll payroll) {
+        payroll.setSalary(this.salary);
     }
 
-    public string GetName()
-    {
+    public String getName() {
         return name;
     }
 }
 
-public class Payroll
-{
-    public double Salary { get; set; }
+public class Payroll {
+    private double salary;
 
-    public void Process(Employee employee)
-    {
-        // Insider Trading: Payroll class accesses the private data of Employee
-        Console.WriteLine($"{employee.GetName()} will be paid {Salary}");
+    public double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
+
+    public void process(Employee employee) {
+        // Insider Trading: Payroll class relies on the internal details of Employee
+        System.out.println(employee.getName() + " will be paid " + salary);
     }
 }
 ```
 
 **What's Wrong?**
 
-* The `Employee` class directly modifies the internal `Salary` property of the `Payroll` 
-  class. This violates encapsulation because `Payroll` should control how its salary is set 
+* The `Employee` class directly modifies the internal `salary` of the `Payroll` 
+  class through its public setter. This violates encapsulation because `Payroll` should control how its salary is set 
   or updated.
 
 * The `Payroll` class, in turn, knows too much about the internal details of `Employee`, 
@@ -388,35 +429,29 @@ classes fragile and harder to maintain.
 To fix this, we can refactor the code so that `Employee` and `Payroll` interact through 
 well-defined methods, keeping their internal data encapsulated.
 
-``` c#
-public class Employee
-{
-    private string name;
+```java
+public class Employee {
+    private String name;
     private double salary;
 
-    public Employee(string name, double salary)
-    {
+    public Employee(String name, double salary) {
         this.name = name;
         this.salary = salary;
     }
 
-    public double GetSalary()
-    {
+    public double getSalary() {
         return salary;
     }
 
-    public string GetName()
-    {
+    public String getName() {
         return name;
     }
 }
 
-public class Payroll
-{
-    public void UpdateSalary(Employee employee)
-    {
-        double salary = employee.GetSalary();
-        Console.WriteLine($"{employee.GetName()} will be paid {salary}");
+public class Payroll {
+    public void updateSalary(Employee employee) {
+        double salary = employee.getSalary();
+        System.out.println(employee.getName() + " will be paid " + salary);
     }
 }
 ```
@@ -427,7 +462,7 @@ public class Payroll
   class’s internal data. It interacts with `Employee` only through its public methods, 
   which respect the principle of encapsulation.
 * **Reduced Coupling**: Both `Employee` and `Payroll` now interact through well-defined 
-  interfaces (`GetSalary()` and `GetName()`), rather than accessing each other’s internal 
+  interfaces (`getSalary()` and `getName()`), rather than accessing each other’s internal 
   state. This reduces the dependency between the two classes and makes them easier to 
   change independently.
 * **Law of Demeter**: The classes now follow the Law of Demeter, which ensures that they 
@@ -459,59 +494,65 @@ To fix the "Middle Man" smell, you should either:
 
 **Example Before Refactoring**
 
-``` c#
-public class Customer
-{
-    public string Name { get; private set; }
-    public Address Address { get; private set; }
+```java
+public class Customer {
+    private final String name;
+    private final Address address;
 
-    public Customer(string name, Address address)
-    {
-        Name = name;
-        Address = address;
+    public Customer(String name, Address address) {
+        this.name = name;
+        this.address = address;
     }
 
-    public string GetCustomerName()
-    {
-        return Name;
+    public String getName() {
+        return name;
     }
 
-    public string GetCustomerStreet()
-    {
-        return Address.Street;
+    public Address getAddress() {
+        return address;
     }
 
-    public string GetCustomerCity()
-    {
-        return Address.City;
+    public String getCustomerName() {
+        return name;
+    }
+
+    public String getCustomerStreet() {
+        return address.getStreet();
+    }
+
+    public String getCustomerCity() {
+        return address.getCity();
     }
 }
 
-public class Address
-{
-    public string Street { get; private set; }
-    public string City { get; private set; }
+public class Address {
+    private final String street;
+    private final String city;
 
-    public Address(string street, string city)
-    {
-        Street = street;
-        City = city;
+    public Address(String street, String city) {
+        this.street = street;
+        this.city = city;
+    }
+
+    public String getStreet() {
+        return street;
+    }
+
+    public String getCity() {
+        return city;
     }
 }
 
 // Client code
-public class Order
-{
+public class Order {
     private Customer customer;
 
-    public Order(Customer customer)
-    {
+    public Order(Customer customer) {
         this.customer = customer;
     }
 
-    public void PrintShippingLabel()
-    {
-        Console.WriteLine("Shipping to: " + customer.GetCustomerStreet() + ", " + customer.GetCustomerCity());
+    public void printShippingLabel() {
+        System.out.println("Shipping to: " + customer.getCustomerStreet() + ", " + customer.getCustomerCity());
     }
 }
 ```
@@ -520,7 +561,7 @@ public class Order
 
 The `Customer` class here is acting as a middle man. It doesn't add significant 
 functionality of its own; instead, it just delegates calls to the `Address` class. 
-Methods like `GetCustomerStreet()` and `GetCustomerCity()` simply forward the request to 
+Methods like `getCustomerStreet()` and `getCustomerCity()` simply forward the request to 
 `Address`, offering no additional processing or value.
 
 The client (`Order` class) should be able to interact directly with `Address` instead of 
@@ -534,45 +575,54 @@ To eliminate the "Middle Man" code smell, we can remove the unnecessary delegati
 methods in `Customer` and allow the client (`Order` class) to interact with `Address` 
 directly.
 
-``` c#
-public class Customer
-{
-    public string Name { get; private set; }
-    public Address Address { get; private set; }
+```java
+public class Customer {
+    private final String name;
+    private final Address address;
 
-    public Customer(string name, Address address)
-    {
-        Name = name;
-        Address = address;
+    public Customer(String name, Address address) {
+        this.name = name;
+        this.address = address;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Address getAddress() {
+        return address;
     }
 }
 
-public class Address
-{
-    public string Street { get; private set; }
-    public string City { get; private set; }
+public class Address {
+    private final String street;
+    private final String city;
 
-    public Address(string street, string city)
-    {
-        Street = street;
-        City = city;
+    public Address(String street, String city) {
+        this.street = street;
+        this.city = city;
+    }
+
+    public String getStreet() {
+        return street;
+    }
+
+    public String getCity() {
+        return city;
     }
 }
 
 // Client code
-public class Order
-{
+public class Order {
     private Customer customer;
 
-    public Order(Customer customer)
-    {
+    public Order(Customer customer) {
         this.customer = customer;
     }
 
-    public void PrintShippingLabel()
-    {
+    public void printShippingLabel() {
         // Interacting directly with Address class
-        Console.WriteLine("Shipping to: " + customer.Address.Street + ", " + customer.Address.City);
+        System.out.println("Shipping to: " + customer.getAddress().getStreet() + ", " + customer.getAddress().getCity());
     }
 }
 ```
@@ -605,41 +655,48 @@ chance of bugs.
 **How to Fix Primitive Obsession**
 
 The solution is to replace the primitive types with custom classes that encapsulate the 
-behaviour, validation, and logic of the underlying concept. This followsEncapsulation 
+behaviour, validation, and logic of the underlying concept. This follows Encapsulation 
 and the Single Responsibility Principle (SRP) by creating a focused class to 
 manage a specific type of data.
 
 **Example Before Refactoring**
 
-``` c#
-public class Order
-{
-    public string CustomerName { get; set; }
-    public string PhoneNumber { get; set; }
-    public string Address { get; set; }
+```java
+public class Order {
+    private String customerName;
+    private String phoneNumber;
+    private String address;
 
-    public Order(string customerName, string phoneNumber, string address)
-    {
+    public Order(String customerName, String phoneNumber, String address) {
         // Primitive types are used directly to represent complex concepts
-        CustomerName = customerName;
-        PhoneNumber = phoneNumber;
-        Address = address;
+        this.customerName = customerName;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
     }
 
-    public void PlaceOrder()
-    {
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void placeOrder() {
         // Scattered validation logic
-        if (PhoneNumber.Length != 10)
-        {
-            throw new ArgumentException("Invalid phone number format");
+        if (phoneNumber == null || phoneNumber.length() != 10) {
+            throw new IllegalArgumentException("Invalid phone number format");
         }
 
-        if (string.IsNullOrEmpty(Address))
-        {
-            throw new ArgumentException("Address cannot be empty");
+        if (address == null || address.isEmpty()) {
+            throw new IllegalArgumentException("Address cannot be empty");
         }
 
-        Console.WriteLine("Order placed for " + CustomerName + " at " + Address + ". Phone: " + PhoneNumber);
+        System.out.println("Order placed for " + customerName + " at " + address + ". Phone: " + phoneNumber);
     }
 }
 ```
@@ -659,62 +716,73 @@ public class Order
 To fix this, we can introduce custom types for `PhoneNumber` and `Address`, encapsulating 
 their validation and behaviour within these classes.
 
-``` c#
-public class PhoneNumber
-{
-    public string Value { get; private set; }
+```java
+public class PhoneNumber {
+    private final String value;
 
-    public PhoneNumber(string value)
-    {
-        if (value.Length != 10)
-        {
-            throw new ArgumentException("Phone number must be 10 digits");
+    public PhoneNumber(String value) {
+        if (value == null || value.length() != 10) {
+            throw new IllegalArgumentException("Phone number must be 10 digits");
         }
-        Value = value;
+        this.value = value;
     }
 
-    public override string ToString()
-    {
-        return Value;
+    public String getValue() {
+        return value;
+    }
+
+    @Override
+    public String toString() {
+        return value;
     }
 }
 
-public class Address
-{
-    public string Value { get; private set; }
+public class Address {
+    private final String value;
 
-    public Address(string value)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            throw new ArgumentException("Address cannot be empty");
+    public Address(String value) {
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException("Address cannot be empty");
         }
-        Value = value;
+        this.value = value;
     }
 
-    public override string ToString()
-    {
-        return Value;
+    public String getValue() {
+        return value;
+    }
+
+    @Override
+    public String toString() {
+        return value;
     }
 }
 
-public class Order
-{
-    public string CustomerName { get; set; }
-    public PhoneNumber PhoneNumber { get; set; }
-    public Address Address { get; set; }
+public class Order {
+    private final String customerName;
+    private final PhoneNumber phoneNumber;
+    private final Address address;
 
-    public Order(string customerName, PhoneNumber phoneNumber, Address address)
-    {
-        CustomerName = customerName;
-        PhoneNumber = phoneNumber;
-        Address = address;
+    public Order(String customerName, PhoneNumber phoneNumber, Address address) {
+        this.customerName = customerName;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
     }
 
-    public void PlaceOrder()
-    {
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public PhoneNumber getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void placeOrder() {
         // No validation needed here, as it's handled by the custom types
-        Console.WriteLine($"Order placed for {CustomerName} at {Address}. Phone: {PhoneNumber}");
+        System.out.println("Order placed for " + customerName + " at " + address + ". Phone: " + phoneNumber);
     }
 }
 ```
@@ -759,34 +827,52 @@ related logic together.
 In this example, imagine a system where the process of applying a discount involves 
 making changes in multiple classes:
 
-``` c#
-public class Order
-{
-    public double TotalAmount { get; set; }
+```java
+public class Order {
+    private double totalAmount;
 
-    public void ApplyDiscount(double discountRate)
-    {
-        TotalAmount -= TotalAmount * discountRate;
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public void applyDiscount(double discountRate) {
+        totalAmount -= totalAmount * discountRate;
     }
 }
 
-public class Invoice
-{
-    public double AmountDue { get; set; }
+public class Invoice {
+    private double amountDue;
 
-    public void ApplyDiscount(double discountRate)
-    {
-        AmountDue -= AmountDue * discountRate;
+    public double getAmountDue() {
+        return amountDue;
+    }
+
+    public void setAmountDue(double amountDue) {
+        this.amountDue = amountDue;
+    }
+
+    public void applyDiscount(double discountRate) {
+        amountDue -= amountDue * discountRate;
     }
 }
 
-public class Receipt
-{
-    public double PaymentAmount { get; set; }
+public class Receipt {
+    private double paymentAmount;
 
-    public void ApplyDiscount(double discountRate)
-    {
-        PaymentAmount -= PaymentAmount * discountRate;
+    public double getPaymentAmount() {
+        return paymentAmount;
+    }
+
+    public void setPaymentAmount(double paymentAmount) {
+        this.paymentAmount = paymentAmount;
+    }
+
+    public void applyDiscount(double discountRate) {
+        paymentAmount -= paymentAmount * discountRate;
     }
 }
 ```
@@ -805,60 +891,73 @@ To resolve Shotgun Surgery, we can centralise the discount logic into a single c
 creating a cohesive and reusable solution. Instead of spreading the logic across multiple 
 classes, we encapsulate it in a `DiscountService` class.
 
-``` c#
-public class DiscountService
-{
-    public double ApplyDiscount(double amount, double discountRate)
-    {
+```java
+public class DiscountService {
+    public double applyDiscount(double amount, double discountRate) {
         return amount - (amount * discountRate);
     }
 }
 
-public class Order
-{
-    public double TotalAmount { get; set; }
-    private DiscountService discountService;
+public class Order {
+    private double totalAmount;
+    private final DiscountService discountService;
 
-    public Order(DiscountService discountService)
-    {
+    public Order(DiscountService discountService) {
         this.discountService = discountService;
     }
 
-    public void ApplyDiscount(double discountRate)
-    {
-        TotalAmount = discountService.ApplyDiscount(TotalAmount, discountRate);
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public void applyDiscount(double discountRate) {
+        totalAmount = discountService.applyDiscount(totalAmount, discountRate);
     }
 }
 
-public class Invoice
-{
-    public double AmountDue { get; set; }
-    private DiscountService discountService;
+public class Invoice {
+    private double amountDue;
+    private final DiscountService discountService;
 
-    public Invoice(DiscountService discountService)
-    {
+    public Invoice(DiscountService discountService) {
         this.discountService = discountService;
     }
 
-    public void ApplyDiscount(double discountRate)
-    {
-        AmountDue = discountService.ApplyDiscount(AmountDue, discountRate);
+    public double getAmountDue() {
+        return amountDue;
+    }
+
+    public void setAmountDue(double amountDue) {
+        this.amountDue = amountDue;
+    }
+
+    public void applyDiscount(double discountRate) {
+        amountDue = discountService.applyDiscount(amountDue, discountRate);
     }
 }
 
-public class Receipt
-{
-    public double PaymentAmount { get; set; }
-    private DiscountService discountService;
+public class Receipt {
+    private double paymentAmount;
+    private final DiscountService discountService;
 
-    public Receipt(DiscountService discountService)
-    {
+    public Receipt(DiscountService discountService) {
         this.discountService = discountService;
     }
 
-    public void ApplyDiscount(double discountRate)
-    {
-        PaymentAmount = discountService.ApplyDiscount(PaymentAmount, discountRate);
+    public double getPaymentAmount() {
+        return paymentAmount;
+    }
+
+    public void setPaymentAmount(double paymentAmount) {
+        this.paymentAmount = paymentAmount;
+    }
+
+    public void applyDiscount(double discountRate) {
+        paymentAmount = discountService.applyDiscount(paymentAmount, discountRate);
     }
 }
 ```

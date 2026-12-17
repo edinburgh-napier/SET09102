@@ -39,33 +39,43 @@ non-technical stakeholders.
     cultural background. Inclusive coding standards help create a collaborative 
     environment where every member can easily comprehend and contribute to the project.
     
-    * Classes and Interfaces: Use PascalCase for class names and interfaces (prefix 
-        interfaces with an _I_).
+    * Classes and Interfaces: Use PascalCase (also called UpperCamelCase) for class and 
+        interface names. Java interfaces are not given an _I_ prefix: name the interface 
+        for the role it describes and, where you need to distinguish an implementation, 
+        name the class for what makes it distinctive (for example `JdbcCustomerRepository`).
     
         Example:
     
-        ``` c#
+        ```java
         public class CustomerManager { }
-        public interface ICustomerRepository { }
+        public interface CustomerRepository { }
+        public class JdbcCustomerRepository implements CustomerRepository { }
         ```
    
-    * Methods and Properties: Use PascalCase for method and property names.
+    * Methods and Constants: Use camelCase for method names (starting with a verb, for 
+        example `calculateTotalPrice` or `getCustomerAge`). Use UPPER_SNAKE_CASE for constants, 
+        that is, `static final` fields whose values never change.
 
         Example:
     
-        ``` c#
-        public void CalculateTotalPrice() { }
-        public int CustomerAge { get; set; }
-       ```
+        ```java
+        public class Customer {
+            public static final int MAX_LOGIN_ATTEMPTS = 3;
+            private int customerAge;
+
+            public void calculateTotalPrice() { }
+            public int getCustomerAge() { return customerAge; }
+        }
+        ```
    
-    * Variables and Parameters: Use camelCase for local variables and method parameters.
+    * Variables and Parameters: Use camelCase for local variables, fields and method parameters.
     
         Example:
     
-        ``` c#
+        ```java
         int customerCount = 0;
-        public void SetCustomerAge(int customerAge) { }
-       ```
+        public void setCustomerAge(int customerAge) { }
+        ```
    
     By using clear, descriptive naming conventions, you reduce ambiguity and cognitive 
     load, making it easier for developers from all backgrounds to understand and 
@@ -76,20 +86,26 @@ non-technical stakeholders.
 
     Proper indentation and the use of whitespace are crucial for readability. It helps 
     ensure that your code is easily understandable by others, regardless of their 
-    familiarity with the codebase. C# typically uses 4 spaces per indent.
+    familiarity with the codebase. Android Studio's default Java formatter uses 4 spaces 
+    per indent, and the examples in these notes follow that. The 
+    [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) uses 2 
+    spaces, and Oracle's Code Conventions for the Java Programming Language use 4. The 
+    exact number matters less than agreeing on one and letting the IDE formatter apply 
+    it. Java code conventionally uses "K&R" braces: the opening brace stays on the same 
+    line as the statement it belongs to, and the closing brace sits on its own line.
     
     Method Example:
     
-    ``` c#
-    public void ProcessOrder(Order order)
-    {
-        if (order == null)
-        {
-            throw new ArgumentNullException(nameof(order));
+    ```java
+    public void processOrder(Order order) {
+        Objects.requireNonNull(order, "order");
+
+        if (order.getItems().isEmpty()) {
+            throw new IllegalArgumentException("An order must contain at least one item");
         }
     
-        CalculateTotal(order);
-        SaveOrder(order);
+        calculateTotal(order);
+        saveOrder(order);
     }
     ```
     
@@ -108,24 +124,27 @@ non-technical stakeholders.
     
     * Inline Comments: Use inline comments to explain non-obvious logic.
     
-        ``` c#
+        ```java
         // Calculate the total price after applying discounts
-        decimal totalPrice = order.Subtotal - discount;
+        BigDecimal totalPrice = order.getSubtotal().subtract(discount);
         ```
 
-    * XML Documentation Comments: Use for documenting public methods, properties, and classes.
+    * Javadoc Comments: Use Javadoc (`/** ... */`) for documenting public classes, methods 
+      and fields. The `javadoc` tool, and Android Studio's quick documentation pop-up, 
+      read these comments.
 
-       ``` c#
-       /// <summary>
-       /// Calculates the total price of the order.
-       /// </summary>
-       /// <param name="order">The order for which to calculate the price.</param>
-       /// <returns>The total price.</returns>
-       public decimal CalculateTotalPrice(Order order)
-       {
-           // Calculation logic here
-       }
-       ```
+        ```java
+        /**
+         * Calculates the total price of the order.
+         *
+         * @param order the order for which to calculate the price
+         * @return the total price
+         */
+        public BigDecimal calculateTotalPrice(Order order) {
+            // Calculation logic here
+            return order.getSubtotal();
+        }
+        ```
 
     Good comments facilitate effective communication between team members and stakeholders. 
     They ensure that non-technical team members, or those with less experience, can 
@@ -139,28 +158,27 @@ non-technical stakeholders.
     
     * Try/Catch Example:
     
-        ``` c#
-        public decimal DivideNumbers(decimal numerator, decimal denominator)
-        {
-            try
-            {
+        ```java
+        public int divideNumbers(int numerator, int denominator) {
+            try {
                 return numerator / denominator;
-            }
-            catch (DivideByZeroException)
-            {
-                Console.WriteLine("Error: Cannot divide by zero.");
+            } catch (ArithmeticException e) {
+                System.out.println("Error: Cannot divide by zero.");
                 return 0;
             }
         }
         ```
-    
-    * Null Checking: Always check for null values to avoid runtime errors.
 
-        ``` c#
-        if (order == null)
-        {
-            throw new ArgumentNullException(nameof(order));
-        }
+        Note that this example uses `int`. Integer division by zero throws an 
+        `ArithmeticException`, whereas dividing a `double` by zero does not throw: it 
+        quietly produces `Infinity` or `NaN`.
+    
+    * Null Checking: Always check for null values to avoid runtime errors. 
+      `Objects.requireNonNull` fails fast with a `NullPointerException` and a message 
+      naming the offending argument.
+
+        ```java
+        Objects.requireNonNull(order, "order");
         ```
     
     Defensive programming creates a safety net, reducing errors that can disproportionately 
@@ -177,19 +195,17 @@ non-technical stakeholders.
     
     Good Structure Example:
     
-    ``` c#
-    public class OrderProcessor
-    {
-        public void ProcessOrder(Order order)
-        {
-            ValidateOrder(order);
-            CalculateTotal(order);
-            CompleteTransaction(order);
+    ```java
+    public class OrderProcessor {
+        public void processOrder(Order order) {
+            validateOrder(order);
+            calculateTotal(order);
+            completeTransaction(order);
         }
     
-        private void ValidateOrder(Order order) { /* Validation logic */ }
-        private void CalculateTotal(Order order) { /* Calculation logic */ }
-        private void CompleteTransaction(Order order) { /* Transaction logic */ }
+        private void validateOrder(Order order) { /* Validation logic */ }
+        private void calculateTotal(Order order) { /* Calculation logic */ }
+        private void completeTransaction(Order order) { /* Transaction logic */ }
     }
     ```
     
@@ -202,26 +218,25 @@ non-technical stakeholders.
 
     Braces {} should always be used with control structures, even for single-line statements. 
     This consistency prevents subtle bugs and makes the code clearer to everyone on the team, 
-    especially during peer reviews or when non-expert team members are contributing.
+    especially during peer reviews or when non-expert team members are contributing. (The 
+    Google Java Style Guide makes the same rule, and `else` goes on the same line as the 
+    closing brace of the `if` block.)
     
     Example:
     
-    ``` c#
-    if (isLoggedIn)
-    {
-        ShowDashboard();
-    }
-    else
-    {
-        ShowLoginScreen();
+    ```java
+    if (isLoggedIn) {
+        showDashboard();
+    } else {
+        showLoginScreen();
     }
     ```
     
     Avoid omitting braces:
     
-    ``` c#
+    ```java
     if (isLoggedIn)
-        ShowDashboard();
+        showDashboard();
     ```
     
     Consistent brace usage ensures that the code communicates intent clearly to all 
@@ -233,32 +248,31 @@ non-technical stakeholders.
     
     Bad Example:
     
-    ``` c#
-    int a=10; int b=20; public void Add(int a,int b){Console.WriteLine(a+b);}
+    ```java
+    int a=10; int b=20; public void add(int a,int b){System.out.println(a+b);}
     if (customer!=null) showCustomerDetails(customer); else hideCustomerDetails();
     ```
     
     Good Example:
     
-    ``` c#
-    public class Calculator
-    {
-        public void Add(int a, int b)
-        {
-            Console.WriteLine(a + b);
+    ```java
+    public class Calculator {
+        public void add(int a, int b) {
+            System.out.println(a + b);
         }
     }
     
-    public void DisplayCustomerDetails(Customer customer)
-    {
-        if (customer != null)
-        {
-            ShowCustomerDetails(customer);
+    public class CustomerScreen {
+        public void displayCustomerDetails(Customer customer) {
+            if (customer != null) {
+                showCustomerDetails(customer);
+            } else {
+                hideCustomerDetails();
+            }
         }
-        else
-        {
-            HideCustomerDetails();
-        }
+
+        private void showCustomerDetails(Customer customer) { /* Show details */ }
+        private void hideCustomerDetails() { /* Hide details */ }
     }
     ```
 

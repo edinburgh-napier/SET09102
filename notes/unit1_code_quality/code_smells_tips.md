@@ -31,7 +31,7 @@ nav_order: 1
     > Leverage static code analysis tools to automatically detect code smells and areas that 
     > may require refactoring.
     > 
-    > Tools like SonarQube, ReSharper, or Code Climate can highlight problematic areas in your 
+    > Tools like SonarQube, SonarLint, Checkstyle, SpotBugs or Code Climate can highlight problematic areas in your 
     > code. Integrate these into your development workflow to get real-time feedback on 
     > potential issues.
 

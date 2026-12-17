@@ -47,13 +47,11 @@ the KISS or DRY principles.
 
     Before:
     
-    ``` c#
-    public class Order
-    {
+    ```java
+    public class Order {
         public double x;  // "x" isn't clear
     
-        public void Calc()  // Method name isn't descriptive
-        {
+        public void calc() {  // Method name isn't descriptive
             x = x * 1.1;
         }
     }
@@ -61,20 +59,18 @@ the KISS or DRY principles.
     
     After:
     
-    ``` c#
-    public class Order
-    {
+    ```java
+    public class Order {
         public double totalAmount;  // Clear, descriptive variable name
     
-        public void CalculateTotalWithTax()  // Method name conveys intent
-        {
+        public void calculateTotalWithTax() {  // Method name conveys intent
             totalAmount = totalAmount * 1.1;
         }
     }
     ```
     
     The code is more readable and self-explanatory. This reduces the need for comments to 
-    explain what `x` or `Calc()` do.
+    explain what `x` or `calc()` do.
 
     <br>
 
@@ -87,44 +83,38 @@ the KISS or DRY principles.
    
     Before:
     
-    ``` c#
-    public void ProcessOrder(Order order)
-    {
+    ```java
+    public void processOrder(Order order) {
         // Calculate discount
-        if (order.Amount > 100)
-        {
-            order.Amount -= order.Amount * 0.1;
+        if (order.getAmount() > 100) {
+            order.setAmount(order.getAmount() - order.getAmount() * 0.1);
         }
     
         // Print receipt
-        Console.WriteLine($"Order total: {order.Amount}");
+        System.out.println("Order total: " + order.getAmount());
     }
     ```
     
     After:
     
-    ``` c#
-    public void ProcessOrder(Order order)
-    {
-        ApplyDiscount(order);  // Extracted method
-        PrintReceipt(order);   // Extracted method
+    ```java
+    public void processOrder(Order order) {
+        applyDiscount(order);  // Extracted method
+        printReceipt(order);   // Extracted method
     }
     
-    private void ApplyDiscount(Order order)
-    {
-        if (order.Amount > 100)
-        {
-            order.Amount -= order.Amount * 0.1;
+    private void applyDiscount(Order order) {
+        if (order.getAmount() > 100) {
+            order.setAmount(order.getAmount() - order.getAmount() * 0.1);
         }
     }
     
-    private void PrintReceipt(Order order)
-    {
-        Console.WriteLine($"Order total: {order.Amount}");
+    private void printReceipt(Order order) {
+        System.out.println("Order total: " + order.getAmount());
     }
     ```
     
-    The `ProcessOrder` method is now shorter, easier to read, and each extracted method has a 
+    The `processOrder` method is now shorter, easier to read, and each extracted method has a 
     clear responsibility.
 
     <br>
@@ -138,30 +128,27 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public void ProcessOrder(Order order)
-    {
-        double total = GetTotal(order);
-        Console.WriteLine($"Total: {total}");
+    ```java
+    public void processOrder(Order order) {
+        double total = getTotal(order);
+        System.out.println("Total: " + total);
     }
     
-    private double GetTotal(Order order)
-    {
-        return order.Amount;
+    private double getTotal(Order order) {
+        return order.getAmount();
     }
     ```
     
     After:
     
-    ``` c#
-    public void ProcessOrder(Order order)
-    {
-        double total = order.Amount;  // Inlined method
-        Console.WriteLine($"Total: {total}");
+    ```java
+    public void processOrder(Order order) {
+        double total = order.getAmount();  // Inlined method
+        System.out.println("Total: " + total);
     }
     ```
     
-    The `GetTotal` method was redundant. Inlining simplifies the code and removes 
+    The `getTotal` method was redundant. Inlining simplifies the code and removes 
     unnecessary abstraction.
 
     <br>
@@ -175,21 +162,19 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public void ApplyDiscount(Order order)
-    {
-        order.Amount -= order.Amount * 0.05;  // What does 0.05 represent?
+    ```java
+    public void applyDiscount(Order order) {
+        order.setAmount(order.getAmount() - order.getAmount() * 0.05);  // What does 0.05 represent?
     }
     ```
     
     After:
     
-    ``` c#
-    public const double discountRate = 0.05;
+    ```java
+    public static final double DISCOUNT_RATE = 0.05;
     
-    public void ApplyDiscount(Order order)
-    {
-        order.Amount -= order.Amount * discountRate;  // Clear intent
+    public void applyDiscount(Order order) {
+        order.setAmount(order.getAmount() - order.getAmount() * DISCOUNT_RATE);  // Clear intent
     }
     ```
     
@@ -207,21 +192,19 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public bool IsEligibleForDiscount(Order order)
-    {
-        return order.Amount > 100 && order.Customer.HasLoyaltyPoints && order.Items.Count > 5;
+    ```java
+    public boolean isEligibleForDiscount(Order order) {
+        return order.getAmount() > 100 && order.getCustomer().hasLoyaltyPoints() && order.getItems().size() > 5;
     }
     ```
     
     After:
     
-    ``` c#
-    public bool IsEligibleForDiscount(Order order)
-    {
-        bool hasEnoughAmount = order.Amount > 100;
-        bool hasLoyaltyPoints = order.Customer.HasLoyaltyPoints;
-        bool hasEnoughItems = order.Items.Count > 5;
+    ```java
+    public boolean isEligibleForDiscount(Order order) {
+        boolean hasEnoughAmount = order.getAmount() > 100;
+        boolean hasLoyaltyPoints = order.getCustomer().hasLoyaltyPoints();
+        boolean hasEnoughItems = order.getItems().size() > 5;
     
         return hasEnoughAmount && hasLoyaltyPoints && hasEnoughItems;
     }
@@ -241,37 +224,29 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public void PrintReceipt(Order order)
-    {
-        if (order.IsPriority)
-        {
-            Console.WriteLine("Priority Order");
-            Console.WriteLine($"Total: {order.Amount}");
-        }
-        else
-        {
-            Console.WriteLine("Standard Order");
-            Console.WriteLine($"Total: {order.Amount}");
+    ```java
+    public void printReceipt(Order order) {
+        if (order.isPriority()) {
+            System.out.println("Priority Order");
+            System.out.println("Total: " + order.getAmount());
+        } else {
+            System.out.println("Standard Order");
+            System.out.println("Total: " + order.getAmount());
         }
     }
     ```
     
     After:
     
-    ``` c#
-    public void PrintReceipt(Order order)
-    {
-        if (order.IsPriority)
-        {
-            Console.WriteLine("Priority Order");
-        }
-        else
-        {
-            Console.WriteLine("Standard Order");
+    ```java
+    public void printReceipt(Order order) {
+        if (order.isPriority()) {
+            System.out.println("Priority Order");
+        } else {
+            System.out.println("Standard Order");
         }
     
-        Console.WriteLine($"Total: {order.Amount}");  // Duplicated code moved outside the conditional
+        System.out.println("Total: " + order.getAmount());  // Duplicated code moved outside the conditional
     }
     ```
     
@@ -288,28 +263,24 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public class Order
-    {
+    ```java
+    public class Order {
         public double amount;  // Direct field access
     }
     ```
     
     After:
     
-    ``` c#
-    public class Order
-    {
+    ```java
+    public class Order {
         private double amount;
     
-        public double GetAmount()  // Encapsulated field access
-        {
+        public double getAmount() {  // Encapsulated field access
             return amount;
         }
     
-        public void SetAmount(double value)
-        {
-            amount = value;
+        public void setAmount(double amount) {
+            this.amount = amount;
         }
     }
     ```
@@ -328,19 +299,13 @@ the KISS or DRY principles.
     
     Before:
     
-    ``` c#
-    public double CalculateShippingCost(Order order)
-    {
-        if (order.Customer.IsPremium && order.Amount > 100)
-        {
+    ```java
+    public double calculateShippingCost(Order order) {
+        if (order.getCustomer().isPremium() && order.getAmount() > 100) {
             return 0;
-        }
-        else if (order.Customer.IsPremium)
-        {
+        } else if (order.getCustomer().isPremium()) {
             return 5;
-        }
-        else
-        {
+        } else {
             return 10;
         }
     }
@@ -348,22 +313,19 @@ the KISS or DRY principles.
     
     After:
     
-    ``` c#
-    public double CalculateShippingCost(Order order)
-    {
-        if (IsFreeShipping(order)) return 0;
-        if (IsDiscountedShipping(order)) return 5;
+    ```java
+    public double calculateShippingCost(Order order) {
+        if (isFreeShipping(order)) return 0;
+        if (isDiscountedShipping(order)) return 5;
         return 10;
     }
     
-    private bool IsFreeShipping(Order order)
-    {
-        return order.Customer.IsPremium && order.Amount > 100;
+    private boolean isFreeShipping(Order order) {
+        return order.getCustomer().isPremium() && order.getAmount() > 100;
     }
     
-    private bool IsDiscountedShipping(Order order)
-    {
-        return order.Customer.IsPremium;
+    private boolean isDiscountedShipping(Order order) {
+        return order.getCustomer().isPremium();
     }
     ```
     
@@ -387,44 +349,45 @@ engineering principles and design patterns.
     
     Before:
     
-    ``` c#
-    public class Customer
-    {
-        public string Name { get; set; }
-        public string Email { get; set; }
+    ```java
+    public class Customer {
+        private String name;
+        private String email;
     
         // Address information
-        public string Street { get; set; }
-        public string City { get; set; }
-        public string PostCode { get; set; }
+        private String street;
+        private String city;
+        private String postCode;
     
-        public void SendEmail()
-        {
-            Console.WriteLine($"Sending email to {Email}");
+        // Getters and setters omitted for brevity
+    
+        public void sendEmail() {
+            System.out.println("Sending email to " + email);
         }
     }
     ```
     
     After:
     
-    ``` c#
-    public class Customer
-    {
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public Address Address { get; set; }  // Address extracted into its own class
+    ```java
+    public class Customer {
+        private String name;
+        private String email;
+        private Address address;  // Address extracted into its own class
     
-        public void SendEmail()
-        {
-            Console.WriteLine($"Sending email to {Email}");
+        // Getters and setters omitted for brevity
+    
+        public void sendEmail() {
+            System.out.println("Sending email to " + email);
         }
     }
     
-    public class Address
-    {
-        public string Street { get; set; }
-        public string City { get; set; }
-        public string PostCode { get; set; }
+    public class Address {
+        private String street;
+        private String city;
+        private String postCode;
+    
+        // Getters and setters omitted for brevity
     }
     ```
     
@@ -446,17 +409,16 @@ engineering principles and design patterns.
     
     Before:
     
-    ``` c#
-    public class Order
-    {
-        public double Amount { get; set; }
-        public Customer Customer { get; set; }
+    ```java
+    public class Order {
+        private double amount;
+        private Customer customer;
     
-        public double CalculateDiscount()
-        {
-            if (Customer.IsLoyalCustomer)
-            {
-                return Amount * 0.1;
+        // Getters and setters omitted for brevity
+    
+        public double calculateDiscount() {
+            if (customer.isLoyalCustomer()) {
+                return amount * 0.1;
             }
             return 0;
         }
@@ -465,32 +427,38 @@ engineering principles and design patterns.
     
     After:
     
-    ``` c#
-    public class Order
-    {
-        public double Amount { get; set; }
-        public Customer Customer { get; set; }
+    ```java
+    public class Order {
+        private double amount;
+        private Customer customer;
     
-        public double ApplyDiscount()
-        {
-            return Customer.CalculateDiscount(Amount);  // Move discount logic to Customer
+        // Getters and setters omitted for brevity
+    
+        public double applyDiscount() {
+            return customer.calculateDiscount(amount);  // Move discount logic to Customer
         }
     }
     
-    public class Customer
-    {
-        public bool IsLoyalCustomer { get; set; }
+    public class Customer {
+        private boolean loyalCustomer;
     
-        public double CalculateDiscount(double amount)
-        {
-            return IsLoyalCustomer ? amount * 0.1 : 0;
+        public boolean isLoyalCustomer() {
+            return loyalCustomer;
+        }
+    
+        public void setLoyalCustomer(boolean loyalCustomer) {
+            this.loyalCustomer = loyalCustomer;
+        }
+    
+        public double calculateDiscount(double amount) {
+            return loyalCustomer ? amount * 0.1 : 0;
         }
     }
     ```
     
     This refactor adheres to the [Law of Demeter](https://deviq.com/laws/law-of-demeter) 
     (also known as the principle of least knowledge) and SRP. The discount logic is more 
-    naturally tied to the Customer class, as it depends on customer properties. Moving this 
+    naturally tied to the Customer class, as it depends on customer data. Moving this 
     method ensures that classes deal primarily with their own data, improving cohesion and 
     making the code easier to understand and maintain.
     
@@ -507,19 +475,16 @@ engineering principles and design patterns.
     
     Before:
     
-    ``` c#
-    public class Employee
-    {
-        public string Type { get; set; }
+    ```java
+    public class Employee {
+        private String type;
     
-        public double CalculateBonus(double salary)
-        {
-            if (Type == "Manager")
-            {
+        // Getter and setter omitted for brevity
+    
+        public double calculateBonus(double salary) {
+            if (type.equals("Manager")) {
                 return salary * 0.5;
-            }
-            else if (Type == "Developer")
-            {
+            } else if (type.equals("Developer")) {
                 return salary * 0.2;
             }
             return 0;
@@ -529,24 +494,21 @@ engineering principles and design patterns.
     
     After:
     
-    ``` c#
-    public abstract class Employee
-    {
-        public abstract double CalculateBonus(double salary);
+    ```java
+    public abstract class Employee {
+        public abstract double calculateBonus(double salary);
     }
     
-    public class Manager : Employee
-    {
-        public override double CalculateBonus(double salary)
-        {
+    public class Manager extends Employee {
+        @Override
+        public double calculateBonus(double salary) {
             return salary * 0.5;
         }
     }
     
-    public class Developer : Employee
-    {
-        public override double CalculateBonus(double salary)
-        {
+    public class Developer extends Employee {
+        @Override
+        public double calculateBonus(double salary) {
             return salary * 0.2;
         }
     }
@@ -569,37 +531,38 @@ engineering principles and design patterns.
     
     Before:
     
-    ``` c#
-    public class Order
-    {
-        public string ProductName { get; set; }
-        public int Quantity { get; set; }
-        public double Price { get; set; }
+    ```java
+    public class Order {
+        private String productName;
+        private int quantity;
+        private double price;
     
-        public double GetTotalPrice()
-        {
-            return Quantity * Price;
+        // Getters and setters omitted for brevity
+    
+        public double getTotalPrice() {
+            return quantity * price;
         }
     }
     ```
     
     After:
     
-    ``` c#
-    public class Product
-    {
-        public string Name { get; set; }
-        public double Price { get; set; }
+    ```java
+    public class Product {
+        private String name;
+        private double price;
+    
+        // Getters and setters omitted for brevity
     }
     
-    public class Order
-    {
-        public Product Product { get; set; }
-        public int Quantity { get; set; }
+    public class Order {
+        private Product product;
+        private int quantity;
     
-        public double GetTotalPrice()
-        {
-            return Quantity * Product.Price;
+        // Getters and setters omitted for brevity
+    
+        public double getTotalPrice() {
+            return quantity * product.getPrice();
         }
     }
     ```
@@ -620,30 +583,30 @@ engineering principles and design patterns.
     
     Before:
     
-    ``` c#
-    public void CreateOrder(string productName, int quantity, double price, string customerName, string customerAddress)
-    {
+    ```java
+    public void createOrder(String productName, int quantity, double price, String customerName, String customerAddress) {
         // Order creation logic
     }
     ```
     
     After:
     
-    ``` c#
-    public class Product
-    {
-        public string Name { get; set; }
-        public double Price { get; set; }
+    ```java
+    public class Product {
+        private String name;
+        private double price;
+    
+        // Getters and setters omitted for brevity
     }
     
-    public class Customer
-    {
-        public string Name { get; set; }
-        public string Address { get; set; }
+    public class Customer {
+        private String name;
+        private String address;
+    
+        // Getters and setters omitted for brevity
     }
     
-    public void CreateOrder(Product product, int quantity, Customer customer)
-    {
+    public void createOrder(Product product, int quantity, Customer customer) {
         // Order creation logic
     }
     ```
@@ -651,7 +614,7 @@ engineering principles and design patterns.
     This refactor improves code readability by reducing the number of parameters and grouping 
     related data into cohesive objects (`Product` and `Customer`). This follows SRP and reduces 
     the complexity of method signatures, making the code more maintainable and scalable. As the 
-    system grows, it is easier to add new properties to `Product` or `Customer` without 
+    system grows, it is easier to add new fields to `Product` or `Customer` without 
     modifying the method signature.
     
     <br>
@@ -666,38 +629,51 @@ and reduces error-prone null checks.
 
 Before:
 
-``` c#
-public class Customer
-{
-    public Address Address { get; set; }
+```java
+public class Customer {
+    private Address address;
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
 }
 
-public string GetCustomerStreet(Customer customer)
-{
-    if (customer == null || customer.Address == null)
-    {
+public String getCustomerStreet(Customer customer) {
+    if (customer == null || customer.getAddress() == null) {
         return "No Address";
     }
-    return customer.Address.Street;
+    return customer.getAddress().getStreet();
 }
 ```
 
 After:
 
-``` c#
-public class NullAddress : Address
-{
-    public override string Street => "No Address";
+```java
+public class NullAddress extends Address {
+    @Override
+    public String getStreet() {
+        return "No Address";
+    }
 }
 
-public class Customer
-{
-    public Address Address { get; set; } = new NullAddress();  // Default to Null Object
+public class Customer {
+    private Address address = new NullAddress();  // Default to Null Object
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
 }
 
-public string GetCustomerStreet(Customer customer)
-{
-    return customer.Address.Street;
+public String getCustomerStreet(Customer customer) {
+    return customer.getAddress().getStreet();
 }
 ```
 
@@ -719,20 +695,18 @@ edge cases (like `null` states).
     
     Before:
     
-    ``` c#
-    public double CalculateTotal(Order order)
-    {
-        double discount = GetDiscount(order);  // Temporary variable
-        return order.Amount - discount;
+    ```java
+    public double calculateTotal(Order order) {
+        double discount = getDiscount(order);  // Temporary variable
+        return order.getAmount() - discount;
     }
     ```
     
     After:
     
-    ``` c#
-    public double CalculateTotal(Order order)
-    {
-        return order.Amount - GetDiscount(order);  // Replace temp with query
+    ```java
+    public double calculateTotal(Order order) {
+        return order.getAmount() - getDiscount(order);  // Replace temp with query
     }
     ```
     
@@ -753,36 +727,42 @@ better control over how the collection is accessed or modified.
 
 Before:
 
-``` c#
-public class Order
-{
-    public List<Item> Items { get; set; } = new List<Item>();
+```java
+public class Order {
+    private List<Item> items = new ArrayList<>();
+
+    public List<Item> getItems() {
+        return items;  // Callers can modify the internal list
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
+    }
 }
 ```
 
 After:
 
-``` c#
-public class Order
-{
-    private List<Item> items = new List<Item>();
+```java
+public class Order {
+    private final List<Item> items = new ArrayList<>();
 
-    public IReadOnlyList<Item> Items => items.AsReadOnly();  // Read-only access
-
-    public void AddItem(Item item)
-    {
-        items.Add(item);
+    public List<Item> getItems() {
+        return Collections.unmodifiableList(items);  // Read-only access
     }
 
-    public void RemoveItem(Item item)
-    {
-        items.Remove(item);
+    public void addItem(Item item) {
+        items.add(item);
+    }
+
+    public void removeItem(Item item) {
+        items.remove(item);
     }
 }
 ```
 
 By encapsulating the collection, you follow encapsulation and information hiding 
-principles. The client cannot directly modify the `Items` collection, ensuring that the 
+principles. The client cannot directly modify the collection returned by `getItems()`, ensuring that the 
 class controls how the collection is manipulated. This protects the internal state and 
 enforces consistency in how the collection is accessed.
 

@@ -131,7 +131,7 @@ public class DatabaseConnection {
 
     private DatabaseConnection() { }
 
-    public static DatabaseConnection getInstance() {
+    public static synchronized DatabaseConnection getInstance() {
         if (instance == null) {
             instance = new DatabaseConnection();
         }
@@ -155,6 +155,8 @@ public class Main {
 
 The Singleton pattern ensures that only one instance of `DatabaseConnection` exists, which can 
 be reused across the application, avoiding redundant object creation and resource conflicts.
+The `synchronized` keyword makes `getInstance()` safe to call from several threads at once. Without it,
+two threads could both find `instance` to be `null` and each create their own `DatabaseConnection`.
 
 ## Enhancing Maintainability and Extensibility
 

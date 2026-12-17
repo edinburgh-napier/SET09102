@@ -14,8 +14,8 @@ your coding style and commenting practice.
 
 1. Follow Consistent Naming Conventions
 
-    > Adhere to a consistent naming convention (such as camelCase for variables and PascalCase 
-    > for classes in C#). This improves readability and reduces cognitive load.
+    > Adhere to a consistent naming convention (such as camelCase for variables and methods and PascalCase 
+    > for classes in Java). This improves readability and reduces cognitive load.
     > 
     > Agree on a naming standard with your team and stick to it across the entire codebase.
 
@@ -48,7 +48,7 @@ your coding style and commenting practice.
     > Consistently format your code with proper indentation, spaces, and line breaks to make 
     > it more readable. Unformatted code is difficult to scan and understand.
     > 
-    > Use code formatting tools in your IDE (e.g., Visual Studio, VSCode) to automatically 
+    > Use code formatting tools in your IDE (e.g., Android Studio, IntelliJ IDEA, VS Code) to automatically 
     > format the code. Adopt a coding standard that ensures uniformity across the codebase.
 
 6. Refactor Often

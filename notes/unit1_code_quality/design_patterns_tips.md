@@ -52,7 +52,7 @@ nav_order: 1
     > Study open-source projects or frameworks that implement design patterns in real-world scenarios. 
     > This will help you see how design patterns are used effectively in large-scale systems.
     > 
-    > Common frameworks like Spring (Java), ASP.NET (C#), or Django (Python) use patterns like 
+    > Common frameworks like Spring (Java), Android Jetpack (Kotlin/Java), or Django (Python) use patterns like 
     > Dependency Injection, Factory, and Template Method extensively.
 
 * **Practice Refactoring Code to Use Patterns**

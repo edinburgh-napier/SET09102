@@ -104,19 +104,16 @@ generating the invoice and emailing it.
 <span class="material-symbols-rounded slide slide-div" data-title="A Class with Multiple Responsibilities">present_to_all</span>
 {:/}
 
-``` c#
-public class Invoice
-{
-    public void GenerateInvoice(Order order)
-    {
+```java
+public class Invoice {
+    public void generateInvoice(Order order) {
         // Code to generate invoice
-        Console.WriteLine("Invoice generated for order.");
+        System.out.println("Invoice generated for order.");
     }
 
-    public void SendEmail(Order order)
-    {
+    public void sendEmail(Order order) {
         // Code to send email to customer
-        Console.WriteLine("Email sent to customer for order.");
+        System.out.println("Email sent to customer for order.");
     }
 }
 ```
@@ -142,24 +139,20 @@ one for generating the invoice and another for sending the email.
 <span class="material-symbols-rounded slide slide-div" data-title="Refactored code">present_to_all</span>
 {:/}
 
-``` c#
+```java
 // Class responsible for generating the invoice
-public class InvoiceGenerator
-{
-    public void GenerateInvoice(Order order)
-    {
+public class InvoiceGenerator {
+    public void generateInvoice(Order order) {
         // Code to generate invoice
-        Console.WriteLine("Invoice generated for order.");
+        System.out.println("Invoice generated for order.");
     }
 }
 
 // Class responsible for sending the email
-public class EmailSender
-{
-    public void SendEmail(Order order)
-    {
+public class EmailSender {
+    public void sendEmail(Order order) {
         // Code to send email
-        Console.WriteLine("Email sent to customer for order.");
+        System.out.println("Email sent to customer for order.");
     }
 }
 ```
@@ -167,22 +160,19 @@ public class EmailSender
 Now, when you need to generate an invoice and send an email, you can do so by calling 
 both classes:
 
-``` c#
-public class InvoiceService
-{
+```java
+public class InvoiceService {
     private InvoiceGenerator invoiceGenerator;
     private EmailSender emailSender;
 
-    public InvoiceService()
-    {
+    public InvoiceService() {
         invoiceGenerator = new InvoiceGenerator();
         emailSender = new EmailSender();
     }
 
-    public void ProcessInvoice(Order order)
-    {
-        invoiceGenerator.GenerateInvoice(order);
-        emailSender.SendEmail(order);
+    public void processInvoice(Order order) {
+        invoiceGenerator.generateInvoice(order);
+        emailSender.sendEmail(order);
     }
 }
 ```
@@ -242,26 +232,21 @@ time while maintaining stability and reducing development risks.
 
 **Problem: A Class that Violates OCP**
 
-Let’s say you have a `InvoicePrinter` class that prints invoices for customers in plain 
+Let’s say you have an `InvoicePrinter` class that prints invoices for customers in plain 
 text. Later, a new requirement comes in to add support for printing invoices in PDF 
 format. Without following OCP, you might be tempted to modify the `InvoicePrinter` class 
 directly to accommodate the new format, which would violate OCP because the class 
 would now need to be modified every time a new format is added.
 
-``` c#
-public class InvoicePrinter
-{
-    public void PrintInvoice(Order order, string format)
-    {
-        if (format == "TEXT")
-        {
+```java
+public class InvoicePrinter {
+    public void printInvoice(Order order, String format) {
+        if ("TEXT".equals(format)) {
             // Logic to print the invoice in text format
-            Console.WriteLine("Printing invoice in text format...");
-        }
-        else if (format == "PDF")
-        {
+            System.out.println("Printing invoice in text format...");
+        } else if ("PDF".equals(format)) {
             // Logic to print the invoice in PDF format
-            Console.WriteLine("Printing invoice in PDF format...");
+            System.out.println("Printing invoice in PDF format...");
         }
     }
 }
@@ -270,7 +255,7 @@ public class InvoicePrinter
 **Issues with this Design:**
 
 * **Violation of OCP**: The `InvoicePrinter` class is not closed for modification because 
-  every time a new format (e.g., HTML, XML) is added, you have to modify the `PrintInvoice` 
+  every time a new format (e.g., HTML, XML) is added, you have to modify the `printInvoice` 
   method.
 * **Fragility**: Modifying the existing method increases the risk of introducing bugs or 
   breaking functionality for previously supported formats.
@@ -284,42 +269,38 @@ method for printing invoices, and then create separate classes for each specific
 This way, when a new format is needed, you can extend the behaviour by adding a new 
 class without modifying the existing ones.
 
-``` c#
+```java
 // Define an interface for printing invoices
-public interface IInvoicePrinter
-{
-    void PrintInvoice(Order order);
+public interface InvoicePrinter {
+    void printInvoice(Order order);
 }
 
 // Class for printing in text format
-public class TextInvoicePrinter : IInvoicePrinter
-{
-    public void PrintInvoice(Order order)
-    {
-        Console.WriteLine("Printing invoice in text format...");
+public class TextInvoicePrinter implements InvoicePrinter {
+    @Override
+    public void printInvoice(Order order) {
+        System.out.println("Printing invoice in text format...");
     }
 }
 
 // Class for printing in PDF format
-public class PdfInvoicePrinter : IInvoicePrinter
-{
-    public void PrintInvoice(Order order)
-    {
-        Console.WriteLine("Printing invoice in PDF format...");
+public class PdfInvoicePrinter implements InvoicePrinter {
+    @Override
+    public void printInvoice(Order order) {
+        System.out.println("Printing invoice in PDF format...");
     }
 }
 ```
 
 Now, you can easily add a new format by creating a new class that implements the 
-IInvoicePrinter interface without touching the existing code:
+`InvoicePrinter` interface without touching the existing code:
 
-``` c#
+```java
 // Example of adding a new format without modifying existing code
-public class HtmlInvoicePrinter : IInvoicePrinter
-{
-    public void PrintInvoice(Order order)
-    {
-        Console.WriteLine("Printing invoice in HTML format...");
+public class HtmlInvoicePrinter implements InvoicePrinter {
+    @Override
+    public void printInvoice(Order order) {
+        System.out.println("Printing invoice in HTML format...");
     }
 }
 ```
@@ -327,19 +308,16 @@ public class HtmlInvoicePrinter : IInvoicePrinter
 To use this setup, you can manage the specific printer implementation through 
 dependency injection or by selecting the appropriate printer at runtime:
 
-``` c#
-public class InvoiceService
-{
-    private IInvoicePrinter invoicePrinter;
+```java
+public class InvoiceService {
+    private InvoicePrinter invoicePrinter;
 
-    public InvoiceService(IInvoicePrinter printer)
-    {
+    public InvoiceService(InvoicePrinter printer) {
         this.invoicePrinter = printer;
     }
 
-    public void ProcessInvoice(Order order)
-    {
-        invoicePrinter.PrintInvoice(order);
+    public void processInvoice(Order order) {
+        invoicePrinter.printInvoice(order);
     }
 }
 ```
@@ -347,10 +325,10 @@ public class InvoiceService
 **Benefits of the Refactored Code:**
 
 * **Open for Extension**: New formats can be added by creating new classes (e.g., 
-  `HtmlInvoicePrinter`) that implement the `IInvoicePrinter` interface. This allows you 
+  `HtmlInvoicePrinter`) that implement the `InvoicePrinter` interface. This allows you 
   to extend functionality without modifying the existing code.
-* **Closed for Modification**: The `InvoicePrinter` class itself is never modified. 
-  Existing functionality remains stable, reducing the risk of introducing bugs or 
+* **Closed for Modification**: The `InvoicePrinter` interface and the existing printer 
+  classes are never modified. Existing functionality remains stable, reducing the risk of introducing bugs or 
   regressions.
 * **Better Scalability**: The system can easily accommodate future requirements (e.g., 
   XML, CSV formats) by simply adding new printer classes without changing the core logic.
@@ -388,9 +366,9 @@ reducing the flexibility and reliability of the system.
 
 * **Substitutability**: Subclasses should be able to stand in for their base classes 
   without affecting the correctness of the application.
-* **behavioural Integrity**: Subclasses should not override or alter base class methods 
+* **Behavioural Integrity**: Subclasses should not override or alter base class methods 
   in a way that violates the expected behaviour.
-* **Avoid Breaking Contracts**: Subclasses must honor the "contract" established by the 
+* **Avoid Breaking Contracts**: Subclasses must honour the "contract" established by the 
   base class, meaning they should not weaken postconditions or strengthen preconditions 
   of the base class methods.
 
@@ -408,33 +386,30 @@ compromising reliability or correctness.
 
 **Problem: A Class that Violates LSP**
 
-Let’s say we have a base class `Bird` with a method `Fly()`. We then create a subclass 
+Let’s say we have a base class `Bird` with a method `fly()`. We then create a subclass 
 `Penguin`, but penguins can’t fly. This introduces a violation of the Liskov Substitution 
 Principle because substituting a `Penguin` for a `Bird` breaks the expected behaviour defined 
 by the base class.
 
-``` c#
-public class Bird
-{
-    public virtual void Fly()
-    {
-        Console.WriteLine("Flying...");
+```java
+public class Bird {
+    public void fly() {
+        System.out.println("Flying...");
     }
 }
 
-public class Penguin : Bird
-{
-    public override void Fly()
-    {
-        throw new InvalidOperationException("Penguins can't fly!");
+public class Penguin extends Bird {
+    @Override
+    public void fly() {
+        throw new IllegalStateException("Penguins can't fly!");
     }
 }
 ```
 
 **Issues with this Design:**
 
-* **Violation of LSP**: The `Penguin` class cannot fulfill the expectations set by the 
-  `Bird` class because `Penguin.Fly()` throws an exception, which breaks the contract that 
+* **Violation of LSP**: The `Penguin` class cannot fulfil the expectations set by the 
+  `Bird` class because `Penguin.fly()` throws an exception, which breaks the contract that 
   all birds should be able to fly.
 * **Unreliable Substitution**: Any code that expects a Bird object to fly will fail when 
   it encounters a `Penguin`. This violates the expectation of substitutability.
@@ -443,40 +418,43 @@ public class Penguin : Bird
 
 **Solution: Refactor Using LSP**
 
-To adhere to LSP, we need to avoid forcing all birds to implement the `Fly()` method. 
+To adhere to LSP, we need to avoid forcing all birds to implement the `fly()` method. 
 Instead, we can refactor the design by introducing a more appropriate abstraction. We 
-can create a separate `IFlyable` interface that is implemented by birds that can fly, and 
-remove the `Fly()` method from the base `Bird` class. This way, we separate the flying 
+can create a separate `Flyable` interface that is implemented by birds that can fly, and 
+remove the `fly()` method from the base `Bird` class. This way, we separate the flying 
 behaviour from the general bird behaviour, ensuring that subclasses only implement behaviours 
 that apply to them.
 
-``` c#
-public class Bird
-{
-    public string Name { get; set; }
+```java
+public class Bird {
+    private String name;
 
-    public void Eat()
-    {
-        Console.WriteLine($"{Name} is eating.");
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void eat() {
+        System.out.println(name + " is eating.");
     }
 }
 
-public interface IFlyable
-{
-    void Fly();
+public interface Flyable {
+    void fly();
 }
 
-public class Sparrow : Bird, IFlyable
-{
-    public void Fly()
-    {
-        Console.WriteLine($"{Name} is flying.");
+public class Sparrow extends Bird implements Flyable {
+    @Override
+    public void fly() {
+        System.out.println(getName() + " is flying.");
     }
 }
 
-public class Penguin : Bird
-{
-    // Penguins don't implement IFlyable because they can't fly
+public class Penguin extends Bird {
+    // Penguins don't implement Flyable because they can't fly
 }
 ```
 
@@ -484,11 +462,11 @@ public class Penguin : Bird
 
 * **Substitutability Preserved**: Now, both `Sparrow` and `Penguin` can be substituted for 
   `Bird` without violating LSP, since there is no assumption that all birds can fly.
-* **Clear Separation of Concerns**: The ability to fly is now handled by the ``IFlyable`` 
+* **Clear Separation of Concerns**: The ability to fly is now handled by the `Flyable` 
   interface, meaning only birds that can fly will implement it. This ensures that 
   `Penguin` is not forced to provide an invalid implementation for flying.
 * **More Flexible Design**: Other animals that can fly (like bats or insects) can also 
-  implement the `IFlyable` interface, increasing the flexibility of the design without 
+  implement the `Flyable` interface, increasing the flexibility of the design without 
   changing the core behaviour of the `Bird` class.
 * **Simplified Code**: The code now makes it clear which animals can fly and which 
   cannot, reducing the need for conditionals or error-prone workarounds.
@@ -549,41 +527,68 @@ related to both manual and automated workers. This interface violates ISP becaus
 all workers (such as robots) will perform tasks like taking breaks, and manual workers 
 may not need automation methods.
 
-``` c#
-public interface IWorker
-{
-    void Work();
-    void TakeBreak();
-    void StartMaintenance();
-    void PerformAutomationTask();
+```java
+public interface Worker {
+    void work();
+    void takeBreak();
+    void startMaintenance();
+    void performAutomationTask();
 }
 ```
 
 We have two classes, `HumanWorker` and `RobotWorker`, both of which implement the 
-`IWorker` interface:
+`Worker` interface:
 
-``` c#
-public class HumanWorker : IWorker
-{
-    public void Work() { Console.WriteLine("Human is working."); }
-    public void TakeBreak() { Console.WriteLine("Human is taking a break."); }
-    public void StartMaintenance() { Console.WriteLine("Human does not need maintenance."); }
-    public void PerformAutomationTask() { Console.WriteLine("Human cannot perform automation tasks."); }
+```java
+public class HumanWorker implements Worker {
+    @Override
+    public void work() {
+        System.out.println("Human is working.");
+    }
+
+    @Override
+    public void takeBreak() {
+        System.out.println("Human is taking a break.");
+    }
+
+    @Override
+    public void startMaintenance() {
+        System.out.println("Human does not need maintenance.");
+    }
+
+    @Override
+    public void performAutomationTask() {
+        System.out.println("Human cannot perform automation tasks.");
+    }
 }
 
-public class RobotWorker : IWorker
-{
-    public void Work() { Console.WriteLine("Robot is working."); }
-    public void TakeBreak() { throw new NotImplementedException(); }
-    public void StartMaintenance() { Console.WriteLine("Robot is undergoing maintenance."); }
-    public void PerformAutomationTask() { Console.WriteLine("Robot is performing automation tasks."); }
+public class RobotWorker implements Worker {
+    @Override
+    public void work() {
+        System.out.println("Robot is working.");
+    }
+
+    @Override
+    public void takeBreak() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void startMaintenance() {
+        System.out.println("Robot is undergoing maintenance.");
+    }
+
+    @Override
+    public void performAutomationTask() {
+        System.out.println("Robot is performing automation tasks.");
+    }
 }
 ```
 
 **Issues with this Design:**
 
 * **Violation of ISP**: Both `HumanWorker` and `RobotWorker` are forced to implement 
-  methods they don’t need, like `PerformAutomationTask` for `HumanWorker` and `TakeBreak` 
+  methods they don’t need, like `performAutomationTask` for `HumanWorker` and `takeBreak` 
   for `RobotWorker`. This leads to methods that throw exceptions or are irrelevant.
 * **Unnecessary Coupling**: This interface couples unrelated functionality into a single 
   "fat" interface, making it harder to extend or modify without affecting all clients.
@@ -592,50 +597,62 @@ public class RobotWorker : IWorker
 
 **Solution: Refactor Using ISP**
 
-To fix this, we can refactor the code by splitting the `IWorker` interface into smaller, 
+To fix this, we can refactor the code by splitting the `Worker` interface into smaller, 
 more focused interfaces that each represent a specific set of responsibilities. Each 
 worker will implement only the interfaces that are relevant to its functionality.
 
-``` c#
+```java
 // Interface for general work-related tasks
-public interface IWorker
-{
-    void Work();
+public interface Worker {
+    void work();
 }
 
 // Interface for workers that take breaks
-public interface IRestable
-{
-    void TakeBreak();
+public interface Restable {
+    void takeBreak();
 }
 
 // Interface for workers that require maintenance
-public interface IMaintainable
-{
-    void StartMaintenance();
+public interface Maintainable {
+    void startMaintenance();
 }
 
 // Interface for workers that perform automation tasks
-public interface IAutomatable
-{
-    void PerformAutomationTask();
+public interface Automatable {
+    void performAutomationTask();
 }
 ```
 
 Now, we can implement these smaller interfaces in the appropriate classes:
 
-``` c#
-public class HumanWorker : IWorker, IRestable
-{
-    public void Work() { Console.WriteLine("Human is working."); }
-    public void TakeBreak() { Console.WriteLine("Human is taking a break."); }
+```java
+public class HumanWorker implements Worker, Restable {
+    @Override
+    public void work() {
+        System.out.println("Human is working.");
+    }
+
+    @Override
+    public void takeBreak() {
+        System.out.println("Human is taking a break.");
+    }
 }
 
-public class RobotWorker : IWorker, IMaintainable, IAutomatable
-{
-    public void Work() { Console.WriteLine("Robot is working."); }
-    public void StartMaintenance() { Console.WriteLine("Robot is undergoing maintenance."); }
-    public void PerformAutomationTask() { Console.WriteLine("Robot is performing automation tasks."); }
+public class RobotWorker implements Worker, Maintainable, Automatable {
+    @Override
+    public void work() {
+        System.out.println("Robot is working.");
+    }
+
+    @Override
+    public void startMaintenance() {
+        System.out.println("Robot is undergoing maintenance.");
+    }
+
+    @Override
+    public void performAutomationTask() {
+        System.out.println("Robot is performing automation tasks.");
+    }
 }
 ```
 
@@ -643,7 +660,7 @@ public class RobotWorker : IWorker, IMaintainable, IAutomatable
 
 * **Interfaces are Focused**: Each interface now only defines methods that are relevant 
   to the specific functionality. `HumanWorker` doesn’t need to worry about automation, 
-  and `RobotWorker` no longer needs to implement `TakeBreak()`.
+  and `RobotWorker` no longer needs to implement `takeBreak()`.
 * **Decoupling**: The responsibilities are now properly separated. Each worker type 
   implements only the interfaces that are relevant to them, decoupling unrelated 
   functionality.
@@ -704,28 +721,23 @@ is directly dependent on the low-level `MySQLDatabase` implementation. This tigh
 coupling makes it difficult to switch to a different database (e.g., MongoDB) or test 
 the `UserService` in isolation.
 
-``` c#
-public class MySQLDatabase
-{
-    public void SaveUser(string username)
-    {
-        Console.WriteLine("Saving user to MySQL database");
+```java
+public class MySQLDatabase {
+    public void saveUser(String username) {
+        System.out.println("Saving user to MySQL database");
     }
 }
 
-public class UserService
-{
+public class UserService {
     private MySQLDatabase database;
 
-    public UserService()
-    {
+    public UserService() {
         database = new MySQLDatabase();  // High-level module depends on low-level implementation
     }
 
-    public void RegisterUser(string username)
-    {
-        database.SaveUser(username);
-        Console.WriteLine("User registered successfully");
+    public void registerUser(String username) {
+        database.saveUser(username);
+        System.out.println("User registered successfully");
     }
 }
 ```
@@ -743,86 +755,78 @@ public class UserService
 **Solution: Refactor Using DIP**
 
 To adhere to the Dependency Inversion Principle, we can introduce an abstraction in the 
-form of an `IDatabase` interface. Both `MySQLDatabase` and other storage mechanisms, 
+form of a `Database` interface. Both `MySQLDatabase` and other storage mechanisms, 
 such as `MongoDBDatabase`, can implement this interface. The `UserService` will depend 
-on the `IDatabase` abstraction rather than any concrete implementation. This allows us 
+on the `Database` abstraction rather than any concrete implementation. This allows us 
 to switch between different databases or mock the database in tests without modifying 
 the `UserService`.
 
-``` c#
+```java
 // Define an abstraction for database operations
-public interface IDatabase
-{
-    void SaveUser(string username);
+public interface Database {
+    void saveUser(String username);
 }
 
 // Concrete implementation for MySQL database
-public class MySQLDatabase : IDatabase
-{
-    public void SaveUser(string username)
-    {
-        Console.WriteLine("Saving user to MySQL database");
+public class MySQLDatabase implements Database {
+    @Override
+    public void saveUser(String username) {
+        System.out.println("Saving user to MySQL database");
     }
 }
 
 // Concrete implementation for MongoDB database
-public class MongoDBDatabase : IDatabase
-{
-    public void SaveUser(string username)
-    {
-        Console.WriteLine("Saving user to MongoDB database");
+public class MongoDBDatabase implements Database {
+    @Override
+    public void saveUser(String username) {
+        System.out.println("Saving user to MongoDB database");
     }
 }
 
-// High-level UserService depends on abstraction (IDatabase)
-public class UserService
-{
-    private IDatabase database;
+// High-level UserService depends on abstraction (Database)
+public class UserService {
+    private Database database;
 
     // Dependency is injected through the constructor
-    public UserService(IDatabase database)
-    {
+    public UserService(Database database) {
         this.database = database;
     }
 
-    public void RegisterUser(string username)
-    {
-        database.SaveUser(username);
-        Console.WriteLine("User registered successfully");
+    public void registerUser(String username) {
+        database.saveUser(username);
+        System.out.println("User registered successfully");
     }
 }
 ```
 
 Now, the `UserService` can depend on any database implementation that adheres to the 
-`IDatabase` interface. If you want to switch to MongoDB, you just pass a 
+`Database` interface. If you want to switch to MongoDB, you just pass a 
 `MongoDBDatabase` instance when creating the `UserService`:
 
-``` c#
-public class Program
-{
-    public static void Main(string[] args)
-    {
+```java
+public class Main {
+    public static void main(String[] args) {
         // Use MySQLDatabase
-        IDatabase mySqlDatabase = new MySQLDatabase();
+        Database mySqlDatabase = new MySQLDatabase();
         UserService userService1 = new UserService(mySqlDatabase);
-        userService1.RegisterUser("John Doe");
+        userService1.registerUser("John Doe");
 
         // Use MongoDBDatabase
-        IDatabase mongoDbDatabase = new MongoDBDatabase();
+        Database mongoDbDatabase = new MongoDBDatabase();
         UserService userService2 = new UserService(mongoDbDatabase);
-        userService2.RegisterUser("Jane Smith");
+        userService2.registerUser("Jane Smith");
     }
 }
 ```
 
 **Benefits of the Refactored Code:**
 
-* **Loosely Coupled**: The `UserService` now depends on the `IDatabase` abstraction 
+* **Loosely Coupled**: The `UserService` now depends on the `Database` abstraction 
   rather than a concrete implementation, making it more flexible and maintainable.
 * **Increased Flexibility**: You can easily switch between different database 
   implementations (e.g., MySQL, MongoDB) without modifying the `UserService` code.
 * **Better Testability**: Testing becomes simpler because you can create mock 
-  implementations of `IDatabase` for unit testing without relying on actual database 
+  implementations of `Database` for unit testing without relying on actual database 
   connections.
 * **Scalability**: The system is more scalable, allowing for new storage mechanisms to 
   be added with minimal impact on the higher-level `UserService`.
@@ -891,19 +895,16 @@ customers, and the same logic is being duplicated for different methods. In this
 case, the discount calculation logic is repeated for both regular customers and 
 premium customers.
 
-``` c#
-public class DiscountService
-{
-    public double CalculateDiscountForRegularCustomer(double price)
-    {
+```java
+public class DiscountService {
+    public double calculateDiscountForRegularCustomer(double price) {
         // Repeated logic for discount calculation
         double discount = price * 0.1;
         double discountedPrice = price - discount;
         return discountedPrice;
     }
 
-    public double CalculateDiscountForPremiumCustomer(double price)
-    {
+    public double calculateDiscountForPremiumCustomer(double price) {
         // Same logic repeated for premium customers
         double discount = price * 0.2;
         double discountedPrice = price - discount;
@@ -928,35 +929,31 @@ To adhere to the DRY principle, we can refactor the code by extracting the commo
 discount calculation logic into a single method. The customer type-specific logic 
 can be passed as a parameter, making the code reusable and reducing duplication.
 
-``` c#
-public class DiscountService
-{
+```java
+public class DiscountService {
     // Centralised logic for calculating the discount
-    public double CalculateDiscount(double price, double discountRate)
-    {
+    public double calculateDiscount(double price, double discountRate) {
         double discount = price * discountRate;
         double discountedPrice = price - discount;
         return discountedPrice;
     }
 
-    public double CalculateDiscountForRegularCustomer(double price)
-    {
-        return CalculateDiscount(price, 0.1);  // Regular customers get 10% discount
+    public double calculateDiscountForRegularCustomer(double price) {
+        return calculateDiscount(price, 0.1);  // Regular customers get 10% discount
     }
 
-    public double CalculateDiscountForPremiumCustomer(double price)
-    {
-        return CalculateDiscount(price, 0.2);  // Premium customers get 20% discount
+    public double calculateDiscountForPremiumCustomer(double price) {
+        return calculateDiscount(price, 0.2);  // Premium customers get 20% discount
     }
 }
 ```
 
 **Benefits of the Refactored Code:**
 
-* **Code Reuse**: The `CalculateDiscount` method handles the common discount logic, 
+* **Code Reuse**: The `calculateDiscount` method handles the common discount logic, 
   eliminating repetition.
 * **Easier Maintenance**: If the discount calculation method changes, you only need to 
-  update the `CalculateDiscount` method, ensuring consistency across all customer types.
+  update the `calculateDiscount` method, ensuring consistency across all customer types.
 * **Scalability**: Adding new customer types or changing discount rates is now simple, 
   as you can just pass a different discount rate without duplicating the core logic.
 
@@ -1008,42 +1005,37 @@ Imagine you are tasked with calculating the sum of numbers in a list. A develope
 over-engineer the solution by introducing unnecessary layers of abstraction, complicating 
 a simple task.
 
-``` c#
+```java
 // Over-complicated solution with unnecessary abstraction
-public interface ISumCalculator
-{
-    int CalculateSum(List<int> numbers);
+public interface SumCalculator {
+    int calculateSum(List<Integer> numbers);
 }
 
-public class SumCalculator : ISumCalculator
-{
-    public int CalculateSum(List<int> numbers)
-    {
+public class DefaultSumCalculator implements SumCalculator {
+    @Override
+    public int calculateSum(List<Integer> numbers) {
         int sum = 0;
-        foreach (int number in numbers)
-        {
+        for (int number : numbers) {
             sum += number;
         }
         return sum;
     }
 }
 
-public class MainApp
-{
-    public static void Main(string[] args)
-    {
-        ISumCalculator calculator = new SumCalculator();
-        List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
-        int result = calculator.CalculateSum(numbers);
-        Console.WriteLine("Sum: " + result);
+public class MainApp {
+    public static void main(String[] args) {
+        SumCalculator calculator = new DefaultSumCalculator();
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        int result = calculator.calculateSum(numbers);
+        System.out.println("Sum: " + result);
     }
 }
 ```
 
 **Issues with this Design:**
 
-* **Unnecessary Complexity**: There is no need for an interface (`ISumCalculator`) or a 
-  class (`SumCalculator`) to calculate a simple sum. These abstractions add complexity 
+* **Unnecessary Complexity**: There is no need for an interface (`SumCalculator`) or a 
+  class (`DefaultSumCalculator`) to calculate a simple sum. These abstractions add complexity 
   without adding real value.
 * **Over-Engineering**: The problem could be solved with a much simpler approach, yet 
   the code introduces unnecessary layers that complicate a basic task.
@@ -1056,22 +1048,18 @@ public class MainApp
 To adhere to the KISS principle, we can eliminate the unnecessary abstractions and 
 simplify the solution:
 
-``` c#
+```java
 // Simple, straightforward solution
-public class MainApp
-{
-    public static void Main(string[] args)
-    {
-        List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
-        int sum = CalculateSum(numbers);
-        Console.WriteLine("Sum: " + sum);
+public class MainApp {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+        int sum = calculateSum(numbers);
+        System.out.println("Sum: " + sum);
     }
 
-    public static int CalculateSum(List<int> numbers)
-    {
+    public static int calculateSum(List<Integer> numbers) {
         int sum = 0;
-        foreach (int number in numbers)
-        {
+        for (int number : numbers) {
             sum += number;
         }
         return sum;
@@ -1090,13 +1078,12 @@ public class MainApp
 
 **Usage Example:**
 
-``` c#
+```java
 // Simplified usage and easier to maintain
-public static void Main(string[] args)
-{
-    List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
-    int sum = CalculateSum(numbers);
-    Console.WriteLine("Sum: " + sum);
+public static void main(String[] args) {
+    List<Integer> numbers = List.of(1, 2, 3, 4, 5);
+    int sum = calculateSum(numbers);
+    System.out.println("Sum: " + sum);
 }
 ```
 
@@ -1154,32 +1141,27 @@ in using a username and password. However, anticipating future requirements, the
 developer decides to implement support for OAuth (Google, Facebook login), multi-factor 
 authentication, and even a potential feature for biometric login.
 
-``` c#
-public class AuthService
-{
+```java
+public class AuthService {
     // Over-engineered: trying to support multiple authentication mechanisms before they are needed
-    public void Authenticate(string username, string password)
-    {
+    public void authenticate(String username, String password) {
         // Simple username/password authentication
-        Console.WriteLine("Authenticating with username and password.");
+        System.out.println("Authenticating with username and password.");
     }
 
-    public void AuthenticateWithGoogle(string googleToken)
-    {
+    public void authenticateWithGoogle(String googleToken) {
         // Authentication using Google OAuth
-        Console.WriteLine("Authenticating with Google.");
+        System.out.println("Authenticating with Google.");
     }
 
-    public void AuthenticateWithFacebook(string facebookToken)
-    {
+    public void authenticateWithFacebook(String facebookToken) {
         // Authentication using Facebook OAuth
-        Console.WriteLine("Authenticating with Facebook.");
+        System.out.println("Authenticating with Facebook.");
     }
 
-    public void AuthenticateWithBiometrics(string biometricData)
-    {
+    public void authenticateWithBiometrics(String biometricData) {
         // Future feature for biometric login
-        Console.WriteLine("Authenticating with biometrics.");
+        System.out.println("Authenticating with biometrics.");
     }
 }
 ```
@@ -1203,14 +1185,12 @@ To follow the YAGNI principle, the developer should implement only the features 
 are needed right now: in this case, basic username and password authentication. Other 
 authentication methods can be added later when (and if) they become necessary.
 
-``` c#
-public class AuthService
-{
+```java
+public class AuthService {
     // Only implement the required authentication logic for now
-    public void Authenticate(string username, string password)
-    {
+    public void authenticate(String username, String password) {
         // Simple username/password authentication
-        Console.WriteLine("Authenticating with username and password.");
+        System.out.println("Authenticating with username and password.");
     }
 }
 ```
@@ -1268,44 +1248,70 @@ classes that represent customers, their addresses and orders are quite simple an
 commonly used. Part of the process requires the printing of a shipping label which might
 mistakenly be imagined as part of the `Order` class:
 
-``` c#
-public class Address
-{
-    public string Street { get; set; }
-    public string City { get; set; }
-}
+```java
+public class Address {
+    private String street;
+    private String city;
 
-public class Customer
-{
-    public Address Address { get; set; }
+    public String getStreet() {
+        return street;
+    }
 
-    public Customer(Address address)
-    {
-        Address = address;
+    public void setStreet(String street) {
+        this.street = street;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 }
 
-public class Order
-{
-    public Customer Customer { get; set; }
+public class Customer {
+    private Address address;
 
-    public Order(Customer customer)
-    {
-        Customer = customer;
+    public Customer(Address address) {
+        this.address = address;
     }
 
-    public void PrintShippingLabel()
-    {
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+}
+
+public class Order {
+    private Customer customer;
+
+    public Order(Customer customer) {
+        this.customer = customer;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public void printShippingLabel() {
         // Violates the Law of Demeter: Long method chain accessing internal objects
-        Console.WriteLine("Shipping to: " + Customer.Address.Street + ", " + Customer.Address.City);
+        System.out.println("Shipping to: " + customer.getAddress().getStreet() + ", " + customer.getAddress().getCity());
     }
 }
 ```
 
 **Issues with this design**
 
-In the `PrintShippingLabel` method, the `Order` class directly accesses the `Address` 
-object through the `Customer` object, creating a message chain (`Customer.Address.Street`). 
+In the `printShippingLabel` method, the `Order` class directly accesses the `Address` 
+object through the `Customer` object, creating a message chain (`customer.getAddress().getStreet()`). 
 This violates the Law of Demeter because the `Order` class should not "know" the internal 
 structure of the `Customer` and `Address` classes. This makes the code tightly coupled—any 
 changes in the structure of `Customer` or `Address` would force changes in `Order`, 
@@ -1318,42 +1324,67 @@ To adhere to the Law of Demeter, the `Order` class should only interact directly
 the logic for retrieving the shipping address into the `Customer` class, thus reducing 
 the dependency on its internal structure.
 
-``` c#
-public class Address
-{
-    public string Street { get; set; }
-    public string City { get; set; }
+```java
+public class Address {
+    private String street;
+    private String city;
+
+    public String getStreet() {
+        return street;
+    }
+
+    public void setStreet(String street) {
+        this.street = street;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
 }
 
-public class Customer
-{
-    public Address Address { get; set; }
+public class Customer {
+    private Address address;
 
-    public Customer(Address address)
-    {
-        Address = address;
+    public Customer(Address address) {
+        this.address = address;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 
     // Introduce a method that provides the necessary information directly
-    public string GetShippingAddress()
-    {
-        return Address.Street + ", " + Address.City;
+    public String getShippingAddress() {
+        return address.getStreet() + ", " + address.getCity();
     }
 }
 
-public class Order
-{
-    public Customer Customer { get; set; }
+public class Order {
+    private Customer customer;
 
-    public Order(Customer customer)
-    {
-        Customer = customer;
+    public Order(Customer customer) {
+        this.customer = customer;
     }
 
-    public void PrintShippingLabel()
-    {
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public void printShippingLabel() {
         // Now the Order class only interacts with the Customer class directly
-        Console.WriteLine("Shipping to: " + Customer.GetShippingAddress());
+        System.out.println("Shipping to: " + customer.getShippingAddress());
     }
 }
 ```
@@ -1361,7 +1392,7 @@ public class Order
 **Benefits of the Refactored Code**
 
 * **Reduced Coupling**: Now, the `Order` class interacts directly with the `Customer` 
-  class through a clear, well-defined interface (`GetShippingAddress`). The `Order` 
+  class through a clear, well-defined interface (`getShippingAddress`). The `Order` 
   class no longer depends on the internal structure of `Customer` or `Address`, making it 
   easier to change these classes without breaking the code.
 * **Encapsulation**: The details of the `Address` class are encapsulated within `Customer`. 

@@ -14,7 +14,7 @@ steps should be taken:
 1. Collaboratively Define the Coding Standards
 
     > Involve the entire team in defining or adopting coding standards, ensuring buy-in from all members. This can be done by discussing best practices, industry standards, and team-specific needs.
-    > Adopt an existing, well-recognised coding standards guide (e.g., Google's style guide for C#, PEP 8 for Python) and tailor it to fit the team's needs if necessary.
+    > Adopt an existing, well-recognised coding standards guide (e.g., the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) for Java, PEP 8 for Python) and tailor it to fit the team's needs if necessary.
 
 2. Document the Standards Clearly
 
@@ -27,9 +27,11 @@ steps should be taken:
 3. Use Automated Tools for Enforcement
 
     > Integrate automated tools (linters, formatters, and static analysis tools) into the 
-    > development workflow to enforce the coding standards. Tools like StyleCop for C#, ESLint 
+    > development workflow to enforce the coding standards. Tools like Checkstyle for Java, ESLint 
     > for JavaScript, or Black for Python can automatically format code and flag deviations 
-    > from the standards.
+    > from the standards. In Android Studio, you can configure the code style settings 
+    > (Settings > Editor > Code Style > Java) to match your team's standard, and then 
+    > reformat code with the IDE's formatter.
     >
     > Set up continuous integration (CI) pipelines to automatically check adherence to coding 
      standards before code is merged.

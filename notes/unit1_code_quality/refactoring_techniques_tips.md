@@ -65,10 +65,15 @@ over time.
 
 7. **Use Automated Tools**
 
-    > Leverage IDE features or tools (such as [ReSharper](https://www.jetbrains.com/resharper/), 
+    > Leverage IDE features or tools (such as the built-in 
+    > [refactoring tools in Android Studio and IntelliJ IDEA](https://www.jetbrains.com/help/idea/refactoring-source-code.html), 
     > [SonarLint](https://www.sonarsource.com/products/sonarlint/), or 
-    > [CodeMaid](https://marketplace.visualstudio.com/items?itemName=SteveCadwallader.CodeMaid)) 
+    > [Checkstyle](https://checkstyle.org/) and [SpotBugs](https://spotbugs.github.io/)) 
     > that can help identify areas for refactoring and suggest improvements.
+    > 
+    > Android Studio can rename, extract method, extract variable, inline and move code safely 
+    > for you (for example, with *Refactor > Extract > Method*), updating every usage across 
+    > the project in one step.
     > 
     > Run static analysis tools regularly to check for code smells, duplication, and 
     > inefficiencies, and use them as a guide to refactor consistently.
