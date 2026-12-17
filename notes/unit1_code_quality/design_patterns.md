@@ -100,7 +100,8 @@ Design patterns can be split into three broad categories:
    * **Visitor**: Separates algorithms from the objects on which they operate, allowing new 
      operations to be added without modifying the objects.
 
-For a detailed discussion of design patterns with examples in C#, please see 
+For a detailed discussion of design patterns with examples in C# (the concepts apply equally
+to Java), please see 
 [Nesteruk, 2022](https://napier.primo.exlibrisgroup.com/permalink/44NAP_INST/n96pef/alma9923851973502111)
 
 The [Refactoring Guru](https://refactoring.guru/design-patterns) website also provides details
@@ -124,31 +125,32 @@ The [Singleton](https://refactoring.guru/design-patterns/singleton) pattern ensu
 that a class has only one instance, which is particularly useful for managing shared resources 
 like database connections.
 
-``` c#
-public class DatabaseConnection
-{
+```java
+public class DatabaseConnection {
     private static DatabaseConnection instance;
+
     private DatabaseConnection() { }
 
-    public static DatabaseConnection GetInstance()
-    {
-        if (instance == null)
-        {
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
             instance = new DatabaseConnection();
         }
         return instance;
     }
 
-    public void Connect() 
-    {
-        Console.WriteLine("Database Connected");
+    public void connect() {
+        System.out.println("Database Connected");
     }
 }
 
 // Usage:
-DatabaseConnection connection1 = DatabaseConnection.GetInstance();
-DatabaseConnection connection2 = DatabaseConnection.GetInstance();
-Console.WriteLine(connection1 == connection2);  // True, same instance
+public class Main {
+    public static void main(String[] args) {
+        DatabaseConnection connection1 = DatabaseConnection.getInstance();
+        DatabaseConnection connection2 = DatabaseConnection.getInstance();
+        System.out.println(connection1 == connection2);  // true, same instance
+    }
+}
 ```
 
 The Singleton pattern ensures that only one instance of `DatabaseConnection` exists, which can 
@@ -165,53 +167,51 @@ provides an interface for creating objects, but lets subclasses decide which cla
 instantiate. This makes the system easier to extend by adding new types without changing 
 existing code.
 
-``` c#
-public abstract class Button
-{
-    public abstract void Render();
+```java
+public abstract class Button {
+    public abstract void render();
 }
 
-public class WindowsButton : Button
-{
-    public override void Render()
-    {
-        Console.WriteLine("Rendering a Windows button");
+public class WindowsButton extends Button {
+    @Override
+    public void render() {
+        System.out.println("Rendering a Windows button");
     }
 }
 
-public class MacButton : Button
-{
-    public override void Render()
-    {
-        Console.WriteLine("Rendering a Mac button");
+public class MacButton extends Button {
+    @Override
+    public void render() {
+        System.out.println("Rendering a Mac button");
     }
 }
 
-public abstract class Dialog
-{
-    public abstract Button CreateButton();
+public abstract class Dialog {
+    public abstract Button createButton();
 }
 
-public class WindowsDialog : Dialog
-{
-    public override Button CreateButton()
-    {
+public class WindowsDialog extends Dialog {
+    @Override
+    public Button createButton() {
         return new WindowsButton();
     }
 }
 
-public class MacDialog : Dialog
-{
-    public override Button CreateButton()
-    {
+public class MacDialog extends Dialog {
+    @Override
+    public Button createButton() {
         return new MacButton();
     }
 }
 
 // Usage:
-Dialog dialog = new WindowsDialog();
-Button button = dialog.CreateButton();
-button.Render();
+public class Main {
+    public static void main(String[] args) {
+        Dialog dialog = new WindowsDialog();
+        Button button = dialog.createButton();
+        button.render();
+    }
+}
 ```
 
 The Factory Method pattern makes it easy to add new button types (e.g., `LinuxButton`) without 
@@ -228,63 +228,58 @@ The [Observer](https://refactoring.guru/design-patterns/observer) pattern establ
 relationship between objects such that when one object (the subject) changes state, all its 
 dependent objects (observers) are notified.
 
-``` c#
-public interface IObserver
-{
-    void Update(string message);
+```java
+public interface OrderObserver {
+    void update(String message);
 }
 
-public class EmailNotifier : IObserver
-{
-    public void Update(string message)
-    {
-        Console.WriteLine("Sending email notification: " + message);
-    }
-}
-
-public class SMSNotifier : IObserver
-{
-    public void Update(string message)
-    {
-        Console.WriteLine("Sending SMS notification: " + message);
+public class EmailNotifier implements OrderObserver {
+    @Override
+    public void update(String message) {
+        System.out.println("Sending email notification: " + message);
     }
 }
 
-public class OrderSystem
-{
-    private List<IObserver> observers = new List<IObserver>();
+public class SMSNotifier implements OrderObserver {
+    @Override
+    public void update(String message) {
+        System.out.println("Sending SMS notification: " + message);
+    }
+}
 
-    public void Attach(IObserver observer)
-    {
-        observers.Add(observer);
+public class OrderSystem {
+    private List<OrderObserver> observers = new ArrayList<>();
+
+    public void attach(OrderObserver observer) {
+        observers.add(observer);
     }
 
-    public void Detach(IObserver observer)
-    {
-        observers.Remove(observer);
+    public void detach(OrderObserver observer) {
+        observers.remove(observer);
     }
 
-    public void Notify(string message)
-    {
-        foreach (var observer in observers)
-        {
-            observer.Update(message);
+    public void notifyObservers(String message) {
+        for (OrderObserver observer : observers) {
+            observer.update(message);
         }
     }
 
-    public void NewOrder()
-    {
-        Console.WriteLine("Processing new order...");
-        Notify("New order has been placed.");
+    public void newOrder() {
+        System.out.println("Processing new order...");
+        notifyObservers("New order has been placed.");
     }
 }
 
 // Usage:
-OrderSystem orderSystem = new OrderSystem();
-orderSystem.Attach(new EmailNotifier());
-orderSystem.Attach(new SMSNotifier());
+public class Main {
+    public static void main(String[] args) {
+        OrderSystem orderSystem = new OrderSystem();
+        orderSystem.attach(new EmailNotifier());
+        orderSystem.attach(new SMSNotifier());
 
-orderSystem.NewOrder();
+        orderSystem.newOrder();
+    }
+}
 ```
 
 The Observer pattern decouples the `OrderSystem` from the `EmailNotifier` and `SMSNotifier`. 
@@ -300,81 +295,83 @@ code, making collaboration and onboarding easier.
 The [Decorator](https://refactoring.guru/design-patterns/decorator) pattern allows additional 
 behaviour to be dynamically added to objects without modifying their structure.
 
-``` c#
-public interface ICoffee
-{
-    string GetDescription();
-    double GetCost();
+```java
+public interface Coffee {
+    String getDescription();
+    double getCost();
 }
 
-public class SimpleCoffee : ICoffee
-{
-    public string GetDescription()
-    {
+public class SimpleCoffee implements Coffee {
+    @Override
+    public String getDescription() {
         return "Simple coffee";
     }
 
-    public double GetCost()
-    {
+    @Override
+    public double getCost() {
         return 5.0;
     }
 }
 
-public abstract class CoffeeDecorator : ICoffee
-{
-    protected ICoffee coffee;
-    
-    public CoffeeDecorator(ICoffee coffee)
-    {
+public abstract class CoffeeDecorator implements Coffee {
+    protected Coffee coffee;
+
+    public CoffeeDecorator(Coffee coffee) {
         this.coffee = coffee;
     }
 
-    public virtual string GetDescription()
-    {
-        return coffee.GetDescription();
+    @Override
+    public String getDescription() {
+        return coffee.getDescription();
     }
 
-    public virtual double GetCost()
-    {
-        return coffee.GetCost();
-    }
-}
-
-public class MilkDecorator : CoffeeDecorator
-{
-    public MilkDecorator(ICoffee coffee) : base(coffee) {}
-
-    public override string GetDescription()
-    {
-        return coffee.GetDescription() + ", with milk";
-    }
-
-    public override double GetCost()
-    {
-        return coffee.GetCost() + 1.5;
+    @Override
+    public double getCost() {
+        return coffee.getCost();
     }
 }
 
-public class SugarDecorator : CoffeeDecorator
-{
-    public SugarDecorator(ICoffee coffee) : base(coffee) {}
-
-    public override string GetDescription()
-    {
-        return coffee.GetDescription() + ", with sugar";
+public class MilkDecorator extends CoffeeDecorator {
+    public MilkDecorator(Coffee coffee) {
+        super(coffee);
     }
 
-    public override double GetCost()
-    {
-        return coffee.GetCost() + 0.5;
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", with milk";
+    }
+
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 1.5;
+    }
+}
+
+public class SugarDecorator extends CoffeeDecorator {
+    public SugarDecorator(Coffee coffee) {
+        super(coffee);
+    }
+
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", with sugar";
+    }
+
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.5;
     }
 }
 
 // Usage:
-ICoffee coffee = new SimpleCoffee();
-coffee = new MilkDecorator(coffee);
-coffee = new SugarDecorator(coffee);
-Console.WriteLine(coffee.GetDescription() + " costs $" + coffee.GetCost());
+public class Main {
+    public static void main(String[] args) {
+        Coffee coffee = new SimpleCoffee();
+        coffee = new MilkDecorator(coffee);
+        coffee = new SugarDecorator(coffee);
+        System.out.println(coffee.getDescription() + " costs $" + coffee.getCost());
+    }
+}
 ```
 
 The Decorator pattern increases readability by clearly separating the responsibilities of each 
@@ -390,46 +387,44 @@ alternative implementations to be used during testing.
 The [Strategy](https://refactoring.guru/design-patterns/strategy) pattern allows an algorithm 
 to be selected at runtime by encapsulating each algorithm in a separate class.
 
-``` c#
-public interface IPaymentStrategy
-{
-    void Pay(double amount);
+```java
+public interface PaymentStrategy {
+    void pay(double amount);
 }
 
-public class CreditCardPayment : IPaymentStrategy
-{
-    public void Pay(double amount)
-    {
-        Console.WriteLine($"Paying {amount} using Credit Card.");
+public class CreditCardPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Paying " + amount + " using Credit Card.");
     }
 }
 
-public class PayPalPayment : IPaymentStrategy
-{
-    public void Pay(double amount)
-    {
-        Console.WriteLine($"Paying {amount} using PayPal.");
+public class PayPalPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Paying " + amount + " using PayPal.");
     }
 }
 
-public class PaymentProcessor
-{
-    private IPaymentStrategy paymentStrategy;
+public class PaymentProcessor {
+    private PaymentStrategy paymentStrategy;
 
-    public PaymentProcessor(IPaymentStrategy paymentStrategy)
-    {
+    public PaymentProcessor(PaymentStrategy paymentStrategy) {
         this.paymentStrategy = paymentStrategy;
     }
 
-    public void ProcessPayment(double amount)
-    {
-        paymentStrategy.Pay(amount);
+    public void processPayment(double amount) {
+        paymentStrategy.pay(amount);
     }
 }
 
 // Usage:
-PaymentProcessor paymentProcessor = new PaymentProcessor(new PayPalPayment());
-paymentProcessor.ProcessPayment(100);
+public class Main {
+    public static void main(String[] args) {
+        PaymentProcessor paymentProcessor = new PaymentProcessor(new PayPalPayment());
+        paymentProcessor.processPayment(100);
+    }
+}
 ```
 
 The Strategy pattern makes testing easier by allowing you to mock different payment strategies. 
