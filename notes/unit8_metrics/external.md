@@ -349,7 +349,7 @@ Android project, the equivalent is often the `local.properties` file, whose valu
 code at build time through Gradle (for example via `BuildConfig` fields). This allows for easy adjustments 
 without modifying the code, enhancing portability by enabling the application to adapt to each environment 
 dynamically. Because such files may contain environment-specific configurations, such as database connection 
-strings, API keys, and other sensitive information, they can expose sensitive data to unauthorized access if 
+strings, API keys, and other sensitive information, they can expose sensitive data to unauthorised access if 
 committed to the code repository. To protect sensitive information and avoid security risks, it’s best 
 practice to exclude these files from version control (using a `.gitignore` file; Android Studio projects 
 already ignore `local.properties` by default) and manage environment-specific configurations through secure 
